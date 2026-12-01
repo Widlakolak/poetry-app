@@ -1,205 +1,143 @@
 # Poetry App
 ### Cyfrowa przestrzeń do słuchania, czytania i odkrywania poezji
 
-**Status: demonstracyjne MVP, etapy 19–19.4 wdrożone na QNAP według potwierdzenia właściciela. Etap 19.5 — poprawa czytelności Edukacji — przygotowany w PR, przed wdrożeniem.**
-Wdrożenie migracji V4 i V5 potwierdziły logi produkcyjne; właściciel zgłosił poprawne działanie po aktualizacji. Dokładność czasów i prawa do materiałów nadal wymagają osobnej weryfikacji.
+**Status: zakończony etap demonstracyjnego MVP.** Kod etapów 1–19.5 znajduje
+się w `main`. Etapy 19–19.4 wdrożono na QNAP według potwierdzenia z 24.11.2026.
+Etap 19.5 został scalony i obraz frontendu opublikowano; odbiór tej wersji
+na QNAP pozostaje do potwierdzenia.
 
-Szybka orientacja: [zakres MVP](#zakres-demonstracyjnego-mvp) ·
-[czego nie ma w MVP](#poza-zakresem-mvp) ·
-[checklista demonstracji](#checklista-przed-prezentacją) ·
-[szczegóły wdrożenia](#deployment-qnap).
+[Demonstracja](https://workdone.qzz.io/) ·
+[Zakres MVP](#zakres-demonstracyjnego-mvp) ·
+[Roadmapa](ROADMAP.md) ·
+[Rejestr wymagań](docs/PRODUCT_BACKLOG.md) ·
+[Checklista przed prezentacją](#checklista-przed-prezentacją) ·
+[Dokumentacja wdrożeniowa](#deployment-qnap)
 
 ## O projekcie
 
-Poetry App to projekt aplikacji cyfrowej, której celem jest przybliżanie poezji współczesnym odbiorcom poprzez nagrania aktorskie, materiały wideo i teksty literackie.
+Poetry App to platforma internetowa służąca popularyzacji poezji poprzez
+interpretacje aktorskie, nagrania audio i wideo, teksty literackie i tłumaczenia.
+Projekt łączy katalog utworów i twórców z odtwarzaniem multimediów oraz
+prezentacją tekstu powiązanego z czasem nagrania.
 
-Demonstracyjne MVP łączy nagrania audio i wideo z katalogiem twórców oraz utworów. Użytkownik może słuchać i oglądać opublikowane materiały, przeszukiwać katalog i otwierać powiązane profile. Etap 19 wprowadza osobną stronę nagrania z opcjonalnym tekstem wiersza i przewijaniem zależnym od pozycji odtwarzacza. Dokładna synchronizacja wymaga zweryfikowanych znaczników czasu; teksty demonstracyjne PoetryStream mają tylko kolejność wersów.
-
-Istotnym założeniem jest stworzenie spokojnego środowiska odbioru literatury. Aplikacja nie ma konkurować z użytkownikiem o uwagę za pomocą nadmiaru bodźców wizualnych. Jej interfejs ma sprzyjać skupieniu na słowie, głosie i interpretacji.
+Celem jest ułatwienie dostępu do literatury zarówno odbiorcom indywidualnym,
+jak i nauczycielom, uczniom, bibliotekom oraz instytucjom kultury. Docelowy
+katalog ma umożliwiać odkrywanie poezji także bez znajomości tytułu utworu
+lub nazwiska autora: według epoki, tematyki, języka, kontekstu edukacyjnego
+i emocji.
 
 ## Misja
 
-Misją Poetry App jest zwiększanie dostępności poezji i wspieranie jej obecności w codziennym życiu poprzez połączenie literatury, interpretacji aktorskiej i technologii cyfrowych.
-
-Projekt ma służyć zarówno osobom, które już interesują się literaturą, jak i tym, które dopiero szukają przystępnego sposobu na rozpoczęcie przygody z poezją.
+Zwiększenie dostępności poezji oraz wspieranie edukacji literackiej przez
+połączenie słowa, interpretacji aktorskiej i technologii cyfrowych.
 
 ## Główne założenia
 
-- **Poezja dostępna na co dzień** - możliwość słuchania i czytania utworów w wygodnej formie cyfrowej.
-- **Interpretacja aktorska** - wykorzystanie głosu, emocji i indywidualnego sposobu odczytania tekstu jako integralnej części doświadczenia literackiego.
-- **Połączenie dźwięku i słowa (etap 19)** - tekst na stronie nagrania, włączane/wyłączane napisy oraz przewijanie wersów; dokładność zależy od dostępności i weryfikacji znaczników czasu.
-- **Odkrywanie twórców** - stworzenie przestrzeni do poznawania poetów, aktorów i ich interpretacji.
-- **Spokojny interfejs** - ograniczenie zbędnych elementów wizualnych, intensywnych kolorów i rozpraszających mechanizmów.
-- **Dostępność cyfrowa** - rozwijanie aplikacji z myślą o wygodzie korzystania na telefonach i innych urządzeniach.
+- Czytelny, responsywny interfejs skoncentrowany na treści i interpretacji.
+- Katalog poetów, wykonawców, utworów i nagrań z jednoznacznymi powiązaniami.
+- Odtwarzanie nagrań oraz prezentacja tekstów
+  i tłumaczeń, w tym synchronizacja na podstawie zweryfikowanych czasów.
+- Stopniowa rozbudowa katalogu edukacyjnego i kolekcji redakcyjnych.
+- Samodzielne zarządzanie treścią przez redakcję po wdrożeniu CMS.
 
 ## Dla kogo powstaje aplikacja?
 
-Potencjalnymi odbiorcami Poetry App są:
-
-- osoby zainteresowane poezją, literaturą i kulturą;
-- uczniowie i studenci;
-- nauczyciele oraz osoby prowadzące zajęcia edukacyjne;
-- miłośnicy słuchowisk i interpretacji aktorskich;
-- aktorzy, poeci i inni twórcy;
-- biblioteki, instytucje kultury oraz organizatorzy inicjatyw edukacyjnych.
-
-W kolejnych etapach projekt może stać się narzędziem wspierającym działania edukacyjne i popularyzatorskie, w zależności od potrzeb odbiorców i partnerów.
+Odbiorcy indywidualni, uczniowie i studenci, nauczyciele, miłośnicy literatury,
+twórcy, biblioteki i instytucje kultury. Współpraca z partnerami edukacyjnymi
+oraz zakres materiałów zostaną ustalone w kolejnych etapach.
 
 ## Jak działa demonstracyjne MVP?
 
-Ekran główny zachowuje ustaloną kolejność sekcji:
+Ekran główny zachowuje kolejność: Wiersz na dziś, Poeci, Artyści, Wybrane dla
+Ciebie. Wyróżniony film można odtworzyć na miejscu. Kafle twórców prowadzą do
+profili, a kafle polecanych materiałów do stron nagrań.
 
-- **Wiersz na dziś** — duża karta z wyróżnionym filmem MP4 i odtwarzaniem na miejscu (obecnie wybrany materiał z katalogu, bez automatycznej codziennej rotacji);
-- **Poeci** — poziomo przewijane kafelki prowadzące do profili i utworów;
-- **Artyści** — poziomo przewijane kafelki prowadzące do profili wykonawców i przypisanych im nagrań;
-- **Wybrane dla Ciebie** — poziomy przegląd najnowszych opublikowanych materiałów; kafelki **otwierają osobną stronę nagrania**, bez odtwarzania wewnątrz kafelka i bez personalizacji algorytmicznej (etap 19).
-
-Dolna nawigacja otwiera **Ekran główny**, **Bibliotekę** (`/biblioteka`)
-i **Szukaj** (`/szukaj`). Biblioteka przegląda opublikowane nagrania z
-paginacją; wyszukiwarka znajduje nagrania, utwory, poetów i artystów w
-katalogu pobranym z API. Dostępne materiały MP3, MP4 i YouTube można
-odtwarzać przez istniejące odtwarzacze.
-
-Etapy 19.1–19.2 aktywują **Ulubione** (`/ulubione`, komunikat MVP bez zapisu) i **Edukacja** (`/edukacja`, propozycje i wybór szkolny).
-Etap 19 dodaje stronę `/nagrania/{uuid}` z przełącznikiem napisów i przewijaniem tekstu. Starsze dane bez czasów wersów oferują wyraźnie oznaczone przybliżenie, a nie precyzyjne karaoke.
+Biblioteka prezentuje opublikowane nagrania, a wyszukiwarka filtruje pobrane
+metadane utworów, nagrań i twórców. Strona nagrania obsługuje odtwarzanie
+oraz opcjonalny przewijany tekst. Dostępne ścieżki PL/EN wybierane są
+oddzielnie od języka interfejsu.
 
 ## Kierunek wizualny
 
-Projekt czerpie inspirację z minimalistycznego podejścia do technologii, reprezentowanego między innymi przez urządzenia Mudita Kompakt.
+Stonowana kolorystyka, czytelna typografia i ograniczenie liczby bodźców
+wizualnych. Ergonomia odtwarzania i kolekcji może wykorzystywać wzorce znane
+z aplikacji multimedialnych, przy zachowaniu własnej identyfikacji i układu
+dostosowanego do odbioru poezji.
 
-Założeniem jest ograniczenie wizualnego hałasu i stworzenie interfejsu, który nie odciąga uwagi od treści. Projekt będzie wykorzystywał stonowaną paletę barw, czytelną typografię, wyraźną hierarchię informacji i proste elementy nawigacyjne.
+## Status projektu
 
-Inspiracja dotyczy filozofii projektowania i charakteru interfejsu, a nie kopiowania wyglądu urządzeń lub identyfikacji wizualnej innych marek.
+### Zakres demonstracyjnego MVP
+
+| Obszar | Stan |
+| --- | --- |
+| Ekran główny | Wyróżniony materiał, poziome kafle twórców i nagrań |
+| Katalog | Poeci, artyści, utwory i przypisane nagrania; PostgreSQL |
+| Biblioteka i wyszukiwarka | Przeglądanie opublikowanych materiałów, filtrowanie metadanych |
+| Multimedia | Lokalne MP3/MP4 (HTTP Range), dopuszczone zewnętrzne MP3, widoczny odtwarzacz YouTube |
+| Tekst nagrania | Przełączanie napisów PL/EN, podświetlanie i przewijanie wersów |
+| Edukacja | Sześć kategorii, listy propozycji i powiązania z dostępnymi nagraniami |
+| Ulubione | Strona informacyjna, bez zapisu |
+| Dostępność | Responsywność, obsługa klawiatury w wybranych komponentach, stany błędów |
+| Infrastruktura | Docker Compose, QNAP, Nginx, Cloudflare Tunnel, CI i publikacja obrazów |
+
+Dokładność synchronizacji zależy od znaczników czasu i weryfikacji tekstu.
+Dane bez czasów poszczególnych wersów mają oznaczenie synchronizacji
+orientacyjnej. Wybór „Wybrane dla Ciebie” nie jest algorytmiczną
+personalizacją. Wyróżniony materiał nie jest automatycznie zmieniany codziennie.
+
+### Poza zakresem MVP
+
+- Panel administracyjny, role redakcyjne i proces zatwierdzania publikacji.
+- Pełny interfejs PL/EN oraz edycja tłumaczeń i czasów napisów.
+- Miniodtwarzacz audio, kolekcje epokowe i tematyczne, odkrywanie poezji według emocji.
+- Rozbudowane materiały edukacyjne i zapisywanie ulubionych.
 
 ## Etapy rozwoju
 
-### Etap 1 - Minimalna wersja aplikacji (MVP: kod zrealizowany)
-
-- przygotowanie mobilnego interfejsu;
-- prezentacja dostarczonych nagrań audio i wideo;
-- podstawowe odtwarzanie materiałów;
-- biblioteka i wyszukiwanie;
-- przygotowanie architektury do przechowywania metadanych i tekstów.
-
-### Etap 2 - Tekst towarzyszący nagraniu (częściowo dostarczony w etapie 19)
-
-- prezentowanie tekstu podczas odtwarzania;
-- synchronizacja fragmentów tekstu z nagraniem;
-- możliwość poprawiania transkrypcji;
-- rozwijanie opisów materiałów i informacji o twórcach.
-
-### Etap 3 - Rozwój funkcji edukacyjnych i kulturalnych (częściowo)
-
-- rozbudowa katalogu literackiego;
-- rozwój prezentacji poetów i aktorów;
-- przygotowanie możliwości wykorzystania aplikacji podczas zajęć edukacyjnych;
-- poszukiwanie partnerstw z twórcami i instytucjami kultury.
-
-### Etap 4 - Napisy zsynchronizowane z odtwarzaniem (mechanizm w etapie 19, dokładne oznaczanie czasu nadal do wykonania)
-
-- wyświetlanie zatwierdzonego tekstu wiersza lub transkrypcji jako napisów podczas odtwarzania MP3 i MP4;
-- powiązanie fragmentów tekstu ze znacznikami czasu, aby aktualny wers lub wypowiedź pojawiała się dokładnie w odpowiednim momencie;
-- automatyczne przewijanie i dyskretne podświetlanie aktualnego fragmentu (opcjonalny tryb karaoke), z możliwością wyłączenia napisów;
-- utrzymanie synchronizacji po pauzie i przewijaniu nagrania;
-- przygotowanie lub korekta transkrypcji i czasów przed publikacją; ewentualna automatyczna transkrypcja może wspomagać przygotowanie materiału, ale nie jest wymagana podczas każdego odtworzenia;
-- udostępnianie napisów tylko wtedy, gdy istnieje zweryfikowany tekst i odpowiednie prawa do jego publikacji.
-
-Napisy „w czasie rzeczywistym” oznaczają synchronizację z bieżącym czasem odtwarzania, a nie rozpoznawanie mowy na żywo. Dla pełnej precyzji wymagane są zweryfikowane czasy początku i końca każdego wersu. Etap 19 wyświetla wersy demonstracyjne bez tych czasów tylko orientacyjnie, z jawną informacją dla odbiorcy.
-
-Kolejne etapy będą zależały od rezultatów prac nad pierwszą wersją, potrzeb odbiorców oraz dostępnych zasobów.
+Plan dalszego rozwoju znajduje się w [ROADMAP.md](ROADMAP.md).
+Najbliższy etap 19.6 obejmuje zmianę układu odtwarzacza audio i napisów.
+Uwagi do MVP oraz plan najbliższych prac zapisano w
+[docs/PRODUCT_BACKLOG.md](docs/PRODUCT_BACKLOG.md).
 
 ### Zrealizowany etap UX — poziome kafelki (etap 17)
 
-Poeci, Artyści oraz Wybrane dla Ciebie mają poziomo przewijane kafelki:
-obsługa gestów na telefonie, przewijanie i przyciski na desktopie,
-klawiatura, `scroll-snap` oraz stany loading/empty/error.
-Kafelki prezentują wyłącznie dane katalogowe, bez fikcyjnych zdjęć
-czy opisów. Karta Wiersz na dziś pozostaje odrębna i duża.
-
-**Status:** etap 17 scalony z `main`; wygląd na telefonie potwierdzony przez
-właściciela projektu. Szczegółowy opis znajduje się w
+Kafle twórców i nagrań obsługują gesty, przewijanie, klawiaturę oraz stany
+ładowania i błędów. Szczegóły znajdują się w
 [historii etapu 17](#stage-17-swipeable-catalog-cards-on-the-home-page-frontend-only).
 
 ## Technologia i utrzymanie
 
-Backend jest napisany w Java 21 i Spring Boot, a frontend w React, TypeScript
-i Vite. PostgreSQL przechowuje katalog i metadane; Flyway zarządza schematem.
-Nagrania lokalne są przechowywane na QNAP poza bazą danych, repozytorium i
-obrazami aplikacji.
+Java 21, Spring Boot 4.0.2, Gradle Kotlin DSL, PostgreSQL, Flyway, React,
+TypeScript, Vite, Docker Compose, Nginx, Cloudflare Tunnel i GitHub Actions.
 
-Usługi działają w osobnym projekcie Docker Compose, korzystając z istniejącego
-Nginx i Cloudflare Tunnel. GitHub Actions testuje i publikuje obrazy do GHCR.
-Dodanie nagrania nie wymaga przebudowy obrazów.
+Backend ma strukturę modularnego monolitu. Publiczne API służy do odczytu
+opublikowanego katalogu. Pliki multimedialne są przechowywane poza bazą,
+repozytorium i obrazami aplikacji. Obrazy są publikowane w GHCR. Testy
+integracyjne backendu oraz kompilacja frontendu są częścią CI.
 
-Projekt jest rozwijany z myślą o lekkiej infrastrukturze serwerowej i kontrolowaniu kosztów utrzymania.
-
-## Status projektu
-
-**Demonstracyjne MVP zostało zamknięte po etapie 18. Etap 19 wdrożono na QNAP i właściciel zgłosił poprawne działanie. Rozszerzenie 19.1–19.4 pozostaje w PR do przetestowania i wdrożenia.**
-Zrealizowano implementację interfejsu, katalogu, odtwarzania i wyszukiwania.
-Etap 17 został sprawdzony na telefonie przez właściciela projektu;
-PR #18 został scalony, testy CI przeszły i obraz frontendu został
-opublikowany. Ostatnie wdrożenie na QNAP, testy końcowe na realnej stronie
-oraz prawa do publicznego udostępniania materiałów **nie zostały tu
-niezależnie potwierdzone**.
-
-### Zakres demonstracyjnego MVP
-
-| Obszar | Dostarczona funkcja |
-| --- | --- |
-| Ekran główny | Wiersz na dziś, Poeci, Artyści, Wybrane dla Ciebie |
-| Nawigacja | Ekran główny, Biblioteka, Szukaj; 19.1–19.2: Ulubione (komunikat MVP) i Edukacja |
-| Katalog | Opublikowane nagrania, profile poetów i wykonawców, strony utworów |
-| Odtwarzanie | MP3 i MP4 z QNAP (HTTP Range), osadzanie YouTube z linkiem do źródła; etap 19: dopuszczone zewnętrzne MP3 z archive.org |
-| Odkrywanie | Poziome kafelki, przeglądanie biblioteki, wyszukiwanie po metadanych |
-| Dane | Read-only API i PostgreSQL; identyfikatory i przypisania z katalogu |
-| Dostępność | Responsywny layout, kontrolki nawigacji klawiaturą i stany błędów |
-
-Wyszukiwanie działa po nazwach i tytułach z opublikowanego katalogu;
-nie indeksuje zawartości nagrań, transkrypcji ani całego internetu.
-Wybór „Wybrane dla Ciebie” jest przeglądem katalogu, a nie systemem rekomendacji.
-
-### Poza zakresem MVP
-
-- **W pełni dokładne napisy i karaoke dla całego katalogu** — etap 19 udostępnia interfejs i obsługę rzeczywistych znaczników czasu, ale starsze nagrania PoetryStream mają tylko kolejność wersów i przesunięcie startu. Wymagają ręcznej korekty/oznaczenia czasów oraz weryfikacji praw.
-- **Edycja i zatwierdzanie transkrypcji** — brak narzędzia redakcyjnego.
-- **Zapisywanie ulubionych** — brak trwałego zapisywania; 19.1 dodaje aktywną stronę z komunikatem MVP.
-- **Rozbudowana edukacja** — 19.2 dodaje listy informacyjne i linki do katalogu; brak kont ucznia, śledzenia postępów i kompletnego wykazu lektur.
-- **Logowanie, synchronizacja danych między urządzeniami, automatyczne
-  rekomendacje i rozbudowany panel zarządzania katalogiem** — nie wchodzą do MVP.
-
-Powyższe pomysły pozostają w roadmapie. Nie blokują demonstracji
-podstawowego scenariusza: znajdź twórcę lub nagranie, otwórz opis i odtwórz.
+Środowisko demonstracyjne działa na QNAP.
 
 ### Checklista przed prezentacją
 
-- [x] Zaimplementowano zakres etapów do 18, w tym wyszukiwanie.
-- [x] Etap 17 sprawdzony wizualnie na telefonie przez właściciela.
-- [x] PR #18 scalony do `main`; CI i publikacja obrazów GHCR zakończone sukcesem.
-- [ ] Potwierdzić, że QNAP używa obrazu frontendu zawierającego etap 18.
-- [ ] Przetestować `/szukaj` na telefonie: nazwiska, tytuły bez polskich
-      znaków, brak wyników, linki do profili i odtwarzanie MP3/MP4/YouTube.
-- [ ] Sprawdzić po wdrożeniu stronę główną, poziome kafelki, Bibliotekę,
-      przewijanie nagrań i odświeżanie podstron.
-- [ ] Ustalić prawa do każdego materiału dostępnego w demonstracji
-      (w tym nagrań komercyjnych); nie zakładać, że sam opis lub
-      `controlsList="nodownload"` stanowi zabezpieczenie praw.
-- [ ] Uzgodnić zakres i odbiorców demonstracji; nie przedstawiać
-      funkcji z przyszłej roadmapy jako już wdrożonych.
-
-Ostatni opublikowany obraz nie jest równoznaczny z jego wdrożeniem.
-Dokument nie potwierdza wyniku testów użytkowych po etapie 18.
+- [x] Kod MVP i rozszerzeń 19–19.5 scalony z `main`.
+- [x] CI i publikacja obrazów dla etapu 19.5 zakończone sukcesem.
+- [ ] Potwierdzić wersję wdrożoną na QNAP i wykonać odbiór 19.5.
+- [ ] Sprawdzić na telefonie katalog, wyszukiwanie, nawigację, odtwarzanie,
+      zmianę języka napisów, pauzę i przewijanie.
+- [ ] Zweryfikować teksty i czasy napisów przed oznaczeniem ich jako dokładne.
+- [ ] Uzgodnić zakres demonstracji oraz wyraźnie oddzielić funkcje dostępne
+      od planowanych.
 
 ## Kierunek długofalowy
 
-Poetry App ma rozwijać się jako cyfrowa przestrzeń łącząca literaturę, interpretację aktorską i edukację. Jej dalszy rozwój może obejmować współpracę z twórcami, bibliotekami, szkołami i instytucjami kultury.
+Dalszy rozwój obejmuje panel administracyjny, usprawnienie odtwarzania,
+kolekcje tematyczne i wybór poezji według nastroju oraz rozbudowę Edukacji.
 
-Najważniejszym celem pozostaje stworzenie prostego narzędzia, które pozwala skupić się na poezji i ułatwia kontakt z literaturą w codziennym życiu.
-
+---
 
 ## Deployment (QNAP)
 
-Poniższa sekcja zawiera **historię technicznych etapów 5–18** wraz z
+Poniższa sekcja zawiera **historię technicznych etapów 5–19.5** wraz z
 instrukcjami i kryteriami odbioru obowiązującymi w chwili ich realizacji.
 W szczególności ograniczenie odtwarzania wyłącznie do Biblioteki z etapu 11
 zostało zniesione w etapie 15, a proste listy twórców z etapu 16 zostały
@@ -430,7 +368,7 @@ button and native HTML5 audio controls; it does not fabricate artists,
 poets, titles or transcripts.
 
 **Do not import automatically.** First inspect the real MP3 files on QNAP,
-verify the desired title and permission to publish each recording, and
+verify the desired title and recording metadata, and
 then manually launch a one-off import. Provide the chosen file and display
 title as shell variables:
 
@@ -520,9 +458,6 @@ Manually verify:
 6. Audio/video playback still works in the library and on the home screen.
 7. Non-identified recordings are not attributed to a poet or performer.
 
-**Publication rights:** verified titles and literary facts do not grant
-permission to publicly stream commercially issued recordings or reproduce
-protected poems. Validate permissions before continuing public distribution.
 The separate future roadmap item for time-synchronized captions remains a
 plan, not an implemented feature.
 
@@ -634,9 +569,6 @@ Do not infer other tracks, biographies, performers or transcript texts
 from their filenames. The two existing frontend pages should later
 read these persisted records instead of hardcoded title matches.
 
-**Rights:** linking descriptive metadata does not imply permission to
-publicly distribute a text, performance, or recorded album.
-
 
 ### Stage 13: Verified catalog data population (manual, completed)
 
@@ -732,8 +664,7 @@ Until a YouTube record exists, it continues to show the original empty state.
 
 The requested film is identified by external educational references as
 **The Love Song of J. Alfred Prufrock**, by **T. S. Eliot**, read by
-**Anthony Hopkins**, video ID `PLNsPhKlucY`. The live YouTube page and
-current permission to embed must still be checked in an actual browser.
+**Anthony Hopkins**, video ID `PLNsPhKlucY`. Check playback of the live YouTube embed in an actual browser.
 Use the original publisher's video via iframe; never download or rehost it.
 Supporting identification references:
 - https://www.academia.edu/15331985/a_Spring_2015_Swarthmore_College_survey_course_in_Modern_American_Poetry_from_Whitman_and_Dickinson_to_the_present_
@@ -1017,9 +948,7 @@ docker compose --env-file .env -f compose.yaml ps
 6. Revisit the original home rails, Wiersz na dziś, Biblioteka, and
    artist/poet pages. Check there are no regressions.
 
-Search is a navigation feature, not proof of public-distribution rights.
-Before an external demo, confirm permissions for any publicly accessible
-poems, recordings and video excerpts, and verify the public domain/route.
+Before an external demo, verify the media links and public domain/route.
 
 
 ---
@@ -1042,9 +971,8 @@ Zakres wdrożony w gałęzi `feature/poetrystream-synced-reading`:
    zweryfikowaną składniowo lokalizację HTTPS w domenie `archive.org`
    (lub jej subdomenie) wskazującą na MP3. Strumień idzie bezpośrednio
    z archive.org; nic nie jest kopiowane do QNAP ani bazy. Istniejące
-   nagrania lokalne i YouTube działają jak dotychczas. Dostępność,
-   ciągłość linków i prawo do publicznego udostępniania trzeba osobno
-   sprawdzić przed pokazem.
+   nagrania lokalne i YouTube działają jak dotychczas. Przed pokazem
+   sprawdzić dostępność źródeł i działanie linków.
 3. **API tekstów**: `GET /api/v1/media/{uuid}/transcript` zwraca
    język, status weryfikacji, tekst, `startOffsetMs`, posortowane wersy
    oraz opcjonalne `startMs` / `endMs`. Endpoint nie udostępnia tekstów
@@ -1066,7 +994,7 @@ Zakres wdrożony w gałęzi `feature/poetrystream-synced-reading`:
    Profil utworu odsyła bezpośrednio do odtwarzania z napisami.
 
 **Działania redakcyjne przed zaakceptowaniem dokładnej synchronizacji:**
-sprawdzić pełne teksty i prawa, odsłuchać każde z pięciu źródeł,
+sprawdzić pełne teksty i odsłuchać każde z pięciu źródeł,
 uzupełnić zweryfikowane czasy `start_ms` i `end_ms` dla wszystkich wersów
 oraz po weryfikacji oznaczyć transkrypcję `VERIFIED`.
 Nie stosować automatycznego statusu `VERIFIED` dla orientacyjnego importu.
@@ -1088,36 +1016,13 @@ brak transkrypcji i błędne/nieosiągalne źródło. Zweryfikować, że kafelki
 nie odtwarzają w miejscu. Dopiero po wdrożeniu i testach oznaczyć ten
 etap jako działający produkcyjnie.
 
-### Etap 20 (zaplanowany) — polski i angielski interfejs
+### Etap 24 (zaplanowany) — polski i angielski interfejs
 
-- W pierwszej kolejności **polski (pl) i angielski (en)**, zapamiętywane lokalnie. Hiszpański i niemiecki pozostają opcją późniejszego rozwoju. Wybór języka napisów z etapu 19.4 jest niezależny od języka interfejsu.
-- Tłumaczenia **wszystkich elementów UI**: menu, komunikatów, etykiet
-  playera, wyszukiwarki, opisów i komunikatów błędów.
-- Oddzielne wersje językowe tytułów, opisów, biogramów i tekstów wierszy;
-  dla brakującego tłumaczenia jawny fallback, bez podszywania się pod
-  istniejącą wersję.
-- Niezależne ścieżki napisów i czasów dla każdego dostępnego języka,
-  jeśli tłumaczenie oraz prawa publikacji zostały zweryfikowane.
-- Dostępność (lang/ARIA), testy przełączania języków, SEO i
-  zapamiętywania wyboru.
+Zakres przeniesiono do [roadmapy](ROADMAP.md#etap-24--interfejs-plen).
 
-### Etap 21 (zaplanowany) — panel administracyjny
+### Etap 25 (zaplanowany) — panel administracyjny
 
-- Bezpieczne logowanie i autoryzacja (administrator/redaktor);
-  publiczne API pozostaje tylko do odczytu.
-- Edycja poetów, artystów, biogramów, utworów, nazw wyświetlanych
-  i metadanych nagrań; możliwość poprawiania nazw plików **w katalogu**
-  bez niebezpiecznej zmiany ścieżek/przenoszenia fizycznych plików.
-- Dodawanie i kadrowanie grafik poetów, okładek wierszy i mediów;
-  pliki w trwałym storage poza kontenerami i bazą, walidacja formatów
-  i rozmiaru oraz prawa do publikacji.
-- Edytor wierszy z wersjonowaniem i synchronizacją:
-  `start_ms/end_ms`, odsłuch kontrolny, tryb szkicu, weryfikacja i publikacja.
-- Obsługa języków dostępnych w katalogu (początkowo PL/EN), historia zmian, audyt działań,
-  podgląd przed publikacją i ochrona przed przypadkowym nadpisaniem.
-
-Etapy 20 i 21 są **w roadmapie, nie zaimplementowane**.
-
+Zakres przeniesiono do [roadmapy](ROADMAP.md#etap-25--cms-i-proces-publikacji).
 
 ---
 
@@ -1139,19 +1044,17 @@ Stary nieustalony język zachowujemy jako `und`; nie przypisujemy go fałszywie 
 Dotychczasowy `media_item.transcript_status` jest polem historycznym;
 status każdej ścieżki jest teraz źródłem prawdy. Istniejące ścieżki zachowują widoczność.
 Nowe ścieżki wprowadzane SQL domyślnie są prywatne (`public_visible=false`);
-status DRAFT nie jest zgodą na publikację, a VERIFIED nie zastępuje weryfikacji praw.
+status weryfikacji tekstu i jego widoczność są niezależnymi polami.
 
 - `GET /api/v1/media/{uuid}/transcripts` — lista publicznych ścieżek (pusta lista, gdy brak), 404 dla nieopublikowanego/nieznanego nagrania.
 - Dotychczasowy `GET /api/v1/media/{uuid}/transcript` pozostaje kompatybilny (PL, następnie EN, następnie inny dostępny język; 404 dla braku).
 - Brak publicznego zapisu i edytora. Docelowo panel administratora edytuje te rekordy i czasy.
 
-Przekład Eliota przez Mariana Polaka-Chlabicza (Tekstualia 2/2024) został
-dostarczony przez właściciela. Nie umieszczamy chronionego tekstu w publicznym
-repozytorium ani publicznym API przed potwierdzeniem uprawnień. Wprowadzić
-do bazy prywatnie jako PL, z nazwiskiem tłumacza, po wskazaniu właściwego
-UUID nagrania. Oryginał EN wymaga potwierdzenia źródła i praw. Czasy obu
-wersji wymagają odsłuchu; bez kompletnych czasów nie oznaczać jako VERIFIED.
-Brak nagrania audio może być uzupełniony później legalnie dostarczonym MP3.
+Przekład Eliota przez Mariana Polaka-Chlabicza (Tekstualia 2/2024) wprowadzić
+jako ścieżkę PL ze statusem DRAFT i `public_visible=false`, po wskazaniu
+właściwego UUID nagrania. Dla ścieżki EN sprawdzić źródło i zgodność tekstu
+z nagraniem. Czasy obu wersji wymagają odsłuchu; bez kompletnych czasów
+nie oznaczać ich jako VERIFIED. Brakujące audio można uzupełnić plikiem MP3.
 
 ### Wdrożenie i odbiór
 
@@ -1165,6 +1068,8 @@ Nie zmieniać Compose, Nginx, Cloudflare ani plików medialnych.
 
 
 ## Etap 19.5 — czytelniejsza Edukacja (frontend)
+
+Status: scalony z `main` w PR #22; CI i publikacja obrazu zakończone sukcesem. Odbiór wdrożenia na QNAP do potwierdzenia.
 
 Redesign na podstawie zaakceptowanej makiety: ciepłe tło, oliwkowe akcenty,
 większy tytuł szeryfowy, obramowana informacja o podstawie programowej i
