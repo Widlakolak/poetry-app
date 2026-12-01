@@ -9,6 +9,7 @@ na QNAP pozostaje do potwierdzenia.
 [Demonstracja](https://workdone.qzz.io/) ·
 [Zakres MVP](#zakres-demonstracyjnego-mvp) ·
 [Roadmapa](ROADMAP.md) ·
+[Rejestr wymagań](docs/PRODUCT_BACKLOG.md) ·
 [Checklista przed prezentacją](#checklista-przed-prezentacją) ·
 [Dokumentacja wdrożeniowa](#deployment-qnap)
 
@@ -100,6 +101,12 @@ określa [ROADMAP.md](ROADMAP.md). Zakończenie MVP nie oznacza zakończenia
 weryfikacji materiałów ani odbioru ostatniego wdrożenia. Dalsza implementacja
 wymaga zatwierdzenia zakresu prac; rozwój produkcyjny jest uzależniony od
 pozyskania finansowania i dostępności treści.
+
+Najbliższy opcjonalny etap 19.6 obejmuje wyłącznie dopracowanie istniejącego
+widoku nagrania, przede wszystkim tekst nad kontrolkami audio. Szczegółowy
+zakres, scenariusze odbioru i rejestr pozostałych propozycji znajdują się w
+[docs/PRODUCT_BACKLOG.md](docs/PRODUCT_BACKLOG.md). Implementacja nie została
+rozpoczęta.
 
 ### Zrealizowany etap UX — poziome kafelki (etap 17)
 
