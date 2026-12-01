@@ -9,9 +9,12 @@ Kolejność prac po MVP wynika z zależności technicznych i może zostać
 dostosowana do uzgodnionego zakresu finansowania. Realizacja wymaga odrębnej
 akceptacji poszczególnych etapów.
 
+Szczegółowe wymagania, decyzje zakresowe, plan etapu 19.6 i scenariusze
+odbioru: [rejestr wymagań](docs/PRODUCT_BACKLOG.md).
+
 ## Etap 19.6 — opcjonalne dopracowanie demonstracji
 
-**Status:** propozycja; niezaimplementowana. Zakres ograniczony do istniejących
+**Status:** plan do odrębnej akceptacji; niezaimplementowany. Zakres ograniczony do istniejących
 funkcji, bez zmian API, schematu bazy i infrastruktury.
 
 - Umieszczenie przewijanego tekstu nad kontrolkami odtwarzania audio.
@@ -24,7 +27,8 @@ funkcji, bez zmian API, schematu bazy i infrastruktury.
 Odbiór: odtwarzanie, pauza, przewijanie, zmiana języka i wyłączenie napisów
 działają jak dotychczas; brak regresji w widokach bez tekstu lub bez źródła.
 Sprawdzić MP3, MP4 i YouTube, ekran mobilny i desktop. Nie zmieniać sposobu
-nawigacji ani nie dodawać pozorowanych funkcji.
+nawigacji ani nie dodawać pozorowanych funkcji. Szczegółowa checklista:
+[plan implementacji 19.6](docs/PRODUCT_BACKLOG.md#etap-196--plan-implementacji).
 
 ## Zakres rozwoju po pozyskaniu finansowania
 
