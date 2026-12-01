@@ -1016,13 +1016,13 @@ brak transkrypcji i błędne/nieosiągalne źródło. Zweryfikować, że kafelki
 nie odtwarzają w miejscu. Dopiero po wdrożeniu i testach oznaczyć ten
 etap jako działający produkcyjnie.
 
-### Etap 20 (zaplanowany) — polski i angielski interfejs
+### Etap 24 (zaplanowany) — polski i angielski interfejs
 
-Zakres przeniesiono do [roadmapy](ROADMAP.md#etap-20--interfejs-plen).
+Zakres przeniesiono do [roadmapy](ROADMAP.md#etap-24--interfejs-plen).
 
-### Etap 21 (zaplanowany) — panel administracyjny
+### Etap 25 (zaplanowany) — panel administracyjny
 
-Zakres przeniesiono do [roadmapy](ROADMAP.md#etap-21--cms-i-proces-publikacji).
+Zakres przeniesiono do [roadmapy](ROADMAP.md#etap-25--cms-i-proces-publikacji).
 
 ---
 
