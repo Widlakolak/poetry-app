@@ -35,11 +35,10 @@ połączenie słowa, interpretacji aktorskiej i technologii cyfrowych.
 
 - Czytelny, responsywny interfejs skoncentrowany na treści i interpretacji.
 - Katalog poetów, wykonawców, utworów i nagrań z jednoznacznymi powiązaniami.
-- Odtwarzanie legalnie udostępnionych materiałów oraz prezentacja tekstów
+- Odtwarzanie nagrań oraz prezentacja tekstów
   i tłumaczeń, w tym synchronizacja na podstawie zweryfikowanych czasów.
 - Stopniowa rozbudowa katalogu edukacyjnego i kolekcji redakcyjnych.
 - Samodzielne zarządzanie treścią przez redakcję po wdrożeniu CMS.
-- Kontrola praw do materiałów, dostępność cyfrowa i utrzymanie infrastruktury.
 
 ## Dla kogo powstaje aplikacja?
 
@@ -91,22 +90,14 @@ personalizacją. Wyróżniony materiał nie jest automatycznie zmieniany codzien
 - Panel administracyjny, role redakcyjne i proces zatwierdzania publikacji.
 - Pełny interfejs PL/EN oraz edycja tłumaczeń i czasów napisów.
 - Miniodtwarzacz audio, kolekcje epokowe i tematyczne, odkrywanie poezji według emocji.
-- Rozbudowane materiały edukacyjne, trwałe ulubione i funkcje offline.
-- Potwierdzony audyt bezpieczeństwa, dostępności i wydajności produkcyjnej.
+- Rozbudowane materiały edukacyjne i zapisywanie ulubionych.
 
 ## Etapy rozwoju
 
-Szczegółowy zakres kolejnej wersji, zależności, priorytety i kryteria odbioru
-określa [ROADMAP.md](ROADMAP.md). Zakończenie MVP nie oznacza zakończenia
-weryfikacji materiałów ani odbioru ostatniego wdrożenia. Dalsza implementacja
-wymaga zatwierdzenia zakresu prac; rozwój produkcyjny jest uzależniony od
-pozyskania finansowania i dostępności treści.
-
-Najbliższy opcjonalny etap 19.6 obejmuje wyłącznie dopracowanie istniejącego
-widoku nagrania, przede wszystkim tekst nad kontrolkami audio. Szczegółowy
-zakres, scenariusze odbioru i rejestr pozostałych propozycji znajdują się w
-[docs/PRODUCT_BACKLOG.md](docs/PRODUCT_BACKLOG.md). Implementacja nie została
-rozpoczęta.
+Plan dalszego rozwoju znajduje się w [ROADMAP.md](ROADMAP.md).
+Najbliższy etap 19.6 obejmuje zmianę układu odtwarzacza audio i napisów.
+Uwagi do MVP oraz plan najbliższych prac zapisano w
+[docs/PRODUCT_BACKLOG.md](docs/PRODUCT_BACKLOG.md).
 
 ### Zrealizowany etap UX — poziome kafelki (etap 17)
 
@@ -124,8 +115,7 @@ opublikowanego katalogu. Pliki multimedialne są przechowywane poza bazą,
 repozytorium i obrazami aplikacji. Obrazy są publikowane w GHCR. Testy
 integracyjne backendu oraz kompilacja frontendu są częścią CI.
 
-Obecne środowisko demonstracyjne działa na QNAP. Docelowa infrastruktura
-zostanie dobrana do wielkości katalogu, obciążenia i wymagań trwałości projektu.
+Środowisko demonstracyjne działa na QNAP.
 
 ### Checklista przed prezentacją
 
@@ -134,17 +124,14 @@ zostanie dobrana do wielkości katalogu, obciążenia i wymagań trwałości pro
 - [ ] Potwierdzić wersję wdrożoną na QNAP i wykonać odbiór 19.5.
 - [ ] Sprawdzić na telefonie katalog, wyszukiwanie, nawigację, odtwarzanie,
       zmianę języka napisów, pauzę i przewijanie.
-- [ ] Potwierdzić prawa do wszystkich materiałów prezentowanych publicznie.
 - [ ] Zweryfikować teksty i czasy napisów przed oznaczeniem ich jako dokładne.
 - [ ] Uzgodnić zakres demonstracji oraz wyraźnie oddzielić funkcje dostępne
       od planowanych.
 
 ## Kierunek długofalowy
 
-Rozwój obejmuje samodzielną obsługę katalogu przez redakcję, rozszerzenie
-możliwości odkrywania poezji oraz przygotowanie aplikacji do długoterminowej
-eksploatacji. Zakres i mierniki rezultatu należy dostosować do programu
-finansowania, liczby materiałów i potrzeb odbiorców.
+Dalszy rozwój obejmuje panel administracyjny, usprawnienie odtwarzania,
+kolekcje tematyczne i wybór poezji według nastroju oraz rozbudowę Edukacji.
 
 ---
 
@@ -381,7 +368,7 @@ button and native HTML5 audio controls; it does not fabricate artists,
 poets, titles or transcripts.
 
 **Do not import automatically.** First inspect the real MP3 files on QNAP,
-verify the desired title and permission to publish each recording, and
+verify the desired title and recording metadata, and
 then manually launch a one-off import. Provide the chosen file and display
 title as shell variables:
 
@@ -471,9 +458,6 @@ Manually verify:
 6. Audio/video playback still works in the library and on the home screen.
 7. Non-identified recordings are not attributed to a poet or performer.
 
-**Publication rights:** verified titles and literary facts do not grant
-permission to publicly stream commercially issued recordings or reproduce
-protected poems. Validate permissions before continuing public distribution.
 The separate future roadmap item for time-synchronized captions remains a
 plan, not an implemented feature.
 
@@ -585,9 +569,6 @@ Do not infer other tracks, biographies, performers or transcript texts
 from their filenames. The two existing frontend pages should later
 read these persisted records instead of hardcoded title matches.
 
-**Rights:** linking descriptive metadata does not imply permission to
-publicly distribute a text, performance, or recorded album.
-
 
 ### Stage 13: Verified catalog data population (manual, completed)
 
@@ -683,8 +664,7 @@ Until a YouTube record exists, it continues to show the original empty state.
 
 The requested film is identified by external educational references as
 **The Love Song of J. Alfred Prufrock**, by **T. S. Eliot**, read by
-**Anthony Hopkins**, video ID `PLNsPhKlucY`. The live YouTube page and
-current permission to embed must still be checked in an actual browser.
+**Anthony Hopkins**, video ID `PLNsPhKlucY`. Check playback of the live YouTube embed in an actual browser.
 Use the original publisher's video via iframe; never download or rehost it.
 Supporting identification references:
 - https://www.academia.edu/15331985/a_Spring_2015_Swarthmore_College_survey_course_in_Modern_American_Poetry_from_Whitman_and_Dickinson_to_the_present_
@@ -968,9 +948,7 @@ docker compose --env-file .env -f compose.yaml ps
 6. Revisit the original home rails, Wiersz na dziś, Biblioteka, and
    artist/poet pages. Check there are no regressions.
 
-Search is a navigation feature, not proof of public-distribution rights.
-Before an external demo, confirm permissions for any publicly accessible
-poems, recordings and video excerpts, and verify the public domain/route.
+Before an external demo, verify the media links and public domain/route.
 
 
 ---
@@ -993,9 +971,8 @@ Zakres wdrożony w gałęzi `feature/poetrystream-synced-reading`:
    zweryfikowaną składniowo lokalizację HTTPS w domenie `archive.org`
    (lub jej subdomenie) wskazującą na MP3. Strumień idzie bezpośrednio
    z archive.org; nic nie jest kopiowane do QNAP ani bazy. Istniejące
-   nagrania lokalne i YouTube działają jak dotychczas. Dostępność,
-   ciągłość linków i prawo do publicznego udostępniania trzeba osobno
-   sprawdzić przed pokazem.
+   nagrania lokalne i YouTube działają jak dotychczas. Przed pokazem
+   sprawdzić dostępność źródeł i działanie linków.
 3. **API tekstów**: `GET /api/v1/media/{uuid}/transcript` zwraca
    język, status weryfikacji, tekst, `startOffsetMs`, posortowane wersy
    oraz opcjonalne `startMs` / `endMs`. Endpoint nie udostępnia tekstów
@@ -1017,7 +994,7 @@ Zakres wdrożony w gałęzi `feature/poetrystream-synced-reading`:
    Profil utworu odsyła bezpośrednio do odtwarzania z napisami.
 
 **Działania redakcyjne przed zaakceptowaniem dokładnej synchronizacji:**
-sprawdzić pełne teksty i prawa, odsłuchać każde z pięciu źródeł,
+sprawdzić pełne teksty i odsłuchać każde z pięciu źródeł,
 uzupełnić zweryfikowane czasy `start_ms` i `end_ms` dla wszystkich wersów
 oraz po weryfikacji oznaczyć transkrypcję `VERIFIED`.
 Nie stosować automatycznego statusu `VERIFIED` dla orientacyjnego importu.
@@ -1067,19 +1044,17 @@ Stary nieustalony język zachowujemy jako `und`; nie przypisujemy go fałszywie 
 Dotychczasowy `media_item.transcript_status` jest polem historycznym;
 status każdej ścieżki jest teraz źródłem prawdy. Istniejące ścieżki zachowują widoczność.
 Nowe ścieżki wprowadzane SQL domyślnie są prywatne (`public_visible=false`);
-status DRAFT nie jest zgodą na publikację, a VERIFIED nie zastępuje weryfikacji praw.
+status weryfikacji tekstu i jego widoczność są niezależnymi polami.
 
 - `GET /api/v1/media/{uuid}/transcripts` — lista publicznych ścieżek (pusta lista, gdy brak), 404 dla nieopublikowanego/nieznanego nagrania.
 - Dotychczasowy `GET /api/v1/media/{uuid}/transcript` pozostaje kompatybilny (PL, następnie EN, następnie inny dostępny język; 404 dla braku).
 - Brak publicznego zapisu i edytora. Docelowo panel administratora edytuje te rekordy i czasy.
 
-Przekład Eliota przez Mariana Polaka-Chlabicza (Tekstualia 2/2024) został
-dostarczony przez właściciela. Nie umieszczamy chronionego tekstu w publicznym
-repozytorium ani publicznym API przed potwierdzeniem uprawnień. Wprowadzić
-do bazy prywatnie jako PL, z nazwiskiem tłumacza, po wskazaniu właściwego
-UUID nagrania. Oryginał EN wymaga potwierdzenia źródła i praw. Czasy obu
-wersji wymagają odsłuchu; bez kompletnych czasów nie oznaczać jako VERIFIED.
-Brak nagrania audio może być uzupełniony później legalnie dostarczonym MP3.
+Przekład Eliota przez Mariana Polaka-Chlabicza (Tekstualia 2/2024) wprowadzić
+jako ścieżkę PL ze statusem DRAFT i `public_visible=false`, po wskazaniu
+właściwego UUID nagrania. Dla ścieżki EN sprawdzić źródło i zgodność tekstu
+z nagraniem. Czasy obu wersji wymagają odsłuchu; bez kompletnych czasów
+nie oznaczać ich jako VERIFIED. Brakujące audio można uzupełnić plikiem MP3.
 
 ### Wdrożenie i odbiór
 
