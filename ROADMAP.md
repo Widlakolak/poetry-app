@@ -15,22 +15,7 @@ Szczegóły: [plan najbliższych prac](docs/PRODUCT_BACKLOG.md#etap-196).
 
 ## Dalszy rozwój
 
-### Etap 20 — interfejs PL/EN
-
-- Polski i angielski interfejs, w tym menu, przyciski i komunikaty.
-- Wersje językowe tytułów, opisów, biogramów i tekstów.
-- Niezależny wybór języka interfejsu i napisów.
-- Zapamiętanie wybranego języka.
-
-### Etap 21 — CMS i proces publikacji
-
-- Logowanie do panelu administracyjnego.
-- Dodawanie, edycja i usuwanie nagrań, utworów, poetów i wykonawców.
-- Zarządzanie biogramami, grafikami i opisami.
-- Edycja tekstów, tłumaczeń i znaczników czasu napisów z podglądem nagrania.
-- Zarządzanie kolekcjami i kategoriami edukacyjnymi bez zmian kodu aplikacji.
-
-### Etap 22 — odtwarzacz i dostęp do szczegółów
+### Etap 20 — odtwarzacz i dostęp do szczegółów
 
 - Pierwsze kliknięcie utworu uruchamia dostępne nagranie audio
   w miniodtwarzaczu na dole bieżącego ekranu.
@@ -38,11 +23,11 @@ Szczegóły: [plan najbliższych prac](docs/PRODUCT_BACKLOG.md#etap-196).
   i dostępnego wideo.
 - Napisy i tłumaczenia przełączane tak jak w obecnej wersji.
 
-### Etap 23 — kolekcje i nastroje
+### Etap 21 — kolekcje i nastroje
 
 - Kolekcje poezji według epok, krajów i tematyki.
 - Wybór utworów według nastroju.
-- Przypisywanie utworów do kolekcji i kategorii w panelu administracyjnym.
+- Przypisywanie utworów do kolekcji i kategorii; obsługa w panelu administracyjnym w etapie 25.
 
 Przykładowe kolekcje: poezja polska XX wieku, poezja amerykańska,
 poezja współczesna, romantyzm, odrodzenie.
@@ -50,17 +35,32 @@ poezja współczesna, romantyzm, odrodzenie.
 Przykładowe nastroje: zakochanie, samotność, tęsknota, strata bliskiej
 osoby, zachwyt nad światem, lęk przed przemijaniem.
 
-### Etap 24 — rozbudowa edukacji
+### Etap 22 — rozbudowa edukacji
 
 - Podział obecnych kategorii edukacyjnych na polecane wiersze,
   opracowania, biogramy poetów i podcasty.
 - Powiązanie materiałów z utworami, twórcami i poziomem edukacyjnym.
-- Zarządzanie treściami z panelu administracyjnego.
+- Zarządzanie treściami z panelu administracyjnego w etapie 25.
 
-### Etap 25 — ulubione
+### Etap 23 — ulubione
 
 - Zapisywanie i usuwanie ulubionych utworów.
 - Wyświetlanie zapisanych pozycji w zakładce Ulubione.
+
+### Etap 24 — interfejs PL/EN
+
+- Polski i angielski interfejs, w tym menu, przyciski i komunikaty.
+- Wersje językowe tytułów, opisów, biogramów i tekstów.
+- Niezależny wybór języka interfejsu i napisów.
+- Zapamiętanie wybranego języka.
+
+### Etap 25 — CMS i proces publikacji
+
+- Logowanie do panelu administracyjnego.
+- Dodawanie, edycja i usuwanie nagrań, utworów, poetów i wykonawców.
+- Zarządzanie biogramami, grafikami i opisami.
+- Edycja tekstów, tłumaczeń i znaczników czasu napisów z podglądem nagrania.
+- Zarządzanie kolekcjami i kategoriami edukacyjnymi bez zmian kodu aplikacji.
 
 ## Uwagi do rozwoju
 
