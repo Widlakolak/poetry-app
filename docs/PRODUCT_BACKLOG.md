@@ -22,13 +22,13 @@ API i infrastruktury.
       w interpretacji fragmenty.
 - [ ] Uzupełnić czasy napisów dla dostępnych materiałów.
 
-## Odtwarzacz — etap 22
+## Odtwarzacz — etap 20
 
 - [ ] Uruchamianie audio po pierwszym kliknięciu tytułu.
 - [ ] Miniodtwarzacz na dole ekranu.
 - [ ] Drugie kliknięcie otwiera szczegóły utworu: tekst, tłumaczenie i wideo.
 
-## Kolekcje — etap 23
+## Kolekcje — etap 21
 
 - [ ] Poezja polska XX wieku.
 - [ ] Poezja amerykańska.
@@ -37,7 +37,7 @@ API i infrastruktury.
 - [ ] Odrodzenie.
 - [ ] Kolejne kolekcje w miarę rozbudowy katalogu.
 
-## Nastroje — etap 23
+## Nastroje — etap 21
 
 - [ ] Zakochanie.
 - [ ] Samotność.
@@ -46,7 +46,7 @@ API i infrastruktury.
 - [ ] Zachwyt nad światem.
 - [ ] Lęk przed przemijaniem.
 
-## Edukacja — etap 24
+## Edukacja — etap 22
 
 W ramach obecnych poziomów edukacyjnych dodać podział na:
 
@@ -57,5 +57,5 @@ W ramach obecnych poziomów edukacyjnych dodać podział na:
 
 ## Pozostałe etapy
 
-Pełny interfejs PL/EN, panel administracyjny i ulubione:
+Ulubione (etap 23), pełny interfejs PL/EN (etap 24) i panel administracyjny (etap 25):
 [ROADMAP.md](../ROADMAP.md).
