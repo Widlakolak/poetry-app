@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { BookOpen } from "lucide-react";
 import { creatorSlug, fetchPoets, type CreatorRecord } from "./catalogApi";
+import CreatorPortrait from "./CreatorPortrait";
 import HorizontalCardRail from "./HorizontalCardRail";
 
 export default function PoetsPreview() {
@@ -59,9 +60,7 @@ export default function PoetsPreview() {
         key: creator.id,
         content: (
           <a className="catalog-person-card" href={"/poeci/" + creatorSlug(creator.displayName)}>
-            <span className="catalog-person-mark" aria-hidden="true">
-              <BookOpen size={26} strokeWidth={1.5} />
-            </span>
+            <CreatorPortrait url={creator.portraitUrl} icon={BookOpen} loading="lazy" />
             <span className="catalog-person-role">POETA</span>
             <strong>{creator.displayName}</strong>
             <small>Poznaj twórczość i nagrania</small>

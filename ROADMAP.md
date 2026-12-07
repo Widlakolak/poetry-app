@@ -13,6 +13,14 @@ Kolejność etapów może ulec zmianie.
 
 Szczegóły: [plan najbliższych prac](docs/PRODUCT_BACKLOG.md#etap-196).
 
+## Etap 19.7 — portrety poetów i wykonawców
+
+- Portrety WebP w kaflach na ekranie głównym i w profilach obu ról.
+- Import przygotowanych plików dla potwierdzonych UUID z istniejącego katalogu.
+- Wdrożenie, import i odbiór na QNAP do wykonania po publikacji obrazów.
+
+[Instrukcja wdrożenia, importu i odbioru](docs/CREATOR_PORTRAITS.md)
+
 ## Dalszy rozwój
 
 ### Etap 20 — globalny miniodtwarzacz

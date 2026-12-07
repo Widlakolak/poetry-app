@@ -834,6 +834,17 @@ code {
   max-width: 720px;
 }
 
+.creator-profile {
+  display: grid;
+  grid-template-columns: clamp(110px, 30vw, 220px) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(14px, 3vw, 32px);
+}
+
+.creator-profile h1 {
+  overflow-wrap: anywhere;
+}
+
 .editorial-meta {
   color: var(--olive);
   font-size: 13px;
@@ -1134,8 +1145,7 @@ code {
   flex-direction: column;
   align-items: flex-start;
   min-width: 0;
-  min-height: 210px;
-  padding: 20px;
+  padding: 12px 12px 16px;
   border: 1px solid var(--line);
   border-radius: 16px;
   color: var(--ink);
@@ -1150,19 +1160,36 @@ code {
   background-color: #f8f7f1;
 }
 
-.catalog-person-mark {
+.creator-portrait {
+  position: relative;
   display: grid;
   place-items: center;
-  width: 54px;
-  height: 54px;
-  border-radius: 14px;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 10px;
   color: var(--olive-dark);
+  background: radial-gradient(ellipse at 42% 28%, #eeeade, #e0e1d3);
+}
+
+.creator-portrait img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   background: #e9e8dd;
+  object-fit: cover;
+  object-position: center 35%;
+}
+
+.creator-portrait-icon {
+  width: 24%;
+  height: auto;
+  max-width: 48px;
 }
 
 .catalog-person-role {
-  margin-top: auto;
-  padding-top: 26px;
+  margin-top: 14px;
   color: var(--olive);
   font-size: 10px;
   font-weight: 700;
@@ -1281,9 +1308,16 @@ code {
 }
 
 @media (max-width: 420px) {
-  .catalog-person-card {
-    min-height: 196px;
-    padding: 17px;
+  .creator-profile {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .creator-profile > div {
+    grid-row: 1;
+  }
+
+  .creator-profile .creator-portrait {
+    width: min(160px, 100%);
   }
 
   .catalog-media-body {

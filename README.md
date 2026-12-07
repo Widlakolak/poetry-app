@@ -99,6 +99,11 @@ Najbliższy etap 19.6 obejmuje zmianę układu odtwarzacza audio i napisów.
 Uwagi do MVP oraz plan najbliższych prac zapisano w
 [docs/PRODUCT_BACKLOG.md](docs/PRODUCT_BACKLOG.md).
 
+Etap 19.7 dodaje portrety poetów i wykonawców na ekranie głównym i w profilach.
+Twórcy bez zdjęcia są wyświetlani z ikoną swojej roli. Import plików i odbiór
+na QNAP wymagają wykonania po publikacji obrazów.
+[Instrukcja wdrożenia i importu portretów](docs/CREATOR_PORTRAITS.md)
+
 ### Zrealizowany etap UX — poziome kafelki (etap 17)
 
 Kafle twórców i nagrań obsługują gesty, przewijanie, klawiaturę oraz stany

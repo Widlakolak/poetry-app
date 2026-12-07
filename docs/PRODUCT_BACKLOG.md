@@ -17,13 +17,14 @@ API i infrastruktury.
 ## Materiały
 
 - [ ] Uzupełnić katalog o dostarczone nagrania, teksty i tłumaczenia.
-- [ ] Dodać dostarczone portrety poetów.
+- [ ] Zaimportować dostępne portrety poetów i wykonawców oraz odebrać etap 19.7
+      na QNAP. [Instrukcja](CREATOR_PORTRAITS.md)
 - [ ] Wycofać nagrania Piotra Natera i Niny Brown z publicznego katalogu
       i zastąpić je dostarczonymi interpretacjami.
 - [ ] Dodać całe słuchowisko „Nie głaskało nas życie po głowie” na podstawie
       wierszy i listów Władysława Broniewskiego, w wykonaniu Marii i Jana Peszków.
-- [ ] Uzupełnić portrety wykonawców po otrzymaniu zdjęć; ewentualnie
-      wykorzystać odpowiedni kadr z dostarczonego nagrania.
+- [ ] Uzupełnić portrety Marii Peszek i Jana Peszka po przygotowaniu zdjęć.
+      Portrety osób, których brakuje w katalogu, przypisać po dodaniu twórców.
 - [ ] Dodać wersję audio nagrania Anthony'ego Hopkinsa, gdy będzie dostępna.
 - [ ] Sprawdzić zgodność tekstu Prufrock z nagraniem, w tym pominięte
       w interpretacji fragmenty.
