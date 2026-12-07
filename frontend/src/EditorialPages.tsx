@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import CreatorPortrait from "./CreatorPortrait";
 import { ArrowLeft, BookOpen, ExternalLink, Headphones } from "lucide-react";
 import {
   creatorSlug,
@@ -84,6 +85,7 @@ function PoetPage({ slug }: { slug: string }) {
     <main className="home-content editorial-content">
       <a className="editorial-back" href="/"><ArrowLeft size={16} aria-hidden="true" /> Ekran główny</a>
       <header className="editorial-hero">
+        <CreatorPortrait creator={creator} className="editorial-person-portrait" />
         <p className="eyebrow">POECI</p>
         <h1>{creator.displayName}</h1>
         {editorial ? <p className="editorial-meta">Polska · {editorial.years}</p> : null}

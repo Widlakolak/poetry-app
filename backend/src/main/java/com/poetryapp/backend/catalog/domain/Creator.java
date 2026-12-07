@@ -28,6 +28,9 @@ public class Creator {
     @Column(columnDefinition = "text")
     private String biography;
 
+    @Column(name = "portrait_key", length = 180)
+    private String portraitKey;
+
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
 
@@ -52,4 +55,6 @@ public class Creator {
     public UUID getId() { return id; }
     public String getDisplayName() { return displayName; }
     public String getBiography() { return biography; }
+    public String getPortraitKey() { return portraitKey; }
+    public void setPortraitKey(String portraitKey) { this.portraitKey = portraitKey; }
 }

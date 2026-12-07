@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import CreatorPortrait from "./CreatorPortrait";
 import { ArrowLeft, BookOpen, Headphones, UsersRound } from "lucide-react";
 import {
   creatorSlug,
@@ -90,6 +91,7 @@ export default function ArtistPage({ slug }: { slug: string }) {
         <ArrowLeft size={16} aria-hidden="true" /> Ekran główny
       </a>
       <header className="editorial-hero">
+        <CreatorPortrait creator={artist} className="editorial-person-portrait" />
         <p className="eyebrow">ARTYŚCI</p>
         <h1>{artist.displayName}</h1>
         <p className="editorial-lead">

@@ -1906,3 +1906,22 @@ code {
 .caption-flag:disabled { opacity:.35; cursor:not-allowed; }
 .caption-flag:focus-visible, .education-stage summary:focus-visible { outline:3px solid var(--olive-dark); outline-offset:3px; }
 .timed-youtube-frame iframe { min-height:200px; }
+
+.catalog-person-portrait {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center 30%;
+  border-radius: 14px;
+}
+
+.editorial-person-portrait {
+  display: block;
+  width: min(180px, 100%);
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 30%;
+  border-radius: 16px;
+  margin-bottom: 20px;
+}
