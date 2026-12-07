@@ -22,6 +22,8 @@ public interface LiteraryWorkRepository extends JpaRepository<LiteraryWork, UUID
 
     List<LiteraryWork> findAllByRecordings_Id(UUID mediaId);
 
+    boolean existsBySlugAndRecordings_Id(String slug, UUID mediaId);
+
     Optional<LiteraryWork> findBySlugAndPublishedTrue(String slug);
 
     @Query("""
