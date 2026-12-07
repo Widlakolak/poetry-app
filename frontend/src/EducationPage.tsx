@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { ArrowLeft, BookOpen, ChevronDown, ChevronRight, ExternalLink, GraduationCap, Heart, Pencil, Play } from "lucide-react";
-import { fetchWorks, creatorSlug, type WorkRecord } from "./catalogApi";
+import { fetchWorks, creatorSlug, recordingPath, type WorkRecord } from "./catalogApi";
 
 type Entry = { author: string; title: string; searchTitle?: string };
 type Group = { title: string; entries: Entry[] };
@@ -144,7 +144,7 @@ export function EducationPage() {
                       {group.entries.map((entry) => {
                         const work = match(entry);
                         const hasRecording = Boolean(work?.recordings.length);
-                        const href = work ? (work.recordings.length === 1 ? "/nagrania/" + work.recordings[0].id : "/utwory/" + work.slug) : undefined;
+                        const href = work ? (work.recordings.length === 1 ? recordingPath(work.recordings[0]) : "/utwory/" + work.slug) : undefined;
                         const general = entry.title === "Wybrane wiersze" || entry.title === "Wybrane teksty";
                         return (
                           <li key={entry.author + entry.title}>
@@ -155,7 +155,7 @@ export function EducationPage() {
                             {href ? (
                               <a className={hasRecording ? "education-action education-action-play" : "education-action"}
                                 href={href}
-                                aria-label={(hasRecording ? "Słuchaj: " : "O utworze: ") + entry.title + " — " + entry.author}>
+                                aria-label={(hasRecording ? "Słuchaj: " : "O utworze: ") + entry.title + " - " + entry.author}>
                                 {hasRecording ? <Play size={15} fill="currentColor" aria-hidden="true" /> : <ChevronRight size={16} aria-hidden="true" />}
                                 {hasRecording ? "Słuchaj" : "O utworze"}
                               </a>

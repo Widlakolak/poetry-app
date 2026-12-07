@@ -1,5 +1,5 @@
 // Production catalog metadata is loaded from PostgreSQL via read-only API.
-// Editorial source notes are kept separately; media associations use UUIDs.
+// Public recording links use slugs. Streaming and transcripts use UUIDs.
 export type CreatorRecord = {
   id: string;
   displayName: string;
@@ -7,12 +7,29 @@ export type CreatorRecord = {
   portraitUrl?: string | null;
 };
 
+export type CreatorLink = Pick<CreatorRecord, "id" | "displayName">;
+
+export type WorkLink = {
+  id: string;
+  slug: string;
+  title: string;
+};
+
+export type MediaRelations = {
+  authors: CreatorLink[];
+  performers: CreatorLink[];
+  works: WorkLink[];
+};
+
 export type MediaRecord = {
   id: string;
+  slug: string;
   title: string;
   mediaType: string;
   sourceType: string;
   sourceUrl: string | null;
+  durationMs: number | null;
+  relations?: MediaRelations;
 };
 
 export type TranscriptSegment = {
@@ -32,13 +49,6 @@ export type TranscriptRecord = {
   segments: TranscriptSegment[];
 };
 
-export type RecordingRecord = {
-  id: string;
-  title: string;
-  mediaType: string;
-  sourceType: string;
-};
-
 export type WorkRecord = {
   id: string;
   slug: string;
@@ -46,7 +56,7 @@ export type WorkRecord = {
   summary: string | null;
   authorId: string;
   authorName: string;
-  recordings: RecordingRecord[];
+  recordings: MediaRecord[];
 };
 
 type CatalogPage<T> = {
@@ -59,13 +69,37 @@ function isObject(value: unknown): value is Record<string, unknown> {
   return value !== null && typeof value === "object" && !Array.isArray(value);
 }
 
+const recordingSlugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const uuidPattern = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+
+function isCreatorLink(value: unknown): value is CreatorLink {
+  return isObject(value) && typeof value.id === "string" && typeof value.displayName === "string";
+}
+
+function isWorkLink(value: unknown): value is WorkLink {
+  return isObject(value) && typeof value.id === "string"
+    && typeof value.slug === "string" && typeof value.title === "string";
+}
+
+function isMediaRelations(value: unknown): value is MediaRelations {
+  return isObject(value)
+    && Array.isArray(value.authors) && value.authors.every(isCreatorLink)
+    && Array.isArray(value.performers) && value.performers.every(isCreatorLink)
+    && Array.isArray(value.works) && value.works.every(isWorkLink);
+}
+
 function isMedia(value: unknown): value is MediaRecord {
   return isObject(value)
     && typeof value.id === "string"
+    && typeof value.slug === "string" && recordingSlugPattern.test(value.slug)
+    && !uuidPattern.test(value.slug)
     && typeof value.title === "string"
     && typeof value.mediaType === "string"
     && typeof value.sourceType === "string"
-    && (value.sourceUrl === null || typeof value.sourceUrl === "string");
+    && (value.sourceUrl === null || typeof value.sourceUrl === "string")
+    && (value.durationMs === null || (typeof value.durationMs === "number"
+      && Number.isSafeInteger(value.durationMs) && value.durationMs >= 0))
+    && (value.relations === undefined || isMediaRelations(value.relations));
 }
 
 function isTranscript(value: unknown): value is TranscriptRecord {
@@ -86,14 +120,6 @@ function isTranscript(value: unknown): value is TranscriptRecord {
       && (segment.endMs === null || (Number.isSafeInteger(segment.endMs) && (segment.endMs as number) >= 0)));
 }
 
-function isRecording(value: unknown): value is RecordingRecord {
-  return isObject(value)
-    && typeof value.id === "string"
-    && typeof value.title === "string"
-    && typeof value.mediaType === "string"
-    && typeof value.sourceType === "string";
-}
-
 function isCreator(value: unknown): value is CreatorRecord {
   return isObject(value)
     && typeof value.id === "string"
@@ -112,7 +138,7 @@ function isWork(value: unknown): value is WorkRecord {
     && typeof value.authorId === "string"
     && typeof value.authorName === "string"
     && Array.isArray(value.recordings)
-    && value.recordings.every(isRecording);
+    && value.recordings.every(isMedia);
 }
 
 function isPage<T>(
@@ -159,12 +185,38 @@ export function fetchMedia(signal: AbortSignal): Promise<MediaRecord[]> {
   return loadAllPages("/api/v1/media", isMedia, signal);
 }
 
-export async function fetchMediaById(id: string, signal: AbortSignal): Promise<MediaRecord | null> {
-  const response = await fetch("/api/v1/media/" + encodeURIComponent(id), { signal });
+export function recordingPath(recording: Pick<MediaRecord, "slug">): string {
+  return "/nagrania/" + recording.slug;
+}
+
+export async function fetchMediaPage(page: number, size: number, signal: AbortSignal) {
+  const payload = await loadJson(`/api/v1/media?page=${page}&size=${size}`, signal);
+  if (!isPage(payload, isMedia) || payload.page !== page || !("totalElements" in payload)
+      || typeof payload.totalElements !== "number" || !Number.isSafeInteger(payload.totalElements)
+      || payload.totalElements < 0) {
+    throw new Error("Invalid media page response");
+  }
+  return { ...payload, totalElements: payload.totalElements };
+}
+
+export async function fetchRecording(address: string, signal: AbortSignal): Promise<MediaRecord | null> {
+  const legacyAddress = uuidPattern.test(address);
+  if (!legacyAddress && !recordingSlugPattern.test(address)) return null;
+
+  const response = await fetch("/api/v1/media/" + (legacyAddress ? "" : "by-slug/")
+    + encodeURIComponent(address), { signal });
   if (response.status === 404) return null;
   if (!response.ok) throw new Error("Media request failed: " + response.status);
   const payload: unknown = await response.json();
-  if (!isMedia(payload) || payload.id !== id) throw new Error("Invalid media response");
+  if (!isMedia(payload) || (legacyAddress ? payload.id !== address.toLowerCase() : payload.slug !== address)) {
+    throw new Error("Invalid media response");
+  }
+  return payload;
+}
+
+export async function fetchMediaRelations(id: string, signal: AbortSignal): Promise<MediaRelations> {
+  const payload = await loadJson("/api/v1/media/" + encodeURIComponent(id) + "/relations", signal);
+  if (!isMediaRelations(payload)) throw new Error("Invalid recording relations response");
   return payload;
 }
 
@@ -188,10 +240,10 @@ export function fetchArtists(signal: AbortSignal): Promise<CreatorRecord[]> {
 export function fetchArtistRecordings(
   creatorId: string,
   signal: AbortSignal,
-): Promise<RecordingRecord[]> {
+): Promise<MediaRecord[]> {
   return loadAllPages(
     "/api/v1/creators/" + encodeURIComponent(creatorId) + "/media?role=ARTIST",
-    isRecording,
+    isMedia,
     signal,
   );
 }

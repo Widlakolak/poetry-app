@@ -14,29 +14,33 @@ Aktualizacja: 07.12.2026.
 Zakres: istniejący widok nagrania i CSS. Bez zmian bazy danych,
 API i infrastruktury.
 
-## Etap 19.7 — odebrany na QNAP
+## Etap 19.7 - odebrany na QNAP
 
 - [x] Portrety na ekranie głównym i profilach, właściwe proporcje i ikony zastępcze.
 - [x] Responsywność, poziome przewijanie kafelków, dotychczasowe nagrania i napisy.
 - [x] Import portretu Mirona Białoszewskiego. [Instrukcja portretów](CREATOR_PORTRAITS.md)
 
-## Etap 19.8 — aktualizacja katalogu
+## Etap 19.8 - aktualizacja katalogu
 
-- [ ] Wykonać inwentaryzację i zatwierdzić raport przed importem.
-- [ ] Opublikować zatwierdzone nagrania, przypisać dostępne portrety i sprawdzić odtwarzanie.
-- [ ] Potwierdzić dane „Odczepić się” i sprawdzić, czy plik jest już w katalogu.
-- [ ] Sprawdzić relację dotychczasowego MP3 Broniewskiego do dostarczonego słuchowiska.
-- [ ] Wycofać wskazane interpretacje Piotra Natera i Niny Brown po odbiorze materiałów zastępczych.
-- [ ] Uzupełnić portrety Marii Peszek i Jana Peszka po przygotowaniu zdjęć.
-- [ ] Odebrać etap na QNAP. [Procedura i checklista](CATALOG_IMPORT_19_8.md)
+- [x] Wdrożenie i odbiór na QNAP. Import przeszedł 12 z 12 testów, a archiwizacja 9 z 9.
+- [x] Opublikowano sześć filmów i dziesięć portretów.
+- [x] Wycofano interpretacje Piotra Natera i Niny Brown. Publicznie dostępna jest jedna wersja słuchowiska Broniewskiego.
+- [x] Zachowano dotychczasowe nagrania, napisy i powiązania. [Procedura](CATALOG_IMPORT_19_8.md)
 
-## Etapy 19.9–19.11 — teksty, synchronizacja i końcowy odbiór
+## Etap 19.8.1 - nawigacja i treści katalogowe
 
-- [ ] 19.9 — zaimportować 14 przygotowanych tekstów PL/EN dla siedmiu utworów.
-- [ ] 19.10 — zweryfikować teksty i uzupełnić czasy napisów, w tym sprawdzić pominięte fragmenty Prufrock.
-- [ ] 19.11 — przeprowadzić końcowy odbiór MVP na QNAP.
+- [x] Bezpośrednie linki między poetami, wykonawcami, utworami i nagraniami.
+- [x] Biografie i opisy z bazy wraz z komunikatami dla brakujących treści.
+- [x] Trwałe slugi nagrań od V9 i przekierowania ze starych adresów UUID.
+- [ ] Odbiór na QNAP przed importem tekstów. [Instrukcja i checklista](CATALOG_NAVIGATION_19_8_1.md)
 
-## Odtwarzacz — etap 20
+## Etapy 19.9-19.11 - teksty, synchronizacja i końcowy odbiór
+
+- [ ] 19.9 - zaimportować 14 przygotowanych tekstów PL/EN dla siedmiu utworów.
+- [ ] 19.10 - zweryfikować teksty i uzupełnić czasy napisów, w tym sprawdzić pominięte fragmenty Prufrock.
+- [ ] 19.11 - przeprowadzić końcowy odbiór MVP na QNAP.
+
+## Odtwarzacz - etap 20
 
 Etap po MVP, do realizacji po uzyskaniu finansowania. Nie należy do zakresu
 obecnego MVP.
@@ -50,7 +54,7 @@ obecnego MVP.
 - [x] Przygotowano wersje audio sześciu filmów do wykorzystania w przyszłości.
 - [ ] Dodać wersję audio nagrania Anthony’ego Hopkinsa, gdy będzie dostępna.
 
-## Kolekcje — etap 21
+## Kolekcje - etap 21
 
 - [ ] Poezja polska XX wieku.
 - [ ] Poezja amerykańska.
@@ -59,7 +63,7 @@ obecnego MVP.
 - [ ] Odrodzenie.
 - [ ] Kolejne kolekcje w miarę rozbudowy katalogu.
 
-## Nastroje — etap 21
+## Nastroje - etap 21
 
 - [ ] Zakochanie.
 - [ ] Samotność.
@@ -68,7 +72,7 @@ obecnego MVP.
 - [ ] Zachwyt nad światem.
 - [ ] Lęk przed przemijaniem.
 
-## Edukacja — etap 22
+## Edukacja - etap 22
 
 W ramach obecnych poziomów edukacyjnych dodać podział na:
 

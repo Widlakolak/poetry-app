@@ -110,6 +110,7 @@ class CatalogImportIntegrationTest {
 
         catalog.process(entry, source, false);
         var recording = media.findBySha256(source.sha256()).orElseThrow();
+        assertEquals("laka", recording.getSlug());
         assertEquals(12345L, recording.getDurationMs());
         var workId = works.findBySlug("laka").orElseThrow().getId();
         assertEquals(savedPoet.getId(), jdbc.queryForObject("SELECT author_id FROM literary_work", UUID.class));
@@ -144,6 +145,7 @@ class CatalogImportIntegrationTest {
 
         var enriched = media.findAll().getFirst();
         assertEquals(legacy.getId(), enriched.getId());
+        assertEquals("track-02", enriched.getSlug());
         assertEquals(legacy.getPublishedAt().truncatedTo(java.time.temporal.ChronoUnit.MILLIS),
                 enriched.getPublishedAt().truncatedTo(java.time.temporal.ChronoUnit.MILLIS));
         assertEquals(legacy.getStorageKey(), enriched.getStorageKey());
@@ -247,6 +249,7 @@ class CatalogImportIntegrationTest {
         var newSource = importer.inspectPrepared(prepared, replacement.source());
         catalog.process(replacement, newSource, false);
         var retained = media.findBySha256(newSource.sha256()).orElseThrow();
+        assertEquals("laka-jan-zdzblo", retained.getSlug());
         var artist = creators.findAll().stream().filter(c -> c.getDisplayName().equals(ARTIST.name())).findFirst().orElseThrow();
         List<Person> targets = List.of(new Person(ARTIST.name(), artist.getId()));
         var plan = archive.preview(targets);

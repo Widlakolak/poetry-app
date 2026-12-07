@@ -8,6 +8,7 @@ import java.util.UUID;
 
 import com.poetryapp.backend.catalog.domain.Creator;
 import com.poetryapp.backend.catalog.domain.CreatorRole;
+import com.poetryapp.backend.catalog.domain.LiteraryWork;
 import com.poetryapp.backend.catalog.domain.MediaCredit;
 import com.poetryapp.backend.catalog.domain.MediaItem;
 import com.poetryapp.backend.catalog.domain.MediaSourceType;
@@ -44,16 +45,24 @@ class CreatorMediaControllerIntegrationTest {
     private EntityManager entityManager;
 
     @Test
-    void shouldReturnOnlyPublishedArtistRecordingsWithoutExposingOtherCredits() throws Exception {
+    void shouldReturnOnlyPublishedArtistRecordingsWithConfirmedLinks() throws Exception {
         Creator performer = creators.saveAndFlush(new Creator("Wykonawca testowy", null));
         Creator poet = creators.saveAndFlush(new Creator("Poeta testowy", null));
 
         MediaItem published = createVideo("Opublikowane nagranie", true);
         MediaItem processing = createVideo("Nieopublikowane nagranie", false);
         MediaItem poetOnly = createVideo("Bez kredytu artysty", true);
+        MediaItem archived = createVideo("Wycofane nagranie", true);
+        archived.archive();
+
+        LiteraryWork linkedWork = new LiteraryWork("powiazany-utwor", "Powiązany utwór", null, poet);
+        linkedWork.addRecording(published);
+        linkedWork.publish();
+        entityManager.persist(linkedWork);
 
         entityManager.persist(new MediaCredit(published, performer, CreatorRole.ARTIST));
         entityManager.persist(new MediaCredit(processing, performer, CreatorRole.ARTIST));
+        entityManager.persist(new MediaCredit(archived, performer, CreatorRole.ARTIST));
         entityManager.persist(new MediaCredit(poetOnly, performer, CreatorRole.POET));
         entityManager.persist(new MediaCredit(published, poet, CreatorRole.POET));
         entityManager.flush();
@@ -65,7 +74,11 @@ class CreatorMediaControllerIntegrationTest {
                 .andExpect(jsonPath("$.content.length()").value(1))
                 .andExpect(jsonPath("$.content[0].id").value(published.getId().toString()))
                 .andExpect(jsonPath("$.content[0].title").value("Opublikowane nagranie"))
-                .andExpect(jsonPath("$.content[0].sourceType").value("YOUTUBE"));
+                .andExpect(jsonPath("$.content[0].sourceType").value("YOUTUBE"))
+                .andExpect(jsonPath("$.content[0].slug").value(published.getSlug()))
+                .andExpect(jsonPath("$.content[0].relations.authors[0].id").value(poet.getId().toString()))
+                .andExpect(jsonPath("$.content[0].relations.authors.length()").value(1))
+                .andExpect(jsonPath("$.content[0].relations.works[0].slug").value("powiazany-utwor"));
 
         mvc.perform(get("/api/v1/creators").param("role", "ARTIST"))
                 .andExpect(status().isOk())
@@ -107,6 +120,7 @@ class CreatorMediaControllerIntegrationTest {
     private MediaItem createVideo(String title, boolean publish) {
         MediaItem media = new MediaItem(
                 title,
+                "test-" + UUID.randomUUID(),
                 MediaType.VIDEO,
                 MediaSourceType.YOUTUBE,
                 "https://www.youtube.com/watch?v=PLNsPhKlucY",

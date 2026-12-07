@@ -2,6 +2,7 @@ package com.poetryapp.backend.catalog.api;
 
 import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 import com.poetryapp.backend.catalog.domain.LiteraryWork;
@@ -17,11 +18,11 @@ public record LiteraryWorkResponse(
         String authorName,
         List<MediaItemResponse> recordings) {
 
-    public static LiteraryWorkResponse from(LiteraryWork work) {
+    public static LiteraryWorkResponse from(LiteraryWork work, Map<UUID, MediaRelationsResponse> relations) {
         List<MediaItemResponse> publishedRecordings = work.getRecordings().stream()
                 .filter(media -> media.getPublicationStatus() == PublicationStatus.PUBLISHED)
                 .sorted(Comparator.comparing(MediaItem::getTitle).thenComparing(MediaItem::getId))
-                .map(MediaItemResponse::from)
+                .map(media -> MediaItemResponse.from(media, relations.get(media.getId())))
                 .toList();
 
         return new LiteraryWorkResponse(

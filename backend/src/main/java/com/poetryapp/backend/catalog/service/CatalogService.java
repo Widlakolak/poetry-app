@@ -1,10 +1,12 @@
 package com.poetryapp.backend.catalog.service;
 
 import java.io.IOException;
+import java.util.List;
 import java.util.UUID;
 
 import com.poetryapp.backend.catalog.api.CreatorResponse;
 import com.poetryapp.backend.catalog.api.MediaItemResponse;
+import com.poetryapp.backend.catalog.api.MediaRelationsResponse;
 import com.poetryapp.backend.catalog.api.PageResponse;
 import com.poetryapp.backend.catalog.domain.Creator;
 import com.poetryapp.backend.catalog.domain.CreatorRole;
@@ -28,14 +30,17 @@ public class CatalogService {
     private final MediaItemRepository mediaItemRepository;
     private final CreatorRepository creatorRepository;
     private final CreatorPortraitStorage portraitStorage;
+    private final MediaRelationsService mediaRelations;
 
     public CatalogService(
             MediaItemRepository mediaItemRepository,
             CreatorRepository creatorRepository,
-            CreatorPortraitStorage portraitStorage) {
+            CreatorPortraitStorage portraitStorage,
+            MediaRelationsService mediaRelations) {
         this.mediaItemRepository = mediaItemRepository;
         this.creatorRepository = creatorRepository;
         this.portraitStorage = portraitStorage;
+        this.mediaRelations = mediaRelations;
     }
 
     public PageResponse<MediaItemResponse> getPublishedMedia(int page, int size) {
@@ -62,11 +67,23 @@ public class CatalogService {
     }
 
     public MediaItemResponse getPublishedMedia(UUID id) {
-        MediaItem mediaItem = mediaItemRepository
-                .findByIdAndPublicationStatus(id, PublicationStatus.PUBLISHED)
-                .orElseThrow(() -> new ResourceNotFoundException("Media item not found"));
+        return MediaItemResponse.from(findPublishedMedia(id));
+    }
 
-        return MediaItemResponse.from(mediaItem);
+    public MediaItemResponse getPublishedMediaBySlug(String slug) {
+        return mediaItemRepository.findBySlugAndPublicationStatus(slug, PublicationStatus.PUBLISHED)
+                .map(MediaItemResponse::from)
+                .orElseThrow(() -> new ResourceNotFoundException("Media item not found"));
+    }
+
+    public MediaRelationsResponse getPublishedMediaRelations(UUID id) {
+        findPublishedMedia(id);
+        return mediaRelations.load(List.of(id)).get(id);
+    }
+
+    private MediaItem findPublishedMedia(UUID id) {
+        return mediaItemRepository.findByIdAndPublicationStatus(id, PublicationStatus.PUBLISHED)
+                .orElseThrow(() -> new ResourceNotFoundException("Media item not found"));
     }
 
     public PageResponse<CreatorResponse> getCreators(CreatorRole role, int page, int size) {
@@ -90,10 +107,10 @@ public class CatalogService {
                 Sort.Order.desc("publishedAt"),
                 Sort.Order.asc("title")));
 
-        return PageResponse.from(mediaItemRepository
-                .findPublishedMediaCreditedToCreator(
-                        creatorId, role, PublicationStatus.PUBLISHED, pageRequest)
-                .map(MediaItemResponse::from));
+        Page<MediaItem> recordings = mediaItemRepository.findPublishedMediaCreditedToCreator(
+                creatorId, role, PublicationStatus.PUBLISHED, pageRequest);
+        var relations = mediaRelations.load(recordings.stream().map(MediaItem::getId).toList());
+        return PageResponse.from(recordings.map(media -> MediaItemResponse.from(media, relations.get(media.getId()))));
     }
 
     private PageRequest pageRequest(int page, int size, Sort sort) {

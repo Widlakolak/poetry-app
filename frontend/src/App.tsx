@@ -90,7 +90,7 @@ function BottomNavigation({ currentPage }: { currentPage: Page }) {
 export default function App() {
   const pathname = window.location.pathname.replace(/\/+$/, "") || "/";
   const currentPage: Page =
-    pathname === "/" ? "home" : pathname === "/biblioteka" ? "library" : pathname === "/szukaj" ? "search" : pathname === "/edukacja" ? "education" : pathname === "/ulubione" ? "favorites" : /^\/nagrania\/[0-9a-fA-F-]{36}\/?$/.test(pathname) ? "recording" : "editorial";
+    pathname === "/" ? "home" : pathname === "/biblioteka" ? "library" : pathname === "/szukaj" ? "search" : pathname === "/edukacja" ? "education" : pathname === "/ulubione" ? "favorites" : /^\/nagrania\/[^/]+$/.test(pathname) ? "recording" : "editorial";
 
   return (
     <div className="app-shell">
@@ -163,7 +163,7 @@ export default function App() {
       ) : currentPage === "favorites" ? (
         <FavoritesPage />
       ) : currentPage === "recording" ? (
-        <RecordingPage id={pathname.split("/")[2]} />
+        <RecordingPage address={pathname.slice("/nagrania/".length)} />
       ) : (
         <EditorialPages pathname={pathname} />
       )}

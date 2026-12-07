@@ -25,7 +25,9 @@ public interface CreatorRepository extends JpaRepository<Creator, UUID> {
                 select credit from MediaCredit credit
                 where credit.creator = creator and credit.creditRole = :role
                   and (:role <> ARTIST or credit.mediaItem.publicationStatus = PUBLISHED)
-            )
+            ) or (:role = POET and exists (
+                select work from LiteraryWork work where work.author = creator and work.published = true
+            ))
             """)
     Page<Creator> findAllByRole(@Param("role") CreatorRole role, Pageable pageable);
 

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { ArrowUpRight, Film, Music2 } from "lucide-react";
 import HorizontalCardRail from "./HorizontalCardRail";
-import { fetchMedia, type MediaRecord } from "./catalogApi";
+import { fetchMedia, recordingPath, type MediaRecord } from "./catalogApi";
 import { playbackSource } from "./playbackSource";
 
 export default function RecommendationsRail() {
@@ -72,7 +72,7 @@ export default function RecommendationsRail() {
           content: (
             <a
               className="catalog-media-card catalog-media-card-link"
-              href={"/nagrania/" + encodeURIComponent(item.id)}
+              href={recordingPath(item)}
               aria-label={"Otwórz nagranie i napisy: " + item.title}
             >
               <div className="catalog-media-cover" aria-hidden="true">

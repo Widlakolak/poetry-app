@@ -102,8 +102,11 @@ class CatalogRecordingImportService {
                             Normalizer.Form.NFC), null));
             saved.put(person, creator);
         }
+        String performer = artists.stream().map(saved::get).map(Creator::getDisplayName)
+                .filter(name -> !name.strip().equalsIgnoreCase("Nieznany"))
+                .sorted().findFirst().orElse(null);
         MediaItem recording = item != null ? item : importer.prepareCatalogItem(source, entry.title().strip(),
-                entry.durationMs());
+                entry.durationMs(), performer);
         recording.completeLocalMetadata(source.sha256(), source.source().size(), entry.durationMs());
         addCredit(recording, saved.get(author), CreatorRole.POET);
         artists.forEach(artist -> addCredit(recording, saved.get(artist), CreatorRole.ARTIST));

@@ -760,7 +760,7 @@ code {
 }
 
 .poet-preview:hover,
-.editorial-work-link:hover {
+.editorial-work-link:focus-within {
   border-color: #b3b9a6;
   background: #f8f7f1;
 }
@@ -809,6 +809,7 @@ code {
 .editorial-content {
   max-width: 850px;
   padding-top: 28px;
+  overflow-wrap: anywhere;
 }
 
 .editorial-back {
@@ -839,10 +840,6 @@ code {
   grid-template-columns: clamp(110px, 30vw, 220px) minmax(0, 1fr);
   align-items: start;
   gap: clamp(14px, 3vw, 32px);
-}
-
-.creator-profile h1 {
-  overflow-wrap: anywhere;
 }
 
 .editorial-meta {
@@ -922,10 +919,6 @@ code {
   background: #363f2e;
 }
 
-.editorial-recording {
-  font-size: 12px !important;
-}
-
 .editorial-sources {
   display: grid;
   gap: 11px;
@@ -941,13 +934,6 @@ code {
   font-size: 13px;
   line-height: 1.5;
   text-underline-offset: 3px;
-}
-
-.editorial-caution {
-  margin: 21px 0 0;
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.65;
 }
 
 @media (max-width: 520px) {
@@ -979,27 +965,6 @@ code {
   flex-direction: column;
   align-items: flex-start;
   gap: 5px;
-}
-
-.editorial-recordings {
-  list-style: none;
-  margin: 0 0 20px;
-  padding: 0;
-}
-
-.editorial-recordings li {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--line);
-  font-size: 14px;
-}
-
-.editorial-recordings li span {
-  color: var(--muted);
-  font-size: 12px;
 }
 
 /* Stage 15: native home playback and official YouTube embeds. */
@@ -1049,19 +1014,99 @@ code {
   margin-top: 12px;
 }
 
-/* Stage 16: artist recordings reuse editorial list styles without portraits. */
-.artist-recording-card {
+.catalog-text {
+  white-space: pre-line;
+}
+
+.catalog-recordings {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.catalog-recording {
   align-items: flex-start;
 }
 
-.artist-recording-card > div {
+.catalog-recording-body {
   min-width: 0;
 }
 
-.artist-recording-card .library-work-link {
-  margin-right: 12px;
+.catalog-work {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
 }
 
+.catalog-work h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.catalog-work .catalog-recordings {
+  grid-column: 1 / -1;
+}
+
+.catalog-work .catalog-recording {
+  padding: 12px 0 0;
+  border-width: 1px 0 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.catalog-recording-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: 8px;
+}
+
+.catalog-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  min-height: 36px;
+  color: var(--olive-dark);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  vertical-align: middle;
+}
+
+.catalog-recording-actions svg {
+  flex: none;
+}
+
+.catalog-recording-actions span {
+  min-width: 0;
+}
+
+.catalog-recording-actions a {
+  min-height: 44px;
+}
+
+.catalog-recording-meta {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.catalog-recording-meta > div {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: 8px;
+  align-items: baseline;
+}
+
+.catalog-recording-meta dt {
+  font-weight: 600;
+}
+
+.catalog-recording-meta dd {
+  margin: 0;
+}
 
 /* Stage 17 — shared, horizontally scrollable catalog cards. */
 .catalog-rail {
@@ -1528,16 +1573,6 @@ code {
 
 .recording-detail {
   padding-bottom: 35px;
-}
-
-.recording-work-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  margin: 3px 12px 8px 0;
-  color: var(--olive-dark);
-  font-size: 14px;
-  text-underline-offset: 3px;
 }
 
 .recording-player-panel {

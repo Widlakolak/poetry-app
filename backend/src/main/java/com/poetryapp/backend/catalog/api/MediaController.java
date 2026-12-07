@@ -26,6 +26,16 @@ public class MediaController {
         return catalogService.getPublishedMedia(page, size);
     }
 
+    @GetMapping("/by-slug/{slug}")
+    public MediaItemResponse getPublishedMediaBySlug(@PathVariable String slug) {
+        return catalogService.getPublishedMediaBySlug(slug);
+    }
+
+    @GetMapping("/{id}/relations")
+    public MediaRelationsResponse getPublishedMediaRelations(@PathVariable UUID id) {
+        return catalogService.getPublishedMediaRelations(id);
+    }
+
     @GetMapping("/{id}")
     public MediaItemResponse getPublishedMedia(@PathVariable UUID id) {
         return catalogService.getPublishedMedia(id);

@@ -1,7 +1,8 @@
-# Etap 19.8 — aktualizacja katalogu na QNAP
+# Etap 19.8 - aktualizacja katalogu na QNAP
 
-Procedurę wykonuje właściciel po scaleniu PR i udanej publikacji obu obrazów.
-Etap czeka na wdrożenie i odbiór. Przygotowane pliki zostają w `prepared/`,
+Etap został wdrożony i odebrany na QNAP. Właściciel potwierdził 12 z 12
+testów importu i 9 z 9 testów po archiwizacji. Poniżej znajduje się
+procedura wykonana w etapie 19.8. Przygotowane pliki są w `prepared/`,
 a magazyn publikowanych nagrań i portretów to `media/`.
 
 ## 1. Kopia, obrazy i migracja
