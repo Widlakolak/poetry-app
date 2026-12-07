@@ -1308,6 +1308,18 @@ code {
 }
 
 @media (max-width: 420px) {
+  .creator-profile {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .creator-profile > div {
+    grid-row: 1;
+  }
+
+  .creator-profile .creator-portrait {
+    width: min(160px, 100%);
+  }
+
   .catalog-media-body {
     padding: 15px;
   }
