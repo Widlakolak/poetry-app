@@ -1,10 +1,12 @@
 package com.poetryapp.backend.catalog.service;
 
+import java.io.IOException;
 import java.util.UUID;
 
 import com.poetryapp.backend.catalog.api.CreatorResponse;
 import com.poetryapp.backend.catalog.api.MediaItemResponse;
 import com.poetryapp.backend.catalog.api.PageResponse;
+import com.poetryapp.backend.catalog.domain.Creator;
 import com.poetryapp.backend.catalog.domain.CreatorRole;
 import com.poetryapp.backend.catalog.domain.MediaItem;
 import com.poetryapp.backend.catalog.domain.PublicationStatus;
@@ -25,12 +27,15 @@ public class CatalogService {
 
     private final MediaItemRepository mediaItemRepository;
     private final CreatorRepository creatorRepository;
+    private final CreatorPortraitStorage portraitStorage;
 
     public CatalogService(
             MediaItemRepository mediaItemRepository,
-            CreatorRepository creatorRepository) {
+            CreatorRepository creatorRepository,
+            CreatorPortraitStorage portraitStorage) {
         this.mediaItemRepository = mediaItemRepository;
         this.creatorRepository = creatorRepository;
+        this.portraitStorage = portraitStorage;
     }
 
     public PageResponse<MediaItemResponse> getPublishedMedia(int page, int size) {
@@ -43,6 +48,17 @@ public class CatalogService {
                 .map(MediaItemResponse::from);
 
         return PageResponse.from(response);
+    }
+
+    public byte[] getCreatorPortrait(UUID creatorId) {
+        String storageKey = creatorRepository.findById(creatorId)
+                .map(Creator::getPortraitStorageKey)
+                .orElseThrow(() -> new ResourceNotFoundException("Portrait not found"));
+        try {
+            return portraitStorage.read(storageKey);
+        } catch (IOException exception) {
+            throw new ResourceNotFoundException("Portrait not found");
+        }
     }
 
     public MediaItemResponse getPublishedMedia(UUID id) {

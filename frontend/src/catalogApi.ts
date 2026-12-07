@@ -4,6 +4,7 @@ export type CreatorRecord = {
   id: string;
   displayName: string;
   biography: string | null;
+  portraitUrl?: string | null;
 };
 
 export type MediaRecord = {
@@ -97,7 +98,9 @@ function isCreator(value: unknown): value is CreatorRecord {
   return isObject(value)
     && typeof value.id === "string"
     && typeof value.displayName === "string"
-    && (value.biography === null || typeof value.biography === "string");
+    && (value.biography === null || typeof value.biography === "string")
+    && (value.portraitUrl === undefined || value.portraitUrl === null
+      || value.portraitUrl === "/api/v1/creators/" + value.id + "/portrait");
 }
 
 function isWork(value: unknown): value is WorkRecord {

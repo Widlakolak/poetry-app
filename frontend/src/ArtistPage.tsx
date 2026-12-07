@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { ArrowLeft, BookOpen, Headphones, UsersRound } from "lucide-react";
+import CreatorPortrait from "./CreatorPortrait";
 import {
   creatorSlug,
   fetchArtistRecordings,
@@ -89,12 +90,15 @@ export default function ArtistPage({ slug }: { slug: string }) {
       <a className="editorial-back" href="/">
         <ArrowLeft size={16} aria-hidden="true" /> Ekran główny
       </a>
-      <header className="editorial-hero">
-        <p className="eyebrow">ARTYŚCI</p>
-        <h1>{artist.displayName}</h1>
-        <p className="editorial-lead">
-          {artist.biography ?? "Wykonawca nagrań dostępnych w katalogu Poetry App."}
-        </p>
+      <header className="editorial-hero creator-profile">
+        <CreatorPortrait url={artist.portraitUrl} icon={UsersRound} />
+        <div>
+          <p className="eyebrow">ARTYŚCI</p>
+          <h1>{artist.displayName}</h1>
+          <p className="editorial-lead">
+            {artist.biography ?? "Wykonawca nagrań dostępnych w katalogu Poetry App."}
+          </p>
+        </div>
       </header>
 
       <section className="editorial-panel" aria-labelledby="artist-recordings">

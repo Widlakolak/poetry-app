@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { UsersRound } from "lucide-react";
 import { creatorSlug, fetchArtists, type CreatorRecord } from "./catalogApi";
+import CreatorPortrait from "./CreatorPortrait";
 import HorizontalCardRail from "./HorizontalCardRail";
 
 export default function ArtistsPreview() {
@@ -59,9 +60,7 @@ export default function ArtistsPreview() {
         key: creator.id,
         content: (
           <a className="catalog-person-card" href={"/artysci/" + creatorSlug(creator.displayName)}>
-            <span className="catalog-person-mark" aria-hidden="true">
-              <UsersRound size={26} strokeWidth={1.5} />
-            </span>
+            <CreatorPortrait url={creator.portraitUrl} icon={UsersRound} loading="lazy" />
             <span className="catalog-person-role">WYKONAWCA</span>
             <strong>{creator.displayName}</strong>
             <small>Poznaj interpretacje i nagrania</small>

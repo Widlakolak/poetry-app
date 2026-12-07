@@ -1,6 +1,8 @@
 package com.poetryapp.backend.catalog.api;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -32,6 +34,38 @@ class PoetryStreamSeedMigrationTest {
             assertEquals(15000, count(stmt, "SELECT start_offset_ms FROM transcript t JOIN media_item m ON m.id = t.media_item_id WHERE m.title = 'Okulary'"));
             assertEquals(1, count(stmt, "SELECT count(*) FROM literary_work WHERE slug = 'the-love-song-of-j-alfred-prufrock'"));
             assertEquals(0, count(stmt, "SELECT count(*) FROM work_recording wr JOIN literary_work w ON w.id = wr.work_id WHERE w.slug = 'the-love-song-of-j-alfred-prufrock'"));
+        }
+    }
+
+    @Test
+    void upgradesExistingCatalogFromV6WithOptionalPortraits() throws Exception {
+        String url = "jdbc:h2:mem:poetryapp-v6-upgrade;DB_CLOSE_DELAY=-1";
+        var flyway = Flyway.configure()
+                .dataSource(url, "sa", "")
+                .locations("classpath:db/migration", "classpath:db/production");
+        flyway.target("6").load().migrate();
+
+        try (Connection connection = DriverManager.getConnection(url, "sa", "");
+             Statement stmt = connection.createStatement()) {
+            stmt.executeUpdate("""
+                    INSERT INTO creator (id, display_name, biography)
+                    VALUES ('867bb177-7abf-457a-b648-0ef6c99b1ea3', 'Twórca sprzed migracji', 'Biogram')
+                    """);
+            long creators = count(stmt, "SELECT count(*) FROM creator");
+            long credits = count(stmt, "SELECT count(*) FROM media_credit");
+
+            assertEquals(1, flyway.target("7").load().migrate().migrationsExecuted);
+            assertEquals(creators, count(stmt, "SELECT count(*) FROM creator WHERE portrait_storage_key IS NULL"));
+            assertEquals(credits, count(stmt, "SELECT count(*) FROM media_credit"));
+            try (ResultSet creator = stmt.executeQuery("""
+                    SELECT display_name, biography, portrait_storage_key FROM creator
+                    WHERE id = '867bb177-7abf-457a-b648-0ef6c99b1ea3'
+                    """)) {
+                assertTrue(creator.next());
+                assertEquals("Twórca sprzed migracji", creator.getString("display_name"));
+                assertEquals("Biogram", creator.getString("biography"));
+                assertNull(creator.getString("portrait_storage_key"));
+            }
         }
     }
 
