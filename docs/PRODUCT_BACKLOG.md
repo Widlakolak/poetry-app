@@ -1,6 +1,6 @@
 # Uwagi do MVP i dalszy rozwój
 
-Aktualizacja: 01.12.2026.
+Aktualizacja: 07.12.2026.
 
 ## Etap 19.6
 
@@ -17,6 +17,13 @@ API i infrastruktury.
 ## Materiały
 
 - [ ] Uzupełnić katalog o dostarczone nagrania, teksty i tłumaczenia.
+- [ ] Dodać dostarczone portrety poetów.
+- [ ] Wycofać nagrania Piotra Natera i Niny Brown z publicznego katalogu
+      i zastąpić je dostarczonymi interpretacjami.
+- [ ] Dodać całe słuchowisko „Nie głaskało nas życie po głowie” na podstawie
+      wierszy i listów Władysława Broniewskiego, w wykonaniu Marii i Jana Peszków.
+- [ ] Uzupełnić portrety wykonawców po otrzymaniu zdjęć; ewentualnie
+      wykorzystać odpowiedni kadr z dostarczonego nagrania.
 - [ ] Dodać wersję audio nagrania Anthony'ego Hopkinsa, gdy będzie dostępna.
 - [ ] Sprawdzić zgodność tekstu Prufrock z nagraniem, w tym pominięte
       w interpretacji fragmenty.
@@ -24,9 +31,16 @@ API i infrastruktury.
 
 ## Odtwarzacz — etap 20
 
-- [ ] Uruchamianie audio po pierwszym kliknięciu tytułu.
-- [ ] Miniodtwarzacz na dole ekranu.
-- [ ] Drugie kliknięcie otwiera szczegóły utworu: tekst, tłumaczenie i wideo.
+Etap po MVP, do realizacji po uzyskaniu finansowania. Nie należy do zakresu
+obecnego MVP.
+
+- [ ] Pierwsze kliknięcie uruchamia audio bez zmiany podstrony.
+- [ ] Globalny miniodtwarzacz na dole ekranu, z pauzą i wznowieniem.
+- [ ] Nawigacja między podstronami nie zatrzymuje odtwarzania.
+- [ ] Ponowne kliknięcie odtwarzanego utworu lub paska otwiera pełny widok
+      nagrania z dostępnym wideo i napisami PL/EN.
+- [ ] Zachować pozycję odtwarzania przy przejściu do pełnego widoku.
+- [ ] Przygotować wersje audio dostarczonych filmów w razie potrzeby.
 
 ## Kolekcje — etap 21
 

@@ -15,13 +15,19 @@ Szczegóły: [plan najbliższych prac](docs/PRODUCT_BACKLOG.md#etap-196).
 
 ## Dalszy rozwój
 
-### Etap 20 — odtwarzacz i dostęp do szczegółów
+### Etap 20 — globalny miniodtwarzacz
 
-- Pierwsze kliknięcie utworu uruchamia dostępne nagranie audio
-  w miniodtwarzaczu na dole bieżącego ekranu.
-- Drugie kliknięcie prowadzi do szczegółów: tekstu, tłumaczenia
-  i dostępnego wideo.
-- Napisy i tłumaczenia przełączane tak jak w obecnej wersji.
+Etap po MVP, do realizacji po uzyskaniu finansowania. Nie należy do zakresu
+obecnego MVP. Przygotowanie plików audio na potrzeby przyszłego odtwarzacza
+nie oznacza rozpoczęcia implementacji.
+
+- Pierwsze kliknięcie utworu uruchamia audio bez opuszczania bieżącego ekranu.
+- Pasek odtwarzacza na dole aplikacji pozostaje dostępny podczas nawigacji
+  między podstronami, bez zatrzymywania nagrania ani utraty pozycji.
+- Ponowne kliknięcie odtwarzanego utworu lub paska otwiera pełny widok
+  nagrania z dostępnym wideo i napisami, zachowując pozycję odtwarzania.
+- Pasek umożliwia pauzę i wznowienie. Napisy PL/EN przełączane jak obecnie.
+- Przygotowanie wersji audio dla dostarczonych nagrań wideo, jeśli potrzebne.
 
 ### Etap 21 — kolekcje i nastroje
 
