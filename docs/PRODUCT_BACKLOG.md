@@ -31,7 +31,8 @@ API i infrastruktury.
 
 ## Odtwarzacz — etap 20
 
-Etap opcjonalny, do realizacji, jeśli wystarczy czasu.
+Etap po MVP, do realizacji po uzyskaniu finansowania. Nie należy do zakresu
+obecnego MVP.
 
 - [ ] Pierwsze kliknięcie uruchamia audio bez zmiany podstrony.
 - [ ] Globalny miniodtwarzacz na dole ekranu, z pauzą i wznowieniem.
