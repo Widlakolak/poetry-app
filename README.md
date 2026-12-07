@@ -1,9 +1,9 @@
 # Poetry App
 ### Cyfrowa przestrzeń do słuchania, czytania i odkrywania poezji
 
-**Status.** Demonstracyjne MVP działa na QNAP. Właściciel potwierdził
-odbiór etapu 19.7. Etap 19.8 obejmuje aktualizację katalogu i czeka na
-wdrożenie oraz odbiór na QNAP.
+**Status.** Demonstracyjne MVP działa na QNAP. Etapy 19.7 i 19.8 zostały
+wdrożone i odebrane. Etap 19.8.1 przygotowuje nawigację i treści katalogowe
+przed importem tekstów i tłumaczeń.
 
 [Demonstracja](https://workdone.qzz.io/) ·
 [Zakres MVP](#zakres-demonstracyjnego-mvp) ·
@@ -102,10 +102,24 @@ właściwe proporcje, ikony zastępcze, responsywność i poziome przewijanie
 kafelków oraz działanie dotychczasowych nagrań i napisów. Portret Mirona
 Białoszewskiego został zaimportowany. [Instrukcja portretów](docs/CREATOR_PORTRAITS.md)
 
-Etap 19.8 dodaje manifest katalogu, próbę bez zapisu i oddzielne wycofanie
-interpretacji ze statusem `ARCHIVED`. Kolejne etapy 19.9–19.11 obejmują
-import tekstów i tłumaczeń, synchronizację napisów i końcowy odbiór MVP.
+Etap 19.8 wdrożono i odebrano na QNAP. Import przeszedł 12 z 12 testów,
+a katalog po archiwizacji przeszedł 9 z 9 testów. Opublikowano sześć filmów
+i dziesięć portretów. Wycofano interpretacje Piotra Natera i Niny Brown.
+W katalogu publicznym dostępna jest jedna wersja słuchowiska Broniewskiego.
+Zachowano istniejące nagrania, napisy i powiązania.
 [Procedura aktualizacji katalogu na QNAP](docs/CATALOG_IMPORT_19_8.md)
+
+- 19.8.1 - nawigacja między twórcami, utworami i konkretnymi nagraniami,
+  biografie i opisy z katalogu oraz publiczne adresy `/nagrania/{slug}`.
+  Migracja V9 uzupełnia slugi, a aplikacja przekierowuje stare adresy UUID.
+  [Wdrożenie i odbiór 19.8.1](docs/CATALOG_NAVIGATION_19_8_1.md)
+- 19.9 - import tekstów i tłumaczeń PL/EN.
+- 19.10 - synchronizacja napisów.
+- 19.11 - końcowy odbiór MVP.
+- 20 - globalny odtwarzacz po MVP i uzyskaniu finansowania.
+
+Kolejne etapy opisuje roadmapa. Interfejs PL/EN (24) jest przedostatnim
+etapem, a panel administratora (25) ostatnim.
 
 ### Zrealizowany etap UX — poziome kafelki (etap 17)
 
@@ -128,7 +142,8 @@ integracyjne backendu oraz kompilacja frontendu są częścią CI.
 ### Checklista przed prezentacją
 
 - [x] Potwierdzono odbiór etapu 19.7 na QNAP.
-- [ ] Potwierdzić wdrożenie i odbiór etapu 19.8. [Checklista](docs/CATALOG_IMPORT_19_8.md#checklista-odbioru)
+- [x] Potwierdzono wdrożenie i odbiór etapu 19.8 na QNAP.
+- [ ] Odebrać nawigację, treści i adresy nagrań z etapu 19.8.1. [Checklista](docs/CATALOG_NAVIGATION_19_8_1.md#checklista-odbioru)
 - [ ] Sprawdzić na telefonie katalog, wyszukiwanie, nawigację, odtwarzanie,
       zmianę języka napisów, pauzę i przewijanie.
 - [ ] Zweryfikować teksty i czasy napisów przed oznaczeniem ich jako dokładne.

@@ -17,6 +17,7 @@ import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.Table;
+import org.hibernate.annotations.BatchSize;
 
 @Entity
 @Table(name = "literary_work")
@@ -46,6 +47,7 @@ public class LiteraryWork {
     private Instant createdAt;
 
     @ManyToMany
+    @BatchSize(size = 100)
     @JoinTable(
             name = "work_recording",
             joinColumns = @JoinColumn(name = "work_id"),

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { ArrowLeft, BookOpen, ExternalLink, Headphones } from "lucide-react";
+import { ArrowLeft, BookOpen, ExternalLink } from "lucide-react";
+import { CatalogRecordingList, CreatorBiography, CreatorLinks } from "./CatalogRelations";
 import CreatorPortrait from "./CreatorPortrait";
 import {
   creatorSlug,
@@ -94,24 +95,20 @@ function PoetPage({ slug }: { slug: string }) {
         </div>
       </header>
 
-      <section className="editorial-panel">
-        <h2>Życie i twórczość</h2>
-        <p>{creator.biography ?? "Biografia tego twórcy nie została jeszcze opublikowana."}</p>
+      <CreatorBiography biography={creator.biography}>
         {editorial ? <p>{editorial.context}</p> : null}
-      </section>
+      </CreatorBiography>
 
       <section className="editorial-panel" aria-labelledby="editorial-works">
         <h2 id="editorial-works">Utwory w Poetry App</h2>
         {works.length > 0 ? (
           <div className="editorial-work-list">
             {works.map((work) => (
-              <a className="editorial-work-link" key={work.id} href={"/utwory/" + work.slug}>
+              <article className="editorial-work-link catalog-work" key={work.id}>
                 <span className="editorial-work-icon"><BookOpen size={20} aria-hidden="true" /></span>
-                <span>
-                  <strong>{work.title}</strong>
-                  {work.summary ? <small>{work.summary}</small> : null}
-                </span>
-              </a>
+                <h3><a className="catalog-text-link" href={"/utwory/" + encodeURIComponent(work.slug)}>{work.title}</a></h3>
+                {work.recordings.length > 0 ? <CatalogRecordingList recordings={work.recordings} show="performers" /> : null}
+              </article>
             ))}
           </div>
         ) : (
@@ -147,44 +144,31 @@ function WorkPage({ slug }: { slug: string }) {
   if (work === null) return <NotFoundPage />;
 
   const editorial = workForSlug(work.slug);
-  const poetPath = "/poeci/" + creatorSlug(work.authorName);
 
   return (
     <main className="home-content editorial-content">
-      <a className="editorial-back" href={poetPath}>
-        <ArrowLeft size={16} aria-hidden="true" /> {work.authorName}
+      <a className="editorial-back" href="/">
+        <ArrowLeft size={16} aria-hidden="true" /> Ekran główny
       </a>
       <header className="editorial-hero">
         <p className="eyebrow">UTWORY</p>
         <h1>{work.title}</h1>
-        <p className="editorial-meta">
-          <a href={poetPath}>{work.authorName}</a>
-        </p>
-        {work.summary ? <p className="editorial-lead">{work.summary}</p> : null}
+        <p className="editorial-meta"><CreatorLinks creators={[{ id: work.authorId, displayName: work.authorName }]} role="poet" /></p>
       </header>
 
       <section className="editorial-panel">
-        <h2>Nagrania w Bibliotece</h2>
+        <h2>O utworze</h2>
+        <p className="catalog-text">{work.summary?.trim() || "Opis tego utworu nie został jeszcze opublikowany."}</p>
+      </section>
+
+      <section className="editorial-panel">
+        <h2>Dostępne interpretacje</h2>
         {editorial ? <p>{editorial.recordingDescription}</p> : null}
         {work.recordings.length > 0 ? (
-          <ul className="editorial-recordings">
-            {work.recordings.map((recording) => (
-              <li key={recording.id}>
-                <a className="library-work-link" href={"/nagrania/" + recording.id}>
-                  {recording.title} · Odtwórz
-                </a>
-                <span>{recording.mediaType === "AUDIO" ? "Audio" : recording.mediaType === "VIDEO" ? "Wideo" : "Nagranie"}</span>
-              </li>
-            ))}
-          </ul>
+          <CatalogRecordingList recordings={work.recordings} show="performers" />
         ) : (
           <p>Brak opublikowanych nagrań tego utworu.</p>
         )}
-        {work.recordings.length > 0 ? (
-          <a className="editorial-library-link" href="/biblioteka">
-            <Headphones size={18} aria-hidden="true" /> Przeglądaj pozostałe nagrania w Bibliotece
-          </a>
-        ) : null}
       </section>
 
       {editorial ? (

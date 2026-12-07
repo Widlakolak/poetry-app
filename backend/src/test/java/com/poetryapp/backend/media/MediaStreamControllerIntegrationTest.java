@@ -165,7 +165,7 @@ class MediaStreamControllerIntegrationTest {
         }
 
         MediaItem item = new MediaItem(
-                "Integration test audio", MediaType.AUDIO, MediaSourceType.LOCAL_FILE,
+                "Integration test audio", "test-" + UUID.randomUUID(), MediaType.AUDIO, MediaSourceType.LOCAL_FILE,
                 null, "test.mp3", storageKey, "audio/mpeg", (long) VIDEO_BYTES.length,
                 null, null, status, TranscriptStatus.NOT_AVAILABLE);
         if (status == PublicationStatus.PUBLISHED) {
@@ -184,7 +184,7 @@ class MediaStreamControllerIntegrationTest {
         }
 
         MediaItem item = new MediaItem(
-                "Integration test video", MediaType.VIDEO, MediaSourceType.LOCAL_FILE,
+                "Integration test video", "test-" + UUID.randomUUID(), MediaType.VIDEO, MediaSourceType.LOCAL_FILE,
                 null, "test.mp4", storageKey, "video/mp4", (long) VIDEO_BYTES.length,
                 null, null, status, TranscriptStatus.NOT_AVAILABLE);
         if (status == PublicationStatus.PUBLISHED) {

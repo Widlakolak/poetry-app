@@ -1,55 +1,15 @@
 import { useEffect, useState } from "react";
 import { Film, LibraryBig, Music2, Play, X } from "lucide-react";
-import { fetchWorks, type WorkRecord } from "./catalogApi";
+import { fetchMediaPage, fetchWorks, recordingPath, type MediaRecord, type WorkRecord } from "./catalogApi";
 import { youtubeVideoId } from "./youtubeSource";
 import YouTubeEmbed from "./YouTubeEmbed";
 import { trustedArchiveAudioUrl } from "./playbackSource";
 
-type MediaItem = {
-  id: string;
-  title: string;
-  mediaType: string;
-  sourceType: string;
-  sourceUrl: string | null;
-};
-
-type MediaPage = {
-  content: MediaItem[];
-  page: number;
-  totalPages: number;
-  totalElements: number;
-};
+type MediaPage = Awaited<ReturnType<typeof fetchMediaPage>>;
 
 const PAGE_SIZE = 20;
 
-function isMediaItem(value: unknown): value is MediaItem {
-  if (value === null || typeof value !== "object") return false;
-
-  return (
-    "id" in value && typeof value.id === "string" &&
-    "title" in value && typeof value.title === "string" &&
-    "mediaType" in value && typeof value.mediaType === "string" &&
-    "sourceType" in value && typeof value.sourceType === "string" &&
-    "sourceUrl" in value && (typeof value.sourceUrl === "string" || value.sourceUrl === null)
-  );
-}
-
-function isMediaPage(value: unknown): value is MediaPage {
-  if (value === null || typeof value !== "object") return false;
-
-  return (
-    "content" in value && Array.isArray(value.content) &&
-    value.content.every(isMediaItem) &&
-    "page" in value && typeof value.page === "number" &&
-    Number.isInteger(value.page) && value.page >= 0 &&
-    "totalPages" in value && typeof value.totalPages === "number" &&
-    Number.isInteger(value.totalPages) && value.totalPages >= 0 &&
-    "totalElements" in value && typeof value.totalElements === "number" &&
-    Number.isInteger(value.totalElements) && value.totalElements >= 0
-  );
-}
-
-function playbackKind(item: MediaItem): "video" | "audio" | "youtube" | null {
+function playbackKind(item: MediaRecord): "video" | "audio" | "youtube" | null {
   if (item.sourceType === "YOUTUBE") {
     return item.mediaType === "VIDEO" && youtubeVideoId(item.sourceUrl) ? "youtube" : null;
   }
@@ -81,17 +41,7 @@ export default function LibraryView() {
 
     async function loadPage() {
       try {
-        const response = await fetch(
-          `/api/v1/media?page=${page}&size=${PAGE_SIZE}`,
-          { signal: controller.signal },
-        );
-        if (!response.ok) throw new Error("Nie udało się pobrać katalogu");
-
-        const payload: unknown = await response.json();
-        if (!isMediaPage(payload) || payload.page !== page) {
-          throw new Error("Nieprawidłowa odpowiedź API");
-        }
-
+        const payload = await fetchMediaPage(page, PAGE_SIZE, controller.signal);
         if (controller.signal.aborted) return;
         setCatalog(payload);
         setStatus("ready");
@@ -194,7 +144,7 @@ export default function LibraryView() {
                       <h2>{item.title}</h2>
                       <p>{kind === "youtube" ? "YouTube" : item.mediaType === "VIDEO" ? "Wideo" : item.mediaType === "AUDIO" ? "Audio" : "Materiał"}</p>
                       {playable ? (
-                        <a className="library-work-link" href={"/nagrania/" + item.id}>Otwórz nagranie z napisami</a>
+                        <a className="library-work-link" href={recordingPath(item)}>Otwórz nagranie z napisami</a>
                       ) : null}
                       {worksForRecording.length > 0 ? (
                         <div className="library-work-links">

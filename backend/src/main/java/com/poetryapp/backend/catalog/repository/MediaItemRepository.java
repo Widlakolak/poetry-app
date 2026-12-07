@@ -20,6 +20,10 @@ public interface MediaItemRepository extends JpaRepository<MediaItem, UUID> {
 
     Optional<MediaItem> findByIdAndPublicationStatus(UUID id, PublicationStatus status);
 
+    Optional<MediaItem> findBySlugAndPublicationStatus(String slug, PublicationStatus status);
+
+    boolean existsBySlug(String slug);
+
     @Query(
             value = """
                     select distinct item
@@ -52,6 +56,24 @@ public interface MediaItemRepository extends JpaRepository<MediaItem, UUID> {
             """)
     List<MediaItem> findCreditedMedia(
             @Param("creatorIds") Collection<UUID> creatorIds, @Param("role") CreatorRole role);
+
+    @Query("""
+            select item.id as mediaId, creator.id as creatorId,
+                creator.displayName as displayName, credit.creditRole as role
+            from MediaCredit credit
+            join credit.mediaItem item
+            join credit.creator creator
+            where item.id in :mediaIds
+            order by creator.displayName, creator.id
+            """)
+    List<RecordingCredit> findRecordingCredits(@Param("mediaIds") Collection<UUID> mediaIds);
+
+    interface RecordingCredit {
+        UUID getMediaId();
+        UUID getCreatorId();
+        String getDisplayName();
+        CreatorRole getRole();
+    }
 
     Optional<MediaItem> findBySha256(String sha256);
 }

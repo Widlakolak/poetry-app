@@ -1,14 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, BookOpen, Captions, CaptionsOff, Music2 } from "lucide-react";
-import { fetchMediaById, fetchTranscripts, fetchWorks, type MediaRecord, type TranscriptRecord, type WorkRecord } from "./catalogApi";
+import { ArrowLeft, Captions, CaptionsOff, Music2 } from "lucide-react";
+import { fetchMediaRelations, fetchRecording, fetchTranscripts, recordingPath, type MediaRecord, type MediaRelations, type TranscriptRecord } from "./catalogApi";
+import { RecordingRelations, recordingType } from "./CatalogRelations";
 import { playbackSource } from "./playbackSource";
 import TimedYouTubeEmbed from "./TimedYouTubeEmbed";
-
-type LoadedRecording = {
-  media: MediaRecord;
-  transcripts: TranscriptRecord[];
-  works: WorkRecord[];
-};
 
 function activeLineAt(
   transcript: TranscriptRecord,
@@ -79,12 +74,12 @@ function SynchronizedText({
       {transcript.translatorName ? <p className="transcript-note">Tłum. {transcript.translatorName}</p> : null}
       <p className="transcript-note">
         {durationMs <= 0 || transcript.segments.length === 0
-          ? "Tekst do czytania — synchronizacja nie jest obecnie dostępna."
+          ? "Tekst do czytania - synchronizacja nie jest obecnie dostępna."
           : isPreciselyTimed
           ? (transcript.status === "VERIFIED"
               ? "Zweryfikowane znaczniki czasu"
-              : "Znaczniki czasu — transkrypcja robocza")
-          : "Synchronizacja orientacyjna — oryginalne nagranie nie ma dokładnych znaczników czasu."}
+              : "Znaczniki czasu - transkrypcja robocza")
+          : "Synchronizacja orientacyjna - oryginalne nagranie nie ma dokładnych znaczników czasu."}
       </p>
       <div ref={listRef} className="transcript-lines" aria-live="off">
         {lines.map((text, index) => (
@@ -102,13 +97,17 @@ function SynchronizedText({
   );
 }
 
-export default function RecordingPage({ id }: { id: string }) {
-  const [loaded, setLoaded] = useState<LoadedRecording | null>(null);
+export default function RecordingPage({ address }: { address: string }) {
+  const [media, setMedia] = useState<MediaRecord | null>(null);
+  const [transcripts, setTranscripts] = useState<TranscriptRecord[]>([]);
+  const [relations, setRelations] = useState<MediaRelations | null>(null);
+  const [relationsError, setRelationsError] = useState(false);
   const [status, setStatus] = useState<"loading" | "ready" | "not-found" | "error">("loading");
   const [retry, setRetry] = useState(0);
   const [showCaptions, setShowCaptions] = useState(true);
   const [language, setLanguage] = useState<"pl" | "en">("pl");
-  const [captionError, setCaptionError] = useState(false);
+  const [captionRetry, setCaptionRetry] = useState(0);
+  const [captionStatus, setCaptionStatus] = useState<"loading" | "ready" | "error">("loading");
   const [currentMs, setCurrentMs] = useState(0);
   const [durationMs, setDurationMs] = useState(0);
   const [playError, setPlayError] = useState(false);
@@ -116,35 +115,60 @@ export default function RecordingPage({ id }: { id: string }) {
   useEffect(() => {
     const controller = new AbortController();
     setStatus("loading");
-    setLoaded(null);
+    setMedia(null);
     setPlayError(false);
-    setCaptionError(false);
     setCurrentMs(0);
     setDurationMs(0);
 
-    void Promise.all([
-      fetchMediaById(id, controller.signal),
-      fetchTranscripts(id, controller.signal).catch(() => {
-        if (!controller.signal.aborted) setCaptionError(true);
-        return [] as TranscriptRecord[];
-      }),
-      fetchWorks(controller.signal).catch(() => [] as WorkRecord[]),
-    ]).then(([media, transcripts, works]) => {
+    void fetchRecording(address, controller.signal).then((recording) => {
       if (controller.signal.aborted) return;
-      if (!media) { setStatus("not-found"); return; }
-      setLoaded({ media, transcripts, works: works.filter((work) =>
-        work.recordings.some((recording) => recording.id === id)) });
-      setLanguage(transcripts.some((t) => t.languageCode === "pl") ? "pl" : "en");
+      if (!recording) {
+        setStatus("not-found");
+        return;
+      }
+      if (recording.slug !== address) {
+        window.location.replace(recordingPath(recording) + window.location.search + window.location.hash);
+        return;
+      }
+      setMedia(recording);
       setStatus("ready");
     }).catch(() => {
       if (!controller.signal.aborted) setStatus("error");
     });
     return () => controller.abort();
-  }, [id, retry]);
+  }, [address, retry]);
+
+  const mediaId = media?.id;
+
+  useEffect(() => {
+    if (!mediaId) return;
+    const controller = new AbortController();
+    setCaptionStatus("loading");
+    void fetchTranscripts(mediaId, controller.signal).then((tracks) => {
+      if (controller.signal.aborted) return;
+      setTranscripts(tracks);
+      setLanguage(tracks.some((track) => track.languageCode === "pl") ? "pl" : "en");
+      setCaptionStatus("ready");
+    }).catch(() => {
+      if (!controller.signal.aborted) setCaptionStatus("error");
+    });
+    return () => controller.abort();
+  }, [mediaId, captionRetry]);
+
+  useEffect(() => {
+    if (!mediaId) return;
+    const controller = new AbortController();
+    void fetchMediaRelations(mediaId, controller.signal).then((links) => {
+      if (!controller.signal.aborted) setRelations(links);
+    }).catch(() => {
+      if (!controller.signal.aborted) setRelationsError(true);
+    });
+    return () => controller.abort();
+  }, [mediaId]);
 
   if (status === "loading") return <main className="home-content editorial-content" role="status">Wczytywanie nagrania…</main>;
   if (status === "not-found") return <main className="home-content editorial-content"><h1>Nie znaleziono nagrania.</h1><a href="/biblioteka">Biblioteka</a></main>;
-  if (status === "error" || !loaded) {
+  if (status === "error" || !media) {
     return (
       <main className="home-content editorial-content">
         <p role="alert">Nie udało się wczytać nagrania.</p>
@@ -153,8 +177,8 @@ export default function RecordingPage({ id }: { id: string }) {
     );
   }
 
-  const source = playbackSource(loaded.media);
-  const tracks = loaded.transcripts.filter((track) => track.status !== "NOT_AVAILABLE"
+  const source = playbackSource(media);
+  const tracks = transcripts.filter((track) => track.status !== "NOT_AVAILABLE"
     && Boolean(track.fullText || track.segments.length));
   const selectedTranscript = tracks.find((track) => track.languageCode === language)
     ?? tracks.find((track) => track.languageCode !== "pl" && track.languageCode !== "en");
@@ -163,12 +187,12 @@ export default function RecordingPage({ id }: { id: string }) {
 
   const mediaControls = source?.kind === "audio" ? (
     <audio
-      key={loaded.media.id}
+      key={media.id}
       controls
       controlsList="nodownload"
       preload="metadata"
       src={source.src}
-      aria-label={"Odtwarzanie: " + loaded.media.title}
+      aria-label={"Odtwarzanie: " + media.title}
       onTimeUpdate={(event) => setCurrentMs(Math.floor(event.currentTarget.currentTime * 1000))}
       onSeeked={(event) => setCurrentMs(Math.floor(event.currentTarget.currentTime * 1000))}
       onLoadedMetadata={(event) => setDurationMs(
@@ -181,13 +205,13 @@ export default function RecordingPage({ id }: { id: string }) {
     </audio>
   ) : source?.kind === "video" ? (
     <video
-      key={loaded.media.id}
+      key={media.id}
       controls
       controlsList="nodownload"
       playsInline
       preload="metadata"
       src={source.src}
-      aria-label={"Odtwarzanie: " + loaded.media.title}
+      aria-label={"Odtwarzanie: " + media.title}
       onTimeUpdate={(event) => setCurrentMs(Math.floor(event.currentTarget.currentTime * 1000))}
       onSeeked={(event) => setCurrentMs(Math.floor(event.currentTarget.currentTime * 1000))}
       onLoadedMetadata={(event) => setDurationMs(
@@ -199,7 +223,7 @@ export default function RecordingPage({ id }: { id: string }) {
       Twoja przeglądarka nie obsługuje nagrań wideo.
     </video>
   ) : source?.kind === "youtube" ? (
-    <TimedYouTubeEmbed videoId={source.videoId} title={loaded.media.title} onTime={setCurrentMs} onDuration={setDurationMs} />
+    <TimedYouTubeEmbed videoId={source.videoId} title={media.title} onTime={setCurrentMs} onDuration={setDurationMs} />
   ) : (
     <p className="library-unavailable">To nagranie nie ma obsługiwanego źródła.</p>
   );
@@ -211,13 +235,10 @@ export default function RecordingPage({ id }: { id: string }) {
       </a>
       <header className="editorial-hero">
         <p className="eyebrow">ODKRYWAJ NAGRANIA</p>
-        <h1>{loaded.media.title}</h1>
-        <p className="editorial-meta">{loaded.media.mediaType === "VIDEO" ? "Wideo" : "Audio"}</p>
-        {loaded.works.map((work) => (
-          <a className="recording-work-link" href={"/utwory/" + work.slug} key={work.id}>
-            <BookOpen size={16} aria-hidden="true" /> {work.title} · {work.authorName}
-          </a>
-        ))}
+        <h1>{media.title}</h1>
+        <p className="editorial-meta">{recordingType(media)}</p>
+        {relations ? <RecordingRelations relations={relations} /> : null}
+        {relationsError ? <p className="editorial-meta">Nie udało się wczytać informacji o twórcach i utworach.</p> : null}
       </header>
       <section className="editorial-panel recording-player-panel" aria-label="Odtwarzacz">
         <div className="recording-player-top">
@@ -239,16 +260,16 @@ export default function RecordingPage({ id }: { id: string }) {
             const available = hasLanguage(code);
             const label = code === "pl" ? "Polski" : "English";
             return <button key={code} className="caption-flag" type="button" disabled={!available}
-              title={label + (available ? "" : " — napisy niedostępne")}
-              aria-label={label + (available ? "" : " — napisy niedostępne")}
+              title={label + (available ? "" : " - napisy niedostępne")}
+              aria-label={label + (available ? "" : " - napisy niedostępne")}
               aria-pressed={available && language === code} onClick={() => setLanguage(code)}>
               <LanguageFlag language={code} />
             </button>;
           })}
         </div>
         {playError ? <p className="library-error" role="alert">Nie udało się odtworzyć źródła nagrania.</p> : null}
-        {captionError ? <p className="transcript-note" role="alert">Nie udało się wczytać napisów. <button className="library-action" onClick={() => setRetry((value) => value + 1)}>Spróbuj ponownie</button></p>
-          : !captionsAvailable ? <p className="transcript-note">Dla tego nagrania nie ma jeszcze dostępnych napisów.</p> : null}
+        {captionStatus === "error" ? <p className="transcript-note" role="alert">Nie udało się wczytać napisów. <button className="library-action" type="button" onClick={() => setCaptionRetry((value) => value + 1)}>Spróbuj ponownie</button></p>
+          : captionStatus === "ready" && !captionsAvailable ? <p className="transcript-note">Dla tego nagrania nie ma jeszcze dostępnych napisów.</p> : null}
       </section>
       {captionsAvailable && showCaptions && selectedTranscript ? (
         <SynchronizedText key={selectedTranscript.languageCode ?? "und"} transcript={selectedTranscript} currentMs={currentMs} durationMs={durationMs} />

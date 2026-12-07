@@ -6,6 +6,7 @@ import {
   fetchMedia,
   fetchPoets,
   fetchWorks,
+  recordingPath,
   type CreatorRecord,
   type MediaRecord,
   type WorkRecord,
@@ -185,7 +186,7 @@ export default function SearchView() {
                             {kind === "youtube" ? "YOUTUBE" : item.mediaType === "AUDIO" ? "AUDIO" : "WIDEO"}
                           </span>
                           <h3>{item.title}</h3>
-                          {kind ? <a className="library-work-link" href={"/nagrania/" + item.id}>Otwórz z napisami</a> : null}
+                          {kind ? <a className="library-work-link" href={recordingPath(item)}>Otwórz z napisami</a> : null}
                         </div>
                         {kind ? (
                           <button

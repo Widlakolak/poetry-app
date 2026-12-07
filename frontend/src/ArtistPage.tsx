@@ -1,20 +1,18 @@
 import { useEffect, useState } from "react";
-import { ArrowLeft, BookOpen, Headphones, UsersRound } from "lucide-react";
+import { ArrowLeft, UsersRound } from "lucide-react";
+import { CatalogRecordingList, CreatorBiography } from "./CatalogRelations";
 import CreatorPortrait from "./CreatorPortrait";
 import {
   creatorSlug,
   fetchArtistRecordings,
   fetchArtists,
-  fetchWorks,
   type CreatorRecord,
-  type RecordingRecord,
-  type WorkRecord,
+  type MediaRecord,
 } from "./catalogApi";
 
 type ArtistDetails = {
   artist: CreatorRecord;
-  recordings: RecordingRecord[];
-  works: WorkRecord[];
+  recordings: MediaRecord[];
 };
 
 export default function ArtistPage({ slug }: { slug: string }) {
@@ -33,12 +31,9 @@ export default function ArtistPage({ slug }: { slug: string }) {
           return;
         }
 
-        const [recordings, works] = await Promise.all([
-          fetchArtistRecordings(artist.id, controller.signal),
-          fetchWorks(controller.signal),
-        ]);
+        const recordings = await fetchArtistRecordings(artist.id, controller.signal);
         if (!controller.signal.aborted) {
-          setDetails({ artist, recordings, works });
+          setDetails({ artist, recordings });
         }
       } catch {
         if (!controller.signal.aborted) setFailed(true);
@@ -83,7 +78,7 @@ export default function ArtistPage({ slug }: { slug: string }) {
     );
   }
 
-  const { artist, recordings, works } = details;
+  const { artist, recordings } = details;
 
   return (
     <main className="home-content editorial-content">
@@ -95,56 +90,19 @@ export default function ArtistPage({ slug }: { slug: string }) {
         <div>
           <p className="eyebrow">ARTYŚCI</p>
           <h1>{artist.displayName}</h1>
-          <p className="editorial-lead">
-            {artist.biography ?? "Wykonawca nagrań dostępnych w katalogu Poetry App."}
-          </p>
         </div>
       </header>
+
+      <CreatorBiography biography={artist.biography} />
 
       <section className="editorial-panel" aria-labelledby="artist-recordings">
         <h2 id="artist-recordings">Interpretacje w Poetry App</h2>
         {recordings.length > 0 ? (
-          <div className="editorial-work-list">
-            {recordings.map((recording) => {
-              const relatedWorks = works.filter((work) =>
-                work.recordings.some((item) => item.id === recording.id));
-
-              return (
-                <article className="editorial-work-link artist-recording-card" key={recording.id}>
-                  <span className="editorial-work-icon">
-                    <UsersRound size={20} aria-hidden="true" />
-                  </span>
-                  <div>
-                    <strong>{recording.title}</strong>
-                    <small>
-                      {recording.sourceType === "YOUTUBE" ? "YouTube" :
-                        recording.mediaType === "AUDIO" ? "Audio" : "Wideo"}
-                    </small>
-                    {relatedWorks.map((work) => (
-                      <a href={"/utwory/" + work.slug} key={work.id} className="library-work-link">
-                        <BookOpen size={13} aria-hidden="true" /> O utworze: {work.title}
-                      </a>
-                    ))}
-                  </div>
-                </article>
-              );
-            })}
-          </div>
+          <CatalogRecordingList recordings={recordings} show="works" />
         ) : (
           <p>Brak opublikowanych nagrań przypisanych temu wykonawcy.</p>
         )}
       </section>
-
-      {recordings.length > 0 ? (
-        <a className="editorial-library-link" href="/biblioteka">
-          <Headphones size={18} aria-hidden="true" /> Odtwórz nagrania w Bibliotece
-        </a>
-      ) : null}
-
-      <p className="editorial-caution">
-        Nazwisko i przypisanie nagrań do wykonawcy pochodzą z katalogu.
-        Brak biografii oznacza, że nie została jeszcze dodana do bazy.
-      </p>
     </main>
   );
 }

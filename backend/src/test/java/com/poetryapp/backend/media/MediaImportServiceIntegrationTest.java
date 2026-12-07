@@ -8,6 +8,10 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Set;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 
 import com.poetryapp.backend.catalog.domain.MediaSourceType;
 import com.poetryapp.backend.catalog.domain.MediaType;
@@ -83,6 +87,38 @@ class MediaImportServiceIntegrationTest {
         assertEquals(first.getId(), second.getId());
         assertEquals(1, repository.count());
         assertEquals(1, countFiles(root.resolve("media")));
+    }
+
+    @Test
+    void simultaneousImportsReserveDifferentSlugsAndDoNotDuplicateFiles() throws Exception {
+        byte[] firstBytes = mp4Header();
+        byte[] secondBytes = firstBytes.clone();
+        secondBytes[11] = 1;
+        Files.write(root.resolve("incoming/first.mp4"), firstBytes);
+        Files.write(root.resolve("incoming/second.mp4"), secondBytes);
+
+        var start = new CountDownLatch(1);
+        try (var executor = Executors.newFixedThreadPool(3)) {
+            var first = executor.submit(() -> {
+                start.await();
+                return importer.importMp4("first.mp4", "Żółć");
+            });
+            var second = executor.submit(() -> {
+                start.await();
+                return importer.importMp4("second.mp4", "Żółć");
+            });
+            var retry = executor.submit(() -> {
+                start.await();
+                return importer.importMp4("first.mp4", "Żółć");
+            });
+            start.countDown();
+            var firstItem = first.get(10, TimeUnit.SECONDS);
+            var secondItem = second.get(10, TimeUnit.SECONDS);
+            assertEquals(firstItem.getId(), retry.get(10, TimeUnit.SECONDS).getId());
+            assertEquals(Set.of("zolc", "zolc-2"), Set.of(firstItem.getSlug(), secondItem.getSlug()));
+        }
+        assertEquals(2, repository.count());
+        assertEquals(2, countFiles(root.resolve("media")));
     }
 
     @Test

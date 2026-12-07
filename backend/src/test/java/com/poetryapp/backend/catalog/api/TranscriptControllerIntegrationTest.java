@@ -104,7 +104,7 @@ class TranscriptControllerIntegrationTest {
     }
 
     private static MediaItem recording() {
-        return new MediaItem("Próba", MediaType.AUDIO, MediaSourceType.EXTERNAL_AUDIO,
+        return new MediaItem("Próba", "test-" + UUID.randomUUID(), MediaType.AUDIO, MediaSourceType.EXTERNAL_AUDIO,
                 "https://archive.org/download/example/example.mp3", null, null,
                 "audio/mpeg", null, null, null, PublicationStatus.PROCESSING,
                 TranscriptStatus.DRAFT);

@@ -7,6 +7,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import java.util.UUID;
 
 import com.poetryapp.backend.catalog.domain.Creator;
+import com.poetryapp.backend.catalog.domain.CreatorRole;
 import com.poetryapp.backend.catalog.domain.LiteraryWork;
 import com.poetryapp.backend.catalog.domain.MediaItem;
 import com.poetryapp.backend.catalog.domain.MediaSourceType;
@@ -70,7 +71,9 @@ class LiteraryWorkControllerIntegrationTest {
     void shouldReturnAuthorAndOnlyPublishedRecordingsForPublishedWork() throws Exception {
         Creator author = creators.saveAndFlush(new Creator("Autor testowy", "Biografia testowa"));
 
+        Creator performer = creators.saveAndFlush(new Creator("Wykonawca testowy", null));
         MediaItem publicRecording = recording("Nagranie opublikowane");
+        publicRecording.addCredit(performer, CreatorRole.ARTIST);
         publicRecording.publish();
         mediaItems.saveAndFlush(publicRecording);
 
@@ -81,6 +84,11 @@ class LiteraryWorkControllerIntegrationTest {
                 "Zweryfikowany opis testowy", author);
         work.addRecording(publicRecording);
         work.addRecording(draftRecording);
+        MediaItem archived = recording("Nagranie zarchiwizowane");
+        archived.publish();
+        archived.archive();
+        mediaItems.saveAndFlush(archived);
+        work.addRecording(archived);
         work.publish();
         works.saveAndFlush(work);
 
@@ -92,7 +100,14 @@ class LiteraryWorkControllerIntegrationTest {
                 .andExpect(jsonPath("$.authorId").value(author.getId().toString()))
                 .andExpect(jsonPath("$.authorName").value("Autor testowy"))
                 .andExpect(jsonPath("$.recordings.length()").value(1))
-                .andExpect(jsonPath("$.recordings[0].id").value(publicRecording.getId().toString()));
+                .andExpect(jsonPath("$.recordings[0].id").value(publicRecording.getId().toString()))
+                .andExpect(jsonPath("$.recordings[0].slug").value(publicRecording.getSlug()))
+                .andExpect(jsonPath("$.recordings[0].relations.performers[0].id").value(performer.getId().toString()));
+
+        mvc.perform(get("/api/v1/creators").param("role", "POET"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.content.length()").value(1))
+                .andExpect(jsonPath("$.content[0].id").value(author.getId().toString()));
 
         mvc.perform(get("/api/v1/works").param("size", "5"))
                 .andExpect(status().isOk())
@@ -114,6 +129,7 @@ class LiteraryWorkControllerIntegrationTest {
     private MediaItem recording(String title) {
         return new MediaItem(
                 title,
+                "test-" + UUID.randomUUID(),
                 MediaType.AUDIO,
                 MediaSourceType.LOCAL_FILE,
                 null,

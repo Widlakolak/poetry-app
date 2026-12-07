@@ -28,6 +28,9 @@ public class MediaItem {
     @Column(nullable = false, length = 200)
     private String title;
 
+    @Column(nullable = false, unique = true, length = RecordingSlug.MAX_LENGTH)
+    private String slug;
+
     @Enumerated(EnumType.STRING)
     @Column(name = "media_type", nullable = false, length = 16)
     private MediaType mediaType;
@@ -79,6 +82,7 @@ public class MediaItem {
 
     public MediaItem(
             String title,
+            String slug,
             MediaType mediaType,
             MediaSourceType sourceType,
             String sourceUrl,
@@ -90,7 +94,11 @@ public class MediaItem {
             Long durationMs,
             PublicationStatus publicationStatus,
             TranscriptStatus transcriptStatus) {
+        if (!RecordingSlug.isValid(slug)) {
+            throw new IllegalArgumentException("Invalid recording slug");
+        }
         this.title = title;
+        this.slug = slug;
         this.mediaType = mediaType;
         this.sourceType = sourceType;
         this.sourceUrl = sourceUrl;
@@ -112,6 +120,7 @@ public class MediaItem {
     }
 
     public UUID getId() { return id; }
+    public String getSlug() { return slug; }
     public String getTitle() { return title; }
     public MediaType getMediaType() { return mediaType; }
     public MediaSourceType getSourceType() { return sourceType; }

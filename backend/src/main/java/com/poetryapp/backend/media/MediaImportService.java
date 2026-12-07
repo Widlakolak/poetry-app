@@ -1,6 +1,7 @@
 package com.poetryapp.backend.media;
 
 import java.io.IOException;
+import java.io.UncheckedIOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.channels.FileChannel;
@@ -22,10 +23,12 @@ import com.poetryapp.backend.catalog.domain.MediaItem;
 import com.poetryapp.backend.catalog.domain.MediaSourceType;
 import com.poetryapp.backend.catalog.domain.MediaType;
 import com.poetryapp.backend.catalog.domain.PublicationStatus;
+import com.poetryapp.backend.catalog.domain.RecordingSlug;
 import com.poetryapp.backend.catalog.domain.TranscriptStatus;
 import com.poetryapp.backend.catalog.repository.MediaItemRepository;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.support.TransactionTemplate;
 
 @Service
 public class MediaImportService {
@@ -33,16 +36,20 @@ public class MediaImportService {
     private static final int BUFFER_SIZE = 64 * 1024;
 
     private final MediaItemRepository mediaItemRepository;
+    private final CatalogImportLock lock;
+    private final TransactionTemplate transaction;
     private final Path incomingDirectory;
     private final Path mediaDirectory;
     private final long maxFileSizeBytes;
 
     public MediaImportService(
-            MediaItemRepository mediaItemRepository,
+            MediaItemRepository mediaItemRepository, CatalogImportLock lock, TransactionTemplate transaction,
             @Value("${app.media.incoming-dir:/data/incoming}") String incomingDirectory,
             @Value("${app.media.storage-dir:/data/media}") String mediaDirectory,
             @Value("${app.media.max-file-size-bytes:2147483648}") long maxFileSizeBytes) {
         this.mediaItemRepository = mediaItemRepository;
+        this.lock = lock;
+        this.transaction = transaction;
         this.incomingDirectory = Path.of(incomingDirectory);
         this.mediaDirectory = Path.of(mediaDirectory);
         this.maxFileSizeBytes = maxFileSizeBytes;
@@ -86,37 +93,52 @@ public class MediaImportService {
         Source source = inspect(incomingDirectory.resolve(fileName), format);
 
         Path staging = Files.createTempFile(mediaDirectory, ".import-", ".part");
-        Path movedTarget = null;
+        String key = UUID.randomUUID() + format.extension;
+        Path target = mediaDirectory.resolve(key);
         try {
             String hash = fingerprint(source, Files.newOutputStream(staging));
-            var existing = mediaItemRepository.findBySha256(hash);
-            if (existing.isPresent()) {
-                return existing.get();
-            }
-
-            String key = UUID.randomUUID() + format.extension;
-            Path target = mediaDirectory.resolve(key);
-            try {
-                Files.move(staging, target, StandardCopyOption.ATOMIC_MOVE);
-            } catch (AtomicMoveNotSupportedException exception) {
-                Files.move(staging, target);
-            }
-            movedTarget = target;
-
-            MediaItem item = newLocalItem(source, title, key, hash, null);
-            item.publish();
-            return mediaItemRepository.saveAndFlush(item);
-        } catch (IOException | RuntimeException exception) {
-            if (movedTarget != null) {
-                try {
-                    Files.deleteIfExists(movedTarget);
-                } catch (IOException cleanupFailure) {
-                    exception.addSuppressed(cleanupFailure);
+            return transaction.execute(status -> {
+                lock.acquire();
+                var existing = mediaItemRepository.findBySha256(hash);
+                if (existing.isPresent()) {
+                    return existing.get();
                 }
-            }
+
+                try {
+                    moveStagedFile(staging, target);
+                } catch (IOException exception) {
+                    throw new UncheckedIOException(exception);
+                }
+
+                MediaItem item = newLocalItem(source, title, key, hash, null, null);
+                item.publish();
+                return mediaItemRepository.saveAndFlush(item);
+            });
+        } catch (UncheckedIOException exception) {
+            IOException cause = exception.getCause();
+            cleanupFailedImport(target, cause);
+            throw cause;
+        } catch (IOException | RuntimeException exception) {
+            cleanupFailedImport(target, exception);
             throw exception;
         } finally {
             Files.deleteIfExists(staging);
+        }
+    }
+
+    private static void moveStagedFile(Path staging, Path target) throws IOException {
+        try {
+            Files.move(staging, target, StandardCopyOption.ATOMIC_MOVE);
+        } catch (AtomicMoveNotSupportedException exception) {
+            Files.move(staging, target);
+        }
+    }
+
+    private static void cleanupFailedImport(Path target, Exception failure) {
+        try {
+            Files.deleteIfExists(target);
+        } catch (IOException cleanupFailure) {
+            failure.addSuppressed(cleanupFailure);
         }
     }
 
@@ -152,7 +174,8 @@ public class MediaImportService {
 
     // The catalog transaction holds the batch write lock. Keeping a verified final file
     // under a stable key lets a retry adopt it even after a process or database failure.
-    MediaItem prepareCatalogItem(PreparedSource prepared, String title, long durationMs) throws IOException {
+    MediaItem prepareCatalogItem(PreparedSource prepared, String title, long durationMs, String performer)
+            throws IOException {
         requireDirectory(mediaDirectory, "Media directory");
         Source source = prepared.source();
         String hash = prepared.sha256();
@@ -178,7 +201,7 @@ public class MediaImportService {
                 Files.deleteIfExists(staging);
             }
         }
-        return newLocalItem(source, title, key, hash, durationMs);
+        return newLocalItem(source, title, key, hash, durationMs, performer);
     }
 
     private void verifyBytes(Path stored, PreparedSource prepared) throws IOException {
@@ -189,8 +212,10 @@ public class MediaImportService {
         }
     }
 
-    private static MediaItem newLocalItem(Source source, String title, String key, String hash, Long durationMs) {
-        return new MediaItem(title, source.format().type, MediaSourceType.LOCAL_FILE, null,
+    private MediaItem newLocalItem(Source source, String title, String key, String hash, Long durationMs,
+            String performer) {
+        String slug = RecordingSlug.allocate(title, performer, mediaItemRepository::existsBySlug);
+        return new MediaItem(title, slug, source.format().type, MediaSourceType.LOCAL_FILE, null,
                 source.filename(), key, source.format().mimeType, source.size(), hash, durationMs,
                 PublicationStatus.PROCESSING, TranscriptStatus.NOT_AVAILABLE);
     }
