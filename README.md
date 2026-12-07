@@ -1,9 +1,9 @@
 # Poetry App
 ### Cyfrowa przestrzeń do słuchania, czytania i odkrywania poezji
 
-**Status.** Demonstracyjne MVP działa na QNAP. Etapy 19.7 i 19.8 zostały
-wdrożone i odebrane. Etap 19.8.1 przygotowuje nawigację i treści katalogowe
-przed importem tekstów i tłumaczeń.
+**Status.** Demonstracyjne MVP działa na QNAP. Etapy 19.7, 19.8 i 19.8.1
+wdrożono i odebrano. Etap 19.8.1 przeszedł 20 z 20 testów odbioru.
+Etap 19.9 czeka na wdrożenie i odbiór na QNAP.
 
 [Demonstracja](https://workdone.qzz.io/) ·
 [Zakres MVP](#zakres-demonstracyjnego-mvp) ·
@@ -111,10 +111,12 @@ Zachowano istniejące nagrania, napisy i powiązania.
 
 - 19.8.1 - nawigacja między twórcami, utworami i konkretnymi nagraniami,
   biografie i opisy z katalogu oraz publiczne adresy `/nagrania/{slug}`.
-  Migracja V9 uzupełnia slugi, a aplikacja przekierowuje stare adresy UUID.
+  Potwierdzono przekierowania starych adresów UUID i zachowanie dotychczasowego
+  odtwarzania oraz napisów.
   [Wdrożenie i odbiór 19.8.1](docs/CATALOG_NAVIGATION_19_8_1.md)
-- 19.9 - import tekstów i tłumaczeń PL/EN.
-- 19.10 - synchronizacja napisów.
+- 19.9 - dry-run i import prywatnych szkiców PL/EN dla istniejących nagrań.
+  [Instrukcja importu i odbioru na QNAP](docs/TRANSCRIPT_IMPORT_19_9.md)
+- 19.10 - odsłuch, sprawdzenie treści, synchronizacja PL/EN i kontrolowana publikacja.
 - 19.11 - końcowy odbiór MVP.
 - 20 - globalny odtwarzacz po MVP i uzyskaniu finansowania.
 
@@ -143,7 +145,8 @@ integracyjne backendu oraz kompilacja frontendu są częścią CI.
 
 - [x] Potwierdzono odbiór etapu 19.7 na QNAP.
 - [x] Potwierdzono wdrożenie i odbiór etapu 19.8 na QNAP.
-- [ ] Odebrać nawigację, treści i adresy nagrań z etapu 19.8.1. [Checklista](docs/CATALOG_NAVIGATION_19_8_1.md#checklista-odbioru)
+- [x] Potwierdzono wdrożenie i odbiór etapu 19.8.1 na QNAP (20/20).
+- [ ] Wykonać dry-run, import i odbiór etapu 19.9 na QNAP. [Checklista](docs/TRANSCRIPT_IMPORT_19_9.md#checklista-odbioru)
 - [ ] Sprawdzić na telefonie katalog, wyszukiwanie, nawigację, odtwarzanie,
       zmianę języka napisów, pauzę i przewijanie.
 - [ ] Zweryfikować teksty i czasy napisów przed oznaczeniem ich jako dokładne.

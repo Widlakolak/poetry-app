@@ -1,6 +1,6 @@
 # Uwagi do MVP i dalszy rozwój
 
-Aktualizacja: 07.12.2026.
+Aktualizacja: 08.12.2026.
 
 ## Etap 19.6
 
@@ -32,12 +32,14 @@ API i infrastruktury.
 - [x] Bezpośrednie linki między poetami, wykonawcami, utworami i nagraniami.
 - [x] Biografie i opisy z bazy wraz z komunikatami dla brakujących treści.
 - [x] Trwałe slugi nagrań od V9 i przekierowania ze starych adresów UUID.
-- [ ] Odbiór na QNAP przed importem tekstów. [Instrukcja i checklista](CATALOG_NAVIGATION_19_8_1.md)
+- [x] Wdrożenie i odbiór na QNAP, 20 z 20 testów pozytywnych. [Instrukcja i checklista](CATALOG_NAVIGATION_19_8_1.md)
 
 ## Etapy 19.9-19.11 - teksty, synchronizacja i końcowy odbiór
 
-- [ ] 19.9 - zaimportować 14 przygotowanych tekstów PL/EN dla siedmiu utworów.
-- [ ] 19.10 - zweryfikować teksty i uzupełnić czasy napisów, w tym sprawdzić pominięte fragmenty Prufrock.
+- [ ] 19.9 - wdrożyć importer na QNAP i odebrać import 14 prywatnych ścieżek PL/EN
+      dla siedmiu nagrań. [Instrukcja](TRANSCRIPT_IMPORT_19_9.md)
+- [ ] 19.10 - odsłuchać nagrania, sprawdzić teksty i tłumaczenia, w tym pominięte
+      fragmenty Prufrocka, zweryfikować czasy PL/EN i przeprowadzić kontrolowaną publikację.
 - [ ] 19.11 - przeprowadzić końcowy odbiór MVP na QNAP.
 
 ## Odtwarzacz - etap 20

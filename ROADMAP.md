@@ -29,6 +29,8 @@ Piotra Natera i Niny Brown.
 
 ## Etap 19.8.1 - nawigacja i treści katalogowe
 
+Wdrożono i odebrano na QNAP. Wszystkie 20 testów odbioru zakończyło się pozytywnie.
+
 - Bezpośrednie przejścia między profilami, utworami i odtwarzaczami interpretacji.
 - Biografie i opisy z API, wspólne komunikaty dla brakujących treści.
 - Trwałe slugi nagrań i zgodność zapisanych wcześniej adresów UUID.
@@ -38,11 +40,16 @@ Piotra Natera i Niny Brown.
 
 ## Etap 19.9 - import tekstów i tłumaczeń
 
-Import przygotowanych tekstów i tłumaczeń PL/EN z zachowaniem istniejących napisów.
+Dry-run i import przygotowanych tekstów PL/EN jako prywatnych szkiców
+z zachowaniem dotychczasowych ścieżek. Wdrożenie i odbiór na QNAP są
+przed nami. [Instrukcja importu i odbioru](docs/TRANSCRIPT_IMPORT_19_9.md)
 
 ## Etap 19.10 - synchronizacja napisów
 
-Odsłuch, sprawdzenie zgodności tekstów i przypisanie czasów napisów.
+Odsłuch nagrań, sprawdzenie zgodności tekstu z nagraniem i weryfikacja
+tłumaczeń. Niezależna synchronizacja czasowa ścieżek PL/EN i kontrolowana
+publikacja po odbiorze. Rozróżnienie tekstu do czytania, napisów ze
+zweryfikowanymi czasami i dotychczasowej synchronizacji orientacyjnej.
 
 ## Etap 19.11 - końcowy odbiór MVP
 
