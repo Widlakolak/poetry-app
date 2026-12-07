@@ -17,7 +17,9 @@ Szczegóły: [plan najbliższych prac](docs/PRODUCT_BACKLOG.md#etap-196).
 
 ### Etap 20 — globalny miniodtwarzacz
 
-Etap opcjonalny w najbliższym zakresie prac; realizacja, jeśli wystarczy czasu.
+Etap po MVP, do realizacji po uzyskaniu finansowania. Nie należy do zakresu
+obecnego MVP. Przygotowanie plików audio na potrzeby przyszłego odtwarzacza
+nie oznacza rozpoczęcia implementacji.
 
 - Pierwsze kliknięcie utworu uruchamia audio bez opuszczania bieżącego ekranu.
 - Pasek odtwarzacza na dole aplikacji pozostaje dostępny podczas nawigacji
