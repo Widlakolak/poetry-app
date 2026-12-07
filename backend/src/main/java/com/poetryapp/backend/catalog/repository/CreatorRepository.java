@@ -19,19 +19,28 @@ public interface CreatorRepository extends JpaRepository<Creator, UUID> {
     @Query("select creator from Creator creator where creator.id = :id")
     Optional<Creator> findByIdForUpdate(@Param("id") UUID id);
 
-    @Query(
-            value = """
-                    select distinct creator
-                    from Creator creator
-                    join creator.credits credit
-                    where credit.creditRole = :role
-                    order by creator.displayName
-                    """,
-            countQuery = """
-                    select count(distinct creator.id)
-                    from Creator creator
-                    join creator.credits credit
-                    where credit.creditRole = :role
-                    """)
+    @Query("""
+            select creator from Creator creator
+            where exists (
+                select credit from MediaCredit credit
+                where credit.creator = creator and credit.creditRole = :role
+                  and (:role <> ARTIST or credit.mediaItem.publicationStatus = PUBLISHED)
+            )
+            """)
     Page<Creator> findAllByRole(@Param("role") CreatorRole role, Pageable pageable);
+
+    @Query("""
+            select creator from Creator creator
+            where not exists (
+                select credit from MediaCredit credit
+                where credit.creator = creator and credit.creditRole = ARTIST
+            ) or exists (
+                select credit from MediaCredit credit
+                where credit.creator = creator and
+                      (credit.creditRole = POET or credit.mediaItem.publicationStatus = PUBLISHED)
+            ) or exists (
+                select work from LiteraryWork work where work.author = creator and work.published = true
+            )
+            """)
+    Page<Creator> findPublicCreators(Pageable pageable);
 }

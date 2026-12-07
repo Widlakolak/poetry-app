@@ -1,0 +1,220 @@
+{
+  "version": 1,
+  "recordings": [
+    {
+      "slug": "zludzenia-popularnosci",
+      "title": "Złudzenia popularności",
+      "source": "video/K.I. Galczynski Złudzenie popularności Modest Ruciński.mp4",
+      "durationMs": 100840,
+      "confirmed": true,
+      "author": {
+        "name": "Konstanty Ildefons Gałczyński"
+      },
+      "artists": [
+        {
+          "name": "Modest Ruciński"
+        }
+      ]
+    },
+    {
+      "slug": "o-jesieni-jesieni",
+      "title": "O jesieni, jesieni...",
+      "source": "video/Łabonarska.mp4",
+      "durationMs": 64398,
+      "confirmed": true,
+      "author": {
+        "name": "Kazimiera Iłłakowiczówna"
+      },
+      "artists": [
+        {
+          "name": "Halina Łabonarska"
+        }
+      ]
+    },
+    {
+      "slug": "makbet-fragmenty",
+      "title": "Makbet (fragmenty)",
+      "source": "video/Nowicki.mp4",
+      "durationMs": 172440,
+      "confirmed": true,
+      "author": {
+        "name": "William Shakespeare"
+      },
+      "artists": [
+        {
+          "name": "Janusz R. Nowicki"
+        }
+      ]
+    },
+    {
+      "slug": "komuna-paryska",
+      "title": "Komuna paryska",
+      "source": "video/Rożniatowska.mp4",
+      "durationMs": 85000,
+      "confirmed": true,
+      "author": {
+        "name": "Władysław Broniewski"
+      },
+      "artists": [
+        {
+          "name": "Małgorzata Rożniatowska"
+        }
+      ]
+    },
+    {
+      "slug": "tren-fortynbrasa",
+      "title": "Tren Fortynbrasa",
+      "source": "video/szymańczyk.mp4",
+      "durationMs": 177560,
+      "confirmed": true,
+      "author": {
+        "name": "Zbigniew Herbert"
+      },
+      "artists": [
+        {
+          "name": "Anna Szymańczyk"
+        }
+      ]
+    },
+    {
+      "slug": "nie-glaskalo-nas-zycie-po-glowie",
+      "title": "Nie głaskało nas życie po głowie",
+      "source": "video/Broniewski - słuchowisko.mp4",
+      "durationMs": 2616347,
+      "confirmed": true,
+      "author": {
+        "name": "Władysław Broniewski"
+      },
+      "artists": [
+        {
+          "name": "Maria Peszek"
+        },
+        {
+          "name": "Jan Peszek"
+        }
+      ],
+      "reviewHints": [
+        "BRONIEWSKI CD",
+        "Broniewski słuchowisko"
+      ]
+    },
+    {
+      "slug": "odczepic-sie",
+      "title": "Odczepić się",
+      "source": "audio/02 Track 02 Odczepić się.mp3",
+      "durationMs": 18467,
+      "confirmed": false,
+      "author": {
+        "name": "Miron Białoszewski",
+        "id": "6ba9ae2d-9105-44b0-8262-c9fd7a9711ba"
+      },
+      "artists": [],
+      "reviewHints": [
+        "02 Track 02"
+      ]
+    }
+  ],
+  "portraits": [
+    {
+      "creator": {
+        "name": "Konstanty Ildefons Gałczyński"
+      },
+      "source": "portraits/konstanty-ildefons-galczynski.webp"
+    },
+    {
+      "creator": {
+        "name": "Kazimiera Iłłakowiczówna"
+      },
+      "source": "portraits/kazimiera-illakowiczowna.webp"
+    },
+    {
+      "creator": {
+        "name": "William Shakespeare"
+      },
+      "source": "portraits/william-shakespeare.webp"
+    },
+    {
+      "creator": {
+        "name": "Władysław Broniewski"
+      },
+      "source": "portraits/wladyslaw-broniewski.webp"
+    },
+    {
+      "creator": {
+        "name": "Zbigniew Herbert"
+      },
+      "source": "portraits/zbigniew-herbert.webp"
+    },
+    {
+      "creator": {
+        "name": "Modest Ruciński"
+      },
+      "source": "artist-portraits/modest-rucinski.webp"
+    },
+    {
+      "creator": {
+        "name": "Halina Łabonarska"
+      },
+      "source": "artist-portraits/labonarska.webp"
+    },
+    {
+      "creator": {
+        "name": "Janusz R. Nowicki"
+      },
+      "source": "artist-portraits/nowicki.webp"
+    },
+    {
+      "creator": {
+        "name": "Małgorzata Rożniatowska"
+      },
+      "source": "artist-portraits/rozniatowska.webp"
+    },
+    {
+      "creator": {
+        "name": "Anna Szymańczyk"
+      },
+      "source": "artist-portraits/szymanczyk.webp"
+    }
+  ],
+  "archiveArtists": [
+    {
+      "name": "Piotr Nater",
+      "id": "77771000-0000-4000-8000-000000000008"
+    },
+    {
+      "name": "Nina Brown",
+      "id": "77771000-0000-4000-8000-000000000009"
+    }
+  ],
+  "inventory": [
+    {
+      "label": "Miron Białoszewski — Sen",
+      "terms": [
+        "Bialoszewski Sen Peszek",
+        "Sen"
+      ]
+    },
+    {
+      "label": "Miron Białoszewski — Autoportret radosny",
+      "terms": [
+        "Autoportret radosny",
+        "06 swiadomosc jest tancem radosci2"
+      ]
+    },
+    {
+      "label": "BRONIEWSKI CD.mp3",
+      "terms": [
+        "BRONIEWSKI CD",
+        "Nie głaskało nas życie po głowie"
+      ],
+      "durationMs": 2615000
+    },
+    {
+      "label": "02 Track 02 Odczepić się.mp3",
+      "terms": [
+        "Odczepić się",
+        "02 Track 02"
+      ]
+    }
+  ]
+}

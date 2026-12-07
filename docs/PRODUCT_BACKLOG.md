@@ -14,21 +14,27 @@ Aktualizacja: 07.12.2026.
 Zakres: istniejący widok nagrania i CSS. Bez zmian bazy danych,
 API i infrastruktury.
 
-## Materiały
+## Etap 19.7 — odebrany na QNAP
 
-- [ ] Uzupełnić katalog o dostarczone nagrania, teksty i tłumaczenia.
-- [ ] Zaimportować dostępne portrety poetów i wykonawców oraz odebrać etap 19.7
-      na QNAP. [Instrukcja](CREATOR_PORTRAITS.md)
-- [ ] Wycofać nagrania Piotra Natera i Niny Brown z publicznego katalogu
-      i zastąpić je dostarczonymi interpretacjami.
-- [ ] Dodać całe słuchowisko „Nie głaskało nas życie po głowie” na podstawie
-      wierszy i listów Władysława Broniewskiego, w wykonaniu Marii i Jana Peszków.
+- [x] Portrety na ekranie głównym i profilach, właściwe proporcje i ikony zastępcze.
+- [x] Responsywność, poziome przewijanie kafelków, dotychczasowe nagrania i napisy.
+- [x] Import portretu Mirona Białoszewskiego. [Instrukcja portretów](CREATOR_PORTRAITS.md)
+
+## Etap 19.8 — aktualizacja katalogu
+
+- [ ] Wykonać inwentaryzację i zatwierdzić raport przed importem.
+- [ ] Opublikować zatwierdzone nagrania, przypisać dostępne portrety i sprawdzić odtwarzanie.
+- [ ] Potwierdzić dane „Odczepić się” i sprawdzić, czy plik jest już w katalogu.
+- [ ] Sprawdzić relację dotychczasowego MP3 Broniewskiego do dostarczonego słuchowiska.
+- [ ] Wycofać wskazane interpretacje Piotra Natera i Niny Brown po odbiorze materiałów zastępczych.
 - [ ] Uzupełnić portrety Marii Peszek i Jana Peszka po przygotowaniu zdjęć.
-      Portrety osób, których brakuje w katalogu, przypisać po dodaniu twórców.
-- [ ] Dodać wersję audio nagrania Anthony'ego Hopkinsa, gdy będzie dostępna.
-- [ ] Sprawdzić zgodność tekstu Prufrock z nagraniem, w tym pominięte
-      w interpretacji fragmenty.
-- [ ] Uzupełnić czasy napisów dla dostępnych materiałów.
+- [ ] Odebrać etap na QNAP. [Procedura i checklista](CATALOG_IMPORT_19_8.md)
+
+## Etapy 19.9–19.11 — teksty, synchronizacja i końcowy odbiór
+
+- [ ] 19.9 — zaimportować 14 przygotowanych tekstów PL/EN dla siedmiu utworów.
+- [ ] 19.10 — zweryfikować teksty i uzupełnić czasy napisów, w tym sprawdzić pominięte fragmenty Prufrock.
+- [ ] 19.11 — przeprowadzić końcowy odbiór MVP na QNAP.
 
 ## Odtwarzacz — etap 20
 
@@ -41,7 +47,8 @@ obecnego MVP.
 - [ ] Ponowne kliknięcie odtwarzanego utworu lub paska otwiera pełny widok
       nagrania z dostępnym wideo i napisami PL/EN.
 - [ ] Zachować pozycję odtwarzania przy przejściu do pełnego widoku.
-- [ ] Przygotować wersje audio dostarczonych filmów w razie potrzeby.
+- [x] Przygotowano wersje audio sześciu filmów do wykorzystania w przyszłości.
+- [ ] Dodać wersję audio nagrania Anthony’ego Hopkinsa, gdy będzie dostępna.
 
 ## Kolekcje — etap 21
 

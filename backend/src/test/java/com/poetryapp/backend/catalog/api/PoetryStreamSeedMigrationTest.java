@@ -69,6 +69,34 @@ class PoetryStreamSeedMigrationTest {
         }
     }
 
+    @Test
+    void upgradesV7WithoutChangingRecordingsWorksTextsOrPortraits() throws Exception {
+        String url = "jdbc:h2:mem:poetryapp-v7-upgrade;DB_CLOSE_DELAY=-1";
+        var config = Flyway.configure().dataSource(url, "sa", "")
+                .locations("classpath:db/migration", "classpath:db/production");
+        config.target("7").load().migrate();
+        try (Connection connection = DriverManager.getConnection(url, "sa", "");
+             Statement stmt = connection.createStatement()) {
+            stmt.executeUpdate("UPDATE creator SET portrait_storage_key = 'preserved.webp' "
+                    + "WHERE id = '77771000-0000-4000-8000-000000000008'");
+        }
+        assertEquals(1, config.target("8").load().migrate().migrationsExecuted);
+
+        try (Connection connection = DriverManager.getConnection(url, "sa", "");
+             Statement stmt = connection.createStatement()) {
+            assertEquals(5, count(stmt, "SELECT count(*) FROM media_item WHERE publication_status = 'PUBLISHED'"));
+            assertEquals(0, count(stmt, "SELECT count(*) FROM media_item WHERE publication_status = 'ARCHIVED'"));
+            assertEquals(5, count(stmt, "SELECT count(*) FROM work_recording"));
+            assertEquals(10, count(stmt, "SELECT count(*) FROM media_credit"));
+            assertEquals(5, count(stmt, "SELECT count(*) FROM transcript WHERE public_visible AND verification_status = 'DRAFT'"));
+            assertEquals(254, count(stmt, "SELECT count(*) FROM transcript_segment"));
+            assertEquals(1, count(stmt, "SELECT count(*) FROM creator WHERE portrait_storage_key = 'preserved.webp'"));
+            assertEquals(1, count(stmt, "SELECT count(*) FROM information_schema.check_constraints "
+                    + "WHERE constraint_name = 'CHK_MEDIA_PUBLICATION_STATUS' AND check_clause LIKE '%ARCHIVED%'"));
+            assertEquals(1, count(stmt, "SELECT count(*) FROM catalog_import_lock WHERE id = 1"));
+        }
+    }
+
     private static long count(Statement statement, String sql) throws Exception {
         try (ResultSet result = statement.executeQuery(sql)) {
             result.next();

@@ -1,5 +1,6 @@
 package com.poetryapp.backend;
 
+import com.poetryapp.backend.media.CatalogImportCommand;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
@@ -7,6 +8,8 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class PoetryAppApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(PoetryAppApplication.class, args);
+        SpringApplication app = new SpringApplication(PoetryAppApplication.class);
+        app.addInitializers(context -> CatalogImportCommand.validateEnvironment(context.getEnvironment()));
+        app.run(args);
     }
 }

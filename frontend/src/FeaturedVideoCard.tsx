@@ -1,45 +1,12 @@
 import { useEffect, useState } from "react";
 import { Play, X } from "lucide-react";
 
-type MediaItem = {
-  id: string;
-  title: string;
-  mediaType: string;
-  sourceType: string;
-};
+import { fetchMedia, type MediaRecord } from "./catalogApi";
 
 const FEATURED_TITLE = "Białoszewski - Sen Peszek";
 
-function isMediaItem(value: unknown): value is MediaItem {
-  if (value === null || typeof value !== "object") return false;
-  return (
-    "id" in value && typeof value.id === "string" &&
-    "title" in value && typeof value.title === "string" &&
-    "mediaType" in value && typeof value.mediaType === "string" &&
-    "sourceType" in value && typeof value.sourceType === "string"
-  );
-}
-
-function findFeaturedMedia(payload: unknown): MediaItem | null {
-  if (payload === null || typeof payload !== "object" || !("content" in payload)) {
-    throw new Error("Nieprawidłowa odpowiedź katalogu");
-  }
-  if (!Array.isArray(payload.content)) {
-    throw new Error("Brak listy materiałów");
-  }
-  return (
-    payload.content.find(
-      (candidate: unknown) =>
-        isMediaItem(candidate) &&
-        candidate.title === FEATURED_TITLE &&
-        candidate.mediaType === "VIDEO" &&
-        candidate.sourceType === "LOCAL_FILE",
-    ) ?? null
-  );
-}
-
 export default function FeaturedVideoCard() {
-  const [media, setMedia] = useState<MediaItem | null>(null);
+  const [media, setMedia] = useState<MediaRecord | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [playbackError, setPlaybackError] = useState(false);
   const [loadState, setLoadState] = useState<"loading" | "ready" | "unavailable">("loading");
@@ -49,11 +16,12 @@ export default function FeaturedVideoCard() {
 
     async function loadFeaturedMedia() {
       try {
-        const response = await fetch("/api/v1/media?size=100", { signal: controller.signal });
-        if (!response.ok) {
-          throw new Error("Nie można pobrać katalogu");
-        }
-        const item = findFeaturedMedia(await response.json());
+        const catalog = await fetchMedia(controller.signal);
+        const item = catalog.find(candidate =>
+          candidate.title === FEATURED_TITLE &&
+          candidate.mediaType === "VIDEO" &&
+          candidate.sourceType === "LOCAL_FILE",
+        ) ?? null;
         if (controller.signal.aborted) return;
         setMedia(item);
         setLoadState(item ? "ready" : "unavailable");

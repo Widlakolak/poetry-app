@@ -34,14 +34,7 @@ public class CreatorPortraitImportService {
         if (!creator.getDisplayName().equals(expectedName)) {
             throw new IllegalArgumentException("Display name does not match the creator UUID");
         }
-        if (!SOURCE_PATH.matcher(sourcePath).matches()) {
-            throw new IllegalArgumentException("Expected a .webp filename under portraits/ or artist-portraits/");
-        }
-        Path source = prepared.resolve(sourcePath);
-        if (!Files.isDirectory(source.getParent(), LinkOption.NOFOLLOW_LINKS)) {
-            throw new IOException("Source directory is missing or is a symbolic link");
-        }
-        byte[] bytes = CreatorPortraitStorage.readWebp(source);
+        byte[] bytes = readSource(prepared, sourcePath);
         String key = CreatorPortraitStorage.keyFor(bytes);
         String existing = creator.getPortraitStorageKey();
         if (existing != null && !existing.equals(key)) {
@@ -51,5 +44,21 @@ public class CreatorPortraitImportService {
             storage.store(key, bytes);
             creator.assignPortrait(key);
         }
+    }
+
+    public void validateSource(Path prepared, String sourcePath) throws IOException {
+        readSource(prepared, sourcePath);
+    }
+
+    private static byte[] readSource(Path prepared, String sourcePath) throws IOException {
+        if (sourcePath == null || !SOURCE_PATH.matcher(sourcePath).matches()) {
+            throw new IllegalArgumentException("Expected a .webp filename under portraits/ or artist-portraits/");
+        }
+        Path source = prepared.resolve(sourcePath);
+        if (!Files.isDirectory(prepared, LinkOption.NOFOLLOW_LINKS)
+                || !Files.isDirectory(source.getParent(), LinkOption.NOFOLLOW_LINKS)) {
+            throw new IOException("Source directory is missing or is a symbolic link");
+        }
+        return CreatorPortraitStorage.readWebp(source);
     }
 }

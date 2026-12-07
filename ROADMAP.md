@@ -15,11 +15,29 @@ Szczegóły: [plan najbliższych prac](docs/PRODUCT_BACKLOG.md#etap-196).
 
 ## Etap 19.7 — portrety poetów i wykonawców
 
-- Portrety WebP w kaflach na ekranie głównym i w profilach obu ról.
-- Import przygotowanych plików dla potwierdzonych UUID z istniejącego katalogu.
-- Wdrożenie, import i odbiór na QNAP do wykonania po publikacji obrazów.
+Etap wdrożony i odebrany na QNAP. Potwierdzono portrety na ekranie
+głównym i profilach, proporcje, ikony zastępcze, responsywność, przewijanie
+kafelków oraz działanie dotychczasowych nagrań i napisów. Zaimportowano
+portret Mirona Białoszewskiego. [Instrukcja portretów](docs/CREATOR_PORTRAITS.md)
 
-[Instrukcja wdrożenia, importu i odbioru](docs/CREATOR_PORTRAITS.md)
+## Etap 19.8 — aktualizacja katalogu
+
+Import zatwierdzonych nagrań, twórców, utworów i portretów z przygotowanych
+materiałów. Kontrolowane wycofanie interpretacji Piotra Natera i Niny Brown.
+Wdrożenie i odbiór na QNAP pozostają do wykonania.
+[Procedura aktualizacji katalogu](docs/CATALOG_IMPORT_19_8.md)
+
+## Etap 19.9 — import tekstów i tłumaczeń
+
+Import przygotowanych ścieżek PL/EN z zachowaniem istniejących napisów.
+
+## Etap 19.10 — synchronizacja napisów
+
+Odsłuch, sprawdzenie zgodności tekstów i przypisanie czasów napisów.
+
+## Etap 19.11 — końcowy odbiór MVP
+
+Odbiór katalogu, odtwarzania i napisów na komputerze i telefonie na QNAP.
 
 ## Dalszy rozwój
 

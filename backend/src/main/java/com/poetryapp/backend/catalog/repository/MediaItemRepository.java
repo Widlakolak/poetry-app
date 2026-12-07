@@ -1,5 +1,7 @@
 package com.poetryapp.backend.catalog.repository;
 
+import java.util.List;
+import java.util.Collection;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -40,6 +42,16 @@ public interface MediaItemRepository extends JpaRepository<MediaItem, UUID> {
             @Param("role") CreatorRole role,
             @Param("status") PublicationStatus status,
             Pageable pageable);
+
+    @Query("""
+            select item from MediaItem item
+            where exists (select credit from MediaCredit credit
+                          where credit.mediaItem = item and credit.creditRole = :role
+                            and credit.creator.id in :creatorIds)
+            order by item.id
+            """)
+    List<MediaItem> findCreditedMedia(
+            @Param("creatorIds") Collection<UUID> creatorIds, @Param("role") CreatorRole role);
 
     Optional<MediaItem> findBySha256(String sha256);
 }
