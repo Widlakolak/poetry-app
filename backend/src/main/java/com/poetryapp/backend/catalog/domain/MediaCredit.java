@@ -42,6 +42,9 @@ public class MediaCredit {
     protected MediaCredit() {
     }
 
+    public Creator getCreator() { return creator; }
+    public CreatorRole getCreditRole() { return creditRole; }
+
     public MediaCredit(MediaItem mediaItem, Creator creator, CreatorRole creditRole) {
         this.mediaItem = mediaItem;
         this.creator = creator;

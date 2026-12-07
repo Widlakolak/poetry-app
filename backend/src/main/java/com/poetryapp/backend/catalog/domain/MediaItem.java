@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -70,7 +71,7 @@ public class MediaItem {
     @Column(name = "published_at")
     private Instant publishedAt;
 
-    @OneToMany(mappedBy = "mediaItem")
+    @OneToMany(mappedBy = "mediaItem", cascade = CascadeType.PERSIST)
     private List<MediaCredit> credits = new ArrayList<>();
 
     protected MediaItem() {
@@ -115,11 +116,37 @@ public class MediaItem {
     public MediaType getMediaType() { return mediaType; }
     public MediaSourceType getSourceType() { return sourceType; }
     public String getSourceUrl() { return sourceUrl; }
+    public String getOriginalFilename() { return originalFilename; }
+    public String getSha256() { return sha256; }
+    public Long getFileSizeBytes() { return fileSizeBytes; }
+    public List<MediaCredit> getCredits() { return List.copyOf(credits); }
     public Long getDurationMs() { return durationMs; }
     public PublicationStatus getPublicationStatus() { return publicationStatus; }
     public String getStorageKey() { return storageKey; }
     public TranscriptStatus getTranscriptStatus() { return transcriptStatus; }
     public Instant getPublishedAt() { return publishedAt; }
+
+    public void addCredit(Creator creator, CreatorRole role) {
+        credits.add(new MediaCredit(this, creator, role));
+    }
+
+    public void completeLocalMetadata(String checksum, long size, long duration) {
+        if (sha256 == null) {
+            sha256 = checksum;
+        }
+        if (fileSizeBytes == null) {
+            fileSizeBytes = size;
+        }
+        if (durationMs == null) {
+            durationMs = duration;
+        }
+    }
+
+    public void archive() {
+        if (publicationStatus == PublicationStatus.PUBLISHED) {
+            publicationStatus = PublicationStatus.ARCHIVED;
+        }
+    }
 
     public void publish() {
         this.publicationStatus = PublicationStatus.PUBLISHED;

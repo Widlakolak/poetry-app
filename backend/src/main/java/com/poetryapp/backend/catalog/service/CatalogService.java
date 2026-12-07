@@ -70,10 +70,10 @@ public class CatalogService {
     }
 
     public PageResponse<CreatorResponse> getCreators(CreatorRole role, int page, int size) {
-        PageRequest pageRequest = pageRequest(page, size, Sort.by("displayName"));
+        PageRequest pageRequest = pageRequest(page, size, Sort.by("displayName", "id"));
 
         Page<CreatorResponse> response = (role == null
-                ? creatorRepository.findAll(pageRequest)
+                ? creatorRepository.findPublicCreators(pageRequest)
                 : creatorRepository.findAllByRole(role, pageRequest))
                 .map(CreatorResponse::from);
 

@@ -120,10 +120,6 @@ function PoetPage({ slug }: { slug: string }) {
       </section>
 
       {editorial ? <Sources sources={editorial.sources} /> : null}
-      <p className="editorial-caution">
-        Biografia pochodzi z katalogu Poetry App. Dodatkowe informacje literackie
-        podajemy wyłącznie przy potwierdzonych źródłach. Wykonawcy nagrań nie zostali zweryfikowani.
-      </p>
     </main>
   );
 }
@@ -175,7 +171,7 @@ function WorkPage({ slug }: { slug: string }) {
             {work.recordings.map((recording) => (
               <li key={recording.id}>
                 <a className="library-work-link" href={"/nagrania/" + recording.id}>
-                  {recording.title} · Odtwórz z napisami
+                  {recording.title} · Odtwórz
                 </a>
                 <span>{recording.mediaType === "AUDIO" ? "Audio" : recording.mediaType === "VIDEO" ? "Wideo" : "Nagranie"}</span>
               </li>
@@ -199,11 +195,6 @@ function WorkPage({ slug }: { slug: string }) {
         </section>
       ) : null}
       {editorial ? <Sources sources={editorial.sources} /> : null}
-      <p className="editorial-caution">
-        Tytuł, autor i powiązane nagrania pochodzą z bazy danych.
-        Dodatkowy kontekst literacki pochodzi z podanych źródeł.
-        Transkrypcji i tożsamości wykonawców nie potwierdzono.
-      </p>
     </main>
   );
 }

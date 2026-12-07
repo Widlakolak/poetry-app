@@ -1,10 +1,9 @@
 # Poetry App
 ### Cyfrowa przestrzeń do słuchania, czytania i odkrywania poezji
 
-**Status: zakończony etap demonstracyjnego MVP.** Kod etapów 1–19.5 znajduje
-się w `main`. Etapy 19–19.4 wdrożono na QNAP według potwierdzenia z 24.11.2026.
-Etap 19.5 został scalony i obraz frontendu opublikowano; odbiór tej wersji
-na QNAP pozostaje do potwierdzenia.
+**Status.** Demonstracyjne MVP działa na QNAP. Właściciel potwierdził
+odbiór etapu 19.7. Etap 19.8 obejmuje aktualizację katalogu i czeka na
+wdrożenie oraz odbiór na QNAP.
 
 [Demonstracja](https://workdone.qzz.io/) ·
 [Zakres MVP](#zakres-demonstracyjnego-mvp) ·
@@ -95,14 +94,18 @@ personalizacją. Wyróżniony materiał nie jest automatycznie zmieniany codzien
 ## Etapy rozwoju
 
 Plan dalszego rozwoju znajduje się w [ROADMAP.md](ROADMAP.md).
-Najbliższy etap 19.6 obejmuje zmianę układu odtwarzacza audio i napisów.
 Uwagi do MVP oraz plan najbliższych prac zapisano w
-[docs/PRODUCT_BACKLOG.md](docs/PRODUCT_BACKLOG.md).
+[rejestrze wymagań](docs/PRODUCT_BACKLOG.md).
 
-Etap 19.7 dodaje portrety poetów i wykonawców na ekranie głównym i w profilach.
-Twórcy bez zdjęcia są wyświetlani z ikoną swojej roli. Import plików i odbiór
-na QNAP wymagają wykonania po publikacji obrazów.
-[Instrukcja wdrożenia i importu portretów](docs/CREATOR_PORTRAITS.md)
+W odbiorze etapu 19.7 potwierdzono portrety na ekranie głównym i profilach,
+właściwe proporcje, ikony zastępcze, responsywność i poziome przewijanie
+kafelków oraz działanie dotychczasowych nagrań i napisów. Portret Mirona
+Białoszewskiego został zaimportowany. [Instrukcja portretów](docs/CREATOR_PORTRAITS.md)
+
+Etap 19.8 dodaje manifest katalogu, próbę bez zapisu i oddzielne wycofanie
+interpretacji ze statusem `ARCHIVED`. Kolejne etapy 19.9–19.11 obejmują
+import tekstów i tłumaczeń, synchronizację napisów i końcowy odbiór MVP.
+[Procedura aktualizacji katalogu na QNAP](docs/CATALOG_IMPORT_19_8.md)
 
 ### Zrealizowany etap UX — poziome kafelki (etap 17)
 
@@ -124,9 +127,8 @@ integracyjne backendu oraz kompilacja frontendu są częścią CI.
 
 ### Checklista przed prezentacją
 
-- [x] Kod MVP i rozszerzeń 19–19.5 scalony z `main`.
-- [x] CI i publikacja obrazów dla etapu 19.5 zakończone sukcesem.
-- [ ] Potwierdzić wersję wdrożoną na QNAP i wykonać odbiór 19.5.
+- [x] Potwierdzono odbiór etapu 19.7 na QNAP.
+- [ ] Potwierdzić wdrożenie i odbiór etapu 19.8. [Checklista](docs/CATALOG_IMPORT_19_8.md#checklista-odbioru)
 - [ ] Sprawdzić na telefonie katalog, wyszukiwanie, nawigację, odtwarzanie,
       zmianę języka napisów, pauzę i przewijanie.
 - [ ] Zweryfikować teksty i czasy napisów przed oznaczeniem ich jako dokładne.
