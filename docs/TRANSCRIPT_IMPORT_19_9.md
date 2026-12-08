@@ -1,8 +1,15 @@
 # Etap 19.9 - import tekstów i tłumaczeń PL/EN na QNAP
 
-Backend etapu 19.9 wdrożono na QNAP. Dry-run zakończył się błędem odczytu
-manifestu. Import i odbiór czekają na ponowienie dry-run po aktualizacji
-backendu do etapu 19.9.1. Synchronizacja i publikacja należą do etapu 19.10.
+Etapy 19.9 i 19.9.1 wdrożono i odebrano na QNAP. Po aktualizacji backendu
+import wykonano w trybie `compatible`. Dodano 14 ścieżek
+dla 7 nagrań, po 7 ścieżek PL i EN. Zapisano 241 segmentów PL i 242 EN
+(483 łącznie). Każda nowa ścieżka ma status `DRAFT`, `public_visible = false`,
+offset 0 i segmenty bez znaczników czasu.
+
+Ponowny import zwrócił 14 `UNCHANGED`, bez konfliktów i błędów.
+Porównanie snapshotów potwierdziło zachowanie wszystkich wcześniejszych
+rekordów. Publiczne API pomijało nowe szkice. Do ich udostępnienia
+użyj procedury etapu 19.10 na końcu dokumentu.
 
 ## Manifest i materiały
 
@@ -100,7 +107,6 @@ SQL
 
 baseline="backups/poetryapp-19.9-before-$stamp.txt"
 snapshot_19_9 > "$baseline" || exit 1
-LC_ALL=C sort -o "$baseline" "$baseline" || exit 1
 ```
 
 ## Aktualizacja obrazu backendu
@@ -130,8 +136,8 @@ odczytać manifest i wszystkie 14 plików przez `sha256sum`. W lokalnym
 obrazie `eclipse-temurin:21-jre-alpine` z Java 21.0.13.1 odtworzono
 ten sam błąd importera. Java zgłosiła brak obsługi operacji `openat`
 w swoim providerze NIO i zwróciła zwykły `DirectoryStream`. Odczyt tego
-samego pliku przez ścieżkę działał. Wynik poprawki na QNAP potwierdzi
-ponowny dry-run u właściciela.
+samego pliku przez ścieżkę działał. Na QNAP potwierdzono działanie trybu
+`compatible` i zakończono import.
 
 Sprawdź odczyt manifestu w jednorazowym kontenerze z montowaniem `ro`
 i użytkownikiem z obrazu. Polecenie pokazuje tożsamość użytkownika,
@@ -240,7 +246,7 @@ WITH target(work_slug, media_id) AS (
         ('tren-fortynbrasa', '39520767-4c9d-4b1f-a895-fc38d404b8e5'::uuid)
 )
 SELECT target.work_slug, target.media_id, lang.code, m.title,
-       m.publication_status, EXISTS (
+       m.publication_status, m.transcript_status AS media_transcript_status, EXISTS (
            SELECT 1 FROM work_recording wr
            JOIN literary_work w ON w.id = wr.work_id
            WHERE wr.media_item_id = target.media_id AND w.slug = target.work_slug
@@ -260,15 +266,16 @@ ORDER BY target.work_slug, lang.code;
 SQL
 ```
 
-Porównaj stan wcześniejszych napisów i nagrań. Pusty wynik `comm` oznacza,
-że wszystkie wcześniejsze wpisy, wraz z czasami, offsetami, widocznością
-i statusem, nadal odpowiadają stanowi przed importem.
+Porównaj stan wcześniejszych napisów i nagrań za pomocą `awk` dostępnego
+na QNAP. Polecenie wypisuje wiersze z wcześniejszego snapshotu, których
+brakuje w późniejszym. Wiersz zawiera identyfikator i sumę kontrolną, więc
+pusty wynik potwierdza, że wcześniejsze wpisy zachowały wszystkie pola.
 
 ```sh
 after="backups/poetryapp-19.9-after-$stamp.txt"
 snapshot_19_9 > "$after" || exit 1
-LC_ALL=C sort -o "$after" "$after" || exit 1
-LC_ALL=C comm -23 "$baseline" "$after"
+LC_ALL=C awk 'FILENAME == ARGV[1] { seen[$0] = 1; next }
+  !($0 in seen)' "$after" "$baseline"
 ```
 
 Sprawdź odpowiedzi `GET /api/v1/media/{uuid}/transcripts` oraz
@@ -280,19 +287,133 @@ czy zarchiwizowane interpretacje nadal są niedostępne publicznie.
 
 ## Checklista odbioru
 
-- [ ] Kopia PostgreSQL przechodzi sprawdzenie spisu archiwum. Zapisano stan przed importem.
-- [ ] Backend korzysta z zatwierdzonego obrazu, a dry-run pokazuje oczekiwane pary PL/EN.
-- [ ] Pierwszy pełny import dodał 14 prywatnych szkiców dla 7 nagrań. SQL potwierdza 7 PL, 7 EN, offset 0 i brak czasów.
-- [ ] Suma nowych segmentów zgadza się z materiałem na QNAP (241 PL, 242 EN, 483 łącznie).
-- [ ] Porównano tłumaczy, układ zwrotek i liczbę segmentów z materiałem źródłowym.
-- [ ] Powtórzenie importu daje 14 wyników `UNCHANGED` i 0 `APPLIED`.
-- [ ] Porównanie stanu bazy potwierdza zachowanie wcześniejszych nagrań, ścieżek i czasów.
-- [ ] Oba endpointy pomijają nowe szkice. Prufrock, Okulary i dotychczasowe PL/EN działają na telefonie i komputerze.
-- [ ] MP3, MP4 i YouTube odtwarzają się, a katalog publiczny nadal ukrywa archiwum.
+- [x] Wdrożono i odebrano etapy 19.9 i 19.9.1 na QNAP. Tryb `compatible` działa.
+- [x] Zaimportowano 14 prywatnych ścieżek `DRAFT` dla 7 nagrań, po 7 PL i EN.
+- [x] Potwierdzono 241 segmentów PL i 242 EN. Wszystkie offsety wynoszą 0, a segmenty są bez czasów.
+- [x] Ponowny import zwrócił 14 `UNCHANGED`, bez nowych zapisów, konfliktów ani błędów.
+- [x] Snapshoty potwierdziły zachowanie wcześniejszych nagrań, ścieżek i segmentów.
+- [x] Publiczne API pomijało wszystkie nowe szkice.
 
-## Etap 19.10
+## Etap 19.10 - Orientacyjna synchronizacja i publikacja napisów PL/EN
 
-Odsłuch i porównanie tekstów z nagraniami poprzedzą przypisanie zweryfikowanych
-czasów dla PL i EN oraz kontrolowaną publikację. W projekcie prezentacji trzeba
-rozróżnić tekst do czytania bez synchronizacji, napisy z czasami sprawdzonymi
-w odsłuchu oraz dotychczasową synchronizację orientacyjną.
+Po odczytaniu długości nagrania odtwarzacz rozkłada wersy każdej wybranej
+ścieżki proporcjonalnie do tej długości. Podświetla bieżący wers i przewija
+listę. W interfejsie pojawia się komunikat „Synchronizacja orientacyjna”.
+Do czasu odczytania długości tekst jest dostępny do czytania. Ścieżki
+z kompletem znaczników nadal korzystają z zapisanych czasów.
+
+Publiczne API wybiera widoczne ścieżki opublikowanego nagrania. Odtwarzacz
+odczytuje status ścieżki i dane tłumacza z tego API. Pole
+`media_item.transcript_status` nie wymaga aktualizacji. Publikacja zmienia
+wyłącznie `transcript.public_visible`. Ścieżki pozostają `DRAFT`,
+z offsetem 0 i bez znaczników czasu.
+
+### Publikacja po odsłuchu
+
+1. Właściciel odsłuchuje wybrane nagranie i porównuje recytację z plikami PL
+   i EN wskazanymi w manifeście importu. W razie
+   istotnej rozbieżności, np. obecności dłuższego fragmentu pominiętego w
+   recytacji, pozostawia daną ścieżkę prywatną do czasu korekty.
+2. Przed zapisem wykonaj [kopię PostgreSQL](#kopia-zapasowa-i-stan-przed-importem)
+   i uruchom [zapytanie kontrolne](#weryfikacja-w-postgresql-i-publicznym-api).
+   Sprawdź nagranie, powiązanie z utworem, język, tłumacza, `DRAFT`,
+   widoczność, offset 0 i brak czasów. Skopiuj `track_id` tylko dla
+   zaakceptowanych ścieżek. Dla pojedynczego nagrania wybierz jego dwa
+   identyfikatory lub jeden, jeśli odsłuch przeszła tylko jedna ścieżka.
+3. W katalogu wdrożenia na QNAP otwórz interaktywną sesję `psql` za
+   pomocą zdefiniowanej wyżej funkcji `compose`.
+
+   ```sh
+   compose exec poetryapp-postgres sh -c \
+     'exec psql -X -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB"'
+   ```
+
+4. W sesji `psql` wklej poniższy blok. Pomiędzy nawiasami `ARRAY[` i `]`
+   wpisz skopiowane UUID ścieżek jako wartości w apostrofach, rozdzielone
+   przecinkami. Pusta lista niczego nie zmieni. Zapytanie wstrzyma cały
+   zapis, jeśli którykolwiek UUID jest powtórzony lub nie spełnia warunków.
+
+```sql
+\set visible true
+BEGIN;
+
+WITH requested AS (
+    SELECT unnest(ARRAY[
+        -- Wpisz UUID ścieżek z kolumny track_id.
+    ]::uuid[]) AS track_id
+),
+eligible AS (
+    SELECT t.id, t.media_item_id, t.language_code, t.public_visible
+    FROM transcript t
+    JOIN media_item m ON m.id = t.media_item_id
+    WHERE t.id IN (SELECT track_id FROM requested)
+      AND t.media_item_id IN (
+          '72d79a77-b02e-4157-bb10-068b977dfc5c', -- Autoportret radosny
+          'd50e2582-6478-4132-a605-13ac07ff1fa6', -- Złudzenia popularności
+          'e897bd95-75ce-4911-a0ca-60d1b8b6a3f6', -- O jesieni, jesieni...
+          'e50069fa-a6ae-4605-9680-17a6cf0883f4', -- Makbet (fragmenty)
+          '814609e7-078b-4d56-b7f4-080a80a33271', -- Komuna paryska
+          '576a370b-2fb0-4ade-8e80-9d99a1fa5313', -- Sen
+          '39520767-4c9d-4b1f-a895-fc38d404b8e5'  -- Tren Fortynbrasa
+      )
+      AND t.language_code IN ('pl', 'en')
+      AND t.verification_status = 'DRAFT'
+      AND t.start_offset_ms = 0
+      AND (NOT :'visible'::boolean OR m.publication_status = 'PUBLISHED')
+      AND EXISTS (
+          SELECT 1 FROM transcript_segment s WHERE s.transcript_id = t.id
+      )
+      AND NOT EXISTS (
+          SELECT 1 FROM transcript_segment s
+          WHERE s.transcript_id = t.id AND (s.start_ms IS NOT NULL OR s.end_ms IS NOT NULL)
+      )
+    ORDER BY t.id
+    FOR UPDATE OF t
+),
+changed AS (
+    UPDATE transcript t
+    SET public_visible = :'visible'::boolean
+    FROM eligible e
+    WHERE t.id = e.id
+      AND e.public_visible IS DISTINCT FROM :'visible'::boolean
+      AND (SELECT count(*) FROM eligible) = (SELECT count(*) FROM requested)
+    RETURNING t.id, t.public_visible
+)
+SELECT r.track_id, e.media_item_id, e.language_code,
+       e.public_visible AS before_visible,
+       COALESCE(c.public_visible, e.public_visible) AS after_visible
+FROM requested r
+LEFT JOIN eligible e ON e.id = r.track_id
+LEFT JOIN changed c ON c.id = r.track_id
+ORDER BY e.media_item_id, e.language_code, r.track_id;
+```
+
+5. Zatwierdź przez `COMMIT;` po sprawdzeniu, że raport zawiera dokładnie
+   wybrane ścieżki w oczekiwanych językach, a każda ma `after_visible = t`.
+   Przy pustym wyniku, brakujących danych, powtórzonym UUID lub innej
+   wartości wykonaj `ROLLBACK;`. Zachowaj UUID ścieżek, które zmieniły się
+   z `f` na `t`, na wypadek wycofania tej publikacji. Ponowienie operacji
+   dla już widocznych ścieżek zwraca `t → t` bez ponownego zapisu.
+6. Po zatwierdzeniu powtórz zapytanie kontrolne i sprawdź
+   `GET /api/v1/media/{uuid}/transcripts`. Lista powinna zawierać wybrane
+   ścieżki ze statusem `DRAFT`, danymi tłumaczy i pustymi czasami.
+   Porównaj stan pozostałych ścieżek z wynikiem sprzed publikacji.
+
+### Wycofanie publikacji
+
+Wykonaj zapytanie kontrolne i użyj tego samego bloku transakcyjnego.
+Ustaw `\set visible false` i podaj tylko UUID ścieżek, które chcesz
+wycofać z tej publikacji. Możesz wycofać pojedynczy język lub pojedyncze
+nagranie. Sprawdź listę wyników i `after_visible = f` dla każdej wybranej
+ścieżki, po czym wykonaj `COMMIT;`. Przy rozbieżności wykonaj `ROLLBACK;`.
+Sprawdź, że wycofane ścieżki zniknęły z API, a pozostałe nadal mają
+widoczność odnotowaną przed wycofaniem. Ponowienie zwraca `f → f`.
+
+### Checklista odbioru 19.10
+
+- [ ] Właściciel porównał recytację z tekstami PL/EN. Ścieżki z istotną rozbieżnością są prywatne.
+- [ ] SQL i publiczne API potwierdzają widoczność wybranych ścieżek, `DRAFT`, offset 0, brak czasów i zachowanie danych tłumaczy.
+- [ ] Na komputerze i telefonie widać komunikat „Synchronizacja orientacyjna”, a kolejne wersy podświetlają się i przewijają automatycznie.
+- [ ] Podświetlenie zatrzymuje się podczas pauzy i aktualizuje po wznowieniu oraz po przewinięciu nagrania w obie strony.
+- [ ] Przełączenie PL/EN oraz wyłączenie i ponowne włączenie napisów zachowują pozycję odtwarzania. Dane tłumacza odpowiadają wybranej ścieżce.
+- [ ] Prufrock i Okulary zachowują dotychczasowe napisy. Ścieżki z dokładnymi czasami podświetlają się zgodnie z zapisanymi znacznikami.

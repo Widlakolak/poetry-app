@@ -1,9 +1,10 @@
 # Poetry App
 ### Cyfrowa przestrzeń do słuchania, czytania i odkrywania poezji
 
-**Status.** Demonstracyjne MVP działa na QNAP. Etapy 19.7, 19.8 i 19.8.1
-wdrożono i odebrano. Etap 19.8.1 przeszedł 20 z 20 testów odbioru.
-Etap 19.9 czeka na wdrożenie i odbiór na QNAP.
+**Status.** Demonstracyjne MVP działa na QNAP. Etapy 19.7, 19.8, 19.8.1,
+19.9 i 19.9.1 wdrożono i odebrano. Etap 19.8.1 przeszedł 20 z 20 testów
+odbioru. Import 19.9 jest zakończony. Publikacja demonstracyjnych napisów
+w etapie 19.10 czeka na odsłuch kontrolny właściciela.
 
 [Demonstracja](https://workdone.qzz.io/) ·
 [Zakres MVP](#zakres-demonstracyjnego-mvp) ·
@@ -73,22 +74,24 @@ dostosowanego do odbioru poezji.
 | Katalog | Poeci, artyści, utwory i przypisane nagrania; PostgreSQL |
 | Biblioteka i wyszukiwarka | Przeglądanie opublikowanych materiałów, filtrowanie metadanych |
 | Multimedia | Lokalne MP3/MP4 (HTTP Range), dopuszczone zewnętrzne MP3, widoczny odtwarzacz YouTube |
-| Tekst nagrania | Przełączanie napisów PL/EN, podświetlanie i przewijanie wersów |
+| Tekst nagrania | Wybór napisów PL/EN, podświetlanie i automatyczne przewijanie wersów |
 | Edukacja | Sześć kategorii, listy propozycji i powiązania z dostępnymi nagraniami |
 | Ulubione | Strona informacyjna, bez zapisu |
 | Dostępność | Responsywność, obsługa klawiatury w wybranych komponentach, stany błędów |
 | Infrastruktura | Docker Compose, QNAP, Nginx, Cloudflare Tunnel, CI i publikacja obrazów |
 
-Dokładność synchronizacji zależy od znaczników czasu i weryfikacji tekstu.
-Dane bez czasów poszczególnych wersów mają oznaczenie synchronizacji
-orientacyjnej. Wybór „Wybrane dla Ciebie” nie jest algorytmiczną
+Demonstracyjne napisy bez czasów poszczególnych wersów są podświetlane
+orientacyjnie według pozycji odtwarzania i mają oznaczenie „Synchronizacja
+orientacyjna”. Ścieżki z kompletem czasów korzystają z zapisanych znaczników.
+Wybór „Wybrane dla Ciebie” nie jest algorytmiczną
 personalizacją. Wyróżniony materiał nie jest automatycznie zmieniany codziennie.
 
 ### Poza zakresem MVP
 
 - Panel administracyjny, role redakcyjne i proces zatwierdzania publikacji.
 - Pełny interfejs PL/EN oraz edycja tłumaczeń i czasów napisów.
-- Miniodtwarzacz audio, kolekcje epokowe i tematyczne, odkrywanie poezji według emocji.
+- Globalny miniodtwarzacz i precyzyjna synchronizacja napisów PL/EN po uzyskaniu finansowania.
+- Kolekcje epokowe i tematyczne, odkrywanie poezji według emocji.
 - Rozbudowane materiały edukacyjne i zapisywanie ulubionych.
 
 ## Etapy rozwoju
@@ -114,11 +117,19 @@ Zachowano istniejące nagrania, napisy i powiązania.
   Potwierdzono przekierowania starych adresów UUID i zachowanie dotychczasowego
   odtwarzania oraz napisów.
   [Wdrożenie i odbiór 19.8.1](docs/CATALOG_NAVIGATION_19_8_1.md)
-- 19.9 - dry-run i import prywatnych szkiców PL/EN dla istniejących nagrań.
-  [Instrukcja importu i odbioru na QNAP](docs/TRANSCRIPT_IMPORT_19_9.md)
-- 19.10 - odsłuch, sprawdzenie treści, synchronizacja PL/EN i kontrolowana publikacja.
+- 19.9 i 19.9.1 - wdrożone i odebrane na QNAP. W trybie zgodnego odczytu
+  dodano 14 prywatnych ścieżek `DRAFT` dla 7 nagrań (241 segmentów PL,
+  242 EN, 483 łącznie). Każda ścieżka ma offset 0 i segmenty bez czasów.
+  Ponowny import zwrócił 14 `UNCHANGED`, bez konfliktów i błędów.
+  Snapshoty potwierdziły zachowanie wcześniejszych rekordów, a publiczne API
+  pomijało nowe szkice. [Wyniki importu i weryfikacji](docs/TRANSCRIPT_IMPORT_19_9.md)
+- 19.10 - Orientacyjna synchronizacja i publikacja napisów PL/EN.
+  Obejmuje odsłuch kontrolny, udostępnienie zatwierdzonych tekstów i tłumaczeń
+  oraz sprawdzenie podświetlania i automatycznego przewijania na komputerze
+  i telefonie. [Procedura publikacji i checklista](docs/TRANSCRIPT_IMPORT_19_9.md#etap-1910---orientacyjna-synchronizacja-i-publikacja-napisów-plen)
 - 19.11 - końcowy odbiór MVP.
-- 20 - globalny odtwarzacz po MVP i uzyskaniu finansowania.
+- 20 - globalny miniodtwarzacz po MVP i uzyskaniu finansowania.
+- 20.1 - precyzyjna synchronizacja napisów PL/EN po MVP i uzyskaniu finansowania.
 
 Kolejne etapy opisuje roadmapa. Interfejs PL/EN (24) jest przedostatnim
 etapem, a panel administratora (25) ostatnim.
@@ -146,10 +157,12 @@ integracyjne backendu oraz kompilacja frontendu są częścią CI.
 - [x] Potwierdzono odbiór etapu 19.7 na QNAP.
 - [x] Potwierdzono wdrożenie i odbiór etapu 19.8 na QNAP.
 - [x] Potwierdzono wdrożenie i odbiór etapu 19.8.1 na QNAP (20/20).
-- [ ] Wykonać dry-run, import i odbiór etapu 19.9 na QNAP. [Checklista](docs/TRANSCRIPT_IMPORT_19_9.md#checklista-odbioru)
+- [x] Potwierdzono wdrożenie i odbiór etapów 19.9 i 19.9.1 na QNAP.
+- [ ] Odsłuchać nagrania, opublikować zaakceptowane napisy i sprawdzić oznaczenie
+      synchronizacji orientacyjnej, podświetlanie oraz automatyczne przewijanie.
+      [Checklista etapu 19.10](docs/TRANSCRIPT_IMPORT_19_9.md#checklista-odbioru-1910)
 - [ ] Sprawdzić na telefonie katalog, wyszukiwanie, nawigację, odtwarzanie,
       zmianę języka napisów, pauzę i przewijanie.
-- [ ] Zweryfikować teksty i czasy napisów przed oznaczeniem ich jako dokładne.
 - [ ] Uzgodnić zakres demonstracji oraz wyraźnie oddzielić funkcje dostępne
       od planowanych.
 

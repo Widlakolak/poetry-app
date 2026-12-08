@@ -1,7 +1,7 @@
 # Roadmapa Poetry App
 
 Demonstracyjne MVP działa na QNAP. Końcowy odbiór przewidziano w etapie
-19.11 po imporcie tekstów i synchronizacji napisów.
+19.11 po publikacji napisów z synchronizacją orientacyjną.
 
 ## Etap 19.6 - odtwarzacz i napisy
 
@@ -40,16 +40,22 @@ Wdrożono i odebrano na QNAP. Wszystkie 20 testów odbioru zakończyło się poz
 
 ## Etap 19.9 - import tekstów i tłumaczeń
 
-Dry-run i import przygotowanych tekstów PL/EN jako prywatnych szkiców
-z zachowaniem dotychczasowych ścieżek. Wdrożenie i odbiór na QNAP są
-przed nami. [Instrukcja importu i odbioru](docs/TRANSCRIPT_IMPORT_19_9.md)
+Etapy 19.9 i 19.9.1 wdrożono i odebrano na QNAP. Tryb zgodnego odczytu
+umożliwił import 14 prywatnych ścieżek `DRAFT` dla 7 nagrań
+(241 segmentów PL, 242 EN, 483 łącznie). Offsety wynoszą 0, a segmenty
+są bez czasów. Ponowny import zwrócił 14 `UNCHANGED`, bez konfliktów
+i błędów. Porównanie snapshotów potwierdziło zachowanie wcześniejszych
+rekordów, a publiczne API pomijało szkice.
+[Wyniki i instrukcja importu](docs/TRANSCRIPT_IMPORT_19_9.md)
 
-## Etap 19.10 - synchronizacja napisów
+## Etap 19.10 - Orientacyjna synchronizacja i publikacja napisów PL/EN
 
-Odsłuch nagrań, sprawdzenie zgodności tekstu z nagraniem i weryfikacja
-tłumaczeń. Niezależna synchronizacja czasowa ścieżek PL/EN i kontrolowana
-publikacja po odbiorze. Rozróżnienie tekstu do czytania, napisów ze
-zweryfikowanymi czasami i dotychczasowej synchronizacji orientacyjnej.
+- Odsłuch kontrolny i porównanie przygotowanych tekstów oraz tłumaczeń z nagraniami.
+- Publikacja zaakceptowanych ścieżek PL/EN ze statusem `DRAFT`.
+- Oznaczenie synchronizacji orientacyjnej, podświetlanie i automatyczne przewijanie wersów.
+- Sprawdzenie odtwarzania i napisów na komputerze i telefonie.
+
+[Procedura publikacji i odbioru](docs/TRANSCRIPT_IMPORT_19_9.md#etap-1910---orientacyjna-synchronizacja-i-publikacja-napisów-plen)
 
 ## Etap 19.11 - końcowy odbiór MVP
 
@@ -70,6 +76,20 @@ nie oznacza rozpoczęcia implementacji.
   nagrania z dostępnym wideo i napisami, zachowując pozycję odtwarzania.
 - Pasek umożliwia pauzę i wznowienie. Napisy PL/EN przełączane jak obecnie.
 - Przygotowanie wersji audio dla dostarczonych nagrań wideo, jeśli potrzebne.
+
+### Etap 20.1 - precyzyjna synchronizacja napisów PL/EN
+
+Etap po MVP, do realizacji po uzyskaniu finansowania.
+
+- Rozpoznawanie mowy i wyznaczanie czasów wypowiadanych słów.
+- Porównanie dostarczonych tekstów z faktyczną recytacją.
+- Dopasowanie polskich tekstów do nagrań.
+- Dopasowanie angielskich tłumaczeń do odpowiadających fragmentów recytacji.
+- Obsługa tłumaczeń o różnej liczbie wersów.
+- Dokładne znaczniki początku i końca segmentów.
+- Ręczna weryfikacja i korekta synchronizacji.
+- Kontrolowana publikacja zweryfikowanych ścieżek.
+- Przyszła edycja znaczników czasu z poziomu panelu administratora.
 
 ### Etap 21 - kolekcje i nastroje
 
