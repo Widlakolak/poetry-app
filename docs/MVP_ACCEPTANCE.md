@@ -1,6 +1,6 @@
 # Poetry App - końcowy odbiór MVP (19.11)
 
-**Odbiór właściciela jest otwarty.** Przegląd techniczny z 8 grudnia 2026 r. rozpoczęto od `main` na commicie `85710b2` (PR #31). Wyniki produkcyjne poniżej pochodzą z wcześniejszych odbiorów właściciela. W etapie 19.11 testy wykonano lokalnie, bez połączenia z produkcyjną bazą lub serwerem QNAP.
+**Końcowy odbiór demonstracji pozostaje otwarty.** Przegląd techniczny z 8 grudnia 2026 r. rozpoczęto od `main` na commicie `85710b2` (PR #31). Testy etapu 19.11 wykonano lokalnie i w GitHub Actions. Wyniki z QNAP pochodzą z wcześniejszych odbiorów.
 
 [Demonstracja](https://workdone.qzz.io/) | [README](../README.md) | [Roadmapa](../ROADMAP.md) | [Backlog](PRODUCT_BACKLOG.md)
 
@@ -14,7 +14,7 @@
 
 ## Wcześniejsze odbiory na QNAP
 
-| Etap | Wynik potwierdzony przez właściciela |
+| Etap | Wynik odbioru |
 | --- | --- |
 | 19.6 i 19.7 | Wdrożone i odebrane. Sprawdzono odtwarzacz i napisy, portrety, zastępcze ikony, przewijanie kafli i widok telefonu. [Portrety](CREATOR_PORTRAITS.md) |
 | 19.8 | 12/12 testów importu i 9/9 testów po archiwizacji. W katalogu 12 publicznych nagrań, 5 zarchiwizowanych i jedna publiczna wersja słuchowiska Broniewskiego. Wycofane interpretacje zniknęły z biblioteki i wyszukiwarki. [Aktualizacja katalogu](CATALOG_IMPORT_19_8.md) |
@@ -52,10 +52,14 @@ W plikach śledzonych i w przejrzanej historii nie znaleziono zapisanych haseł,
 | Istniejące `npm run test:browser` | 8/8 w Chromium. Przeglądarka korzystała z przykładowych odpowiedzi API, plików testowych i atrap IFrame API, zgodnie ze specyfikacją testów. |
 | `docker compose --env-file .env.example -f compose.yaml config --quiet` | Sukces. Walidacja pliku wdrożeniowego. |
 | Obraz Docker frontendu | Zbudowany lokalnie przy użyciu cache npm i tymczasowej kopii Dockerfile do instalacji offline. Nginx uruchomił się i serwował stronę pod bezpośrednim adresem nagrania. Pierwszą próbę przerwano na instalacji zależności po wyczerpaniu wolnego miejsca w środowisku testowym. |
-| Obraz Docker backendu | Zwykły build zatrzymał się na błędzie rozpoznawania `services.gradle.org` wewnątrz kontenera. Próba z cache Gradle osiągnęła limit miejsca lokalnego Dockera. Poza Dockerem kompilacja `bootJar` i start aplikacji się powiodły. Pełny build obrazu obejmuje CI PR. |
+| Obraz Docker backendu | Zwykły build zatrzymał się na błędzie rozpoznawania `services.gradle.org` wewnątrz kontenera. Próba z cache Gradle osiągnęła limit miejsca lokalnego Dockera. Poza Dockerem kompilacja `bootJar` i start aplikacji się powiodły. |
 | Lokalne uruchomienie z README | `bootRun` z domyślną bazą H2 i serwer Vite z przekazywaniem `/api` zadziałały na wolnych portach środowiska. |
 | Start profilu `prod` z lokalnym PostgreSQL 17.12 | Start zakończony. Flyway wykonał V1-V9 na świeżej bazie, Actuator zwrócił `UP` po zwolnieniu miejsca zajętego przez próbę budowania obrazów. |
 | Dodatkowa próba z PostgreSQL i frontendem | API zwróciło katalog i publiczne napisy PL/EN, pominęło ścieżkę prywatną oraz nagranie archiwalne. Syntetyczne MP3 i MP4 zwróciły `206` i prawidłowe nagłówki Range. Brak pliku oraz dostęp do archiwum zwróciły `404`. W Chromium przy 320 px działały odtwarzanie i przewijanie obu plików, zmiana napisów, przekierowanie UUID, wyszukiwanie i Edukacja. |
+
+## Wyniki CI
+
+W CI dla PR #32 przeszły walidacja Compose, testy backendu, produkcyjny build frontendu i budowanie obu obrazów z repozytoryjnych Dockerfile. [Wyniki CI](https://github.com/Widlakolak/poetry-app/actions/runs/47961445379)
 
 ## Znane ograniczenia MVP
 
@@ -67,7 +71,7 @@ W plikach śledzonych i w przejrzanej historii nie znaleziono zapisanych haseł,
 
 ## Sprawdzenie backendu i katalogu
 
-Operator może odczytać stan backendu w istniejącym katalogu wdrożenia na QNAP. W odpowiedzi powinien zobaczyć `"status":"UP"`. Publicznie sprawdza się API katalogu, ponieważ publiczna ścieżka `/actuator/health` prowadzi do frontendu.
+Stan backendu sprawdza się z katalogu wdrożenia na QNAP, wewnątrz kontenera `poetryapp-backend`. Oczekiwana odpowiedź zawiera `"status":"UP"`. Z publicznego adresu można sprawdzić API katalogu.
 
 ```sh
 docker compose --env-file .env -f compose.yaml ps
@@ -92,9 +96,9 @@ curl -fsS -D - -o /dev/null -H 'Range: bytes=0-1023' \
 
 W katalogu `content` powinno zawierać tylko publiczne pozycje, a `totalElements` powinno wynosić 12 przy katalogu utrzymanym od etapu 19.8. Ponów próbę Range dla jednego MP3 i jednego MP4. Oczekuj `206 Partial Content`, `Accept-Ranges: bytes`, nagłówka `Content-Range` oraz `audio/mpeg` albo `video/mp4`. W przeglądarce otwórz `/nagrania/{slug}` i sprawdź odtwarzanie, pauzę oraz skok do innego fragmentu. W katalogu 19.10 sprawdź także publiczne PL i EN oraz oznaczenie synchronizacji orientacyjnej.
 
-## Checklista właściciela
+## Checklista końcowego odbioru
 
-Wykonaj na komputerze i fizycznym telefonie z publicznego adresu demonstracji.
+Do wykonania na komputerze i fizycznym telefonie z publicznego adresu demonstracji.
 
 - [ ] Sprawdź kolejność sekcji na stronie głównej, portrety, przewijanie kafli i odtwarzanie wyróżnionego filmu. Na telefonie sprawdź czytelność i obsługę dotykową.
 - [ ] Przejdź między poetą, wykonawcą, utworem i konkretnym nagraniem. Odśwież stronę ze slugiem, sprawdź stary link UUID i widok przy brakującym opisie lub biografii.
@@ -102,18 +106,18 @@ Wykonaj na komputerze i fizycznym telefonie z publicznego adresu demonstracji.
 - [ ] Odtwórz MP3, MP4 i YouTube. Sprawdź pauzę, wznowienie i przewinięcie. Sprawdź również MP3 z archive.org oraz link źródłowy YouTube.
 - [ ] Na nagraniu z 19.10 przełącz PL/EN podczas odtwarzania, wyłącz i włącz napisy, a następnie przewiń nagranie. Sprawdź podświetlenie, przewijanie, oznaczenie orientacyjne i dane tłumacza, jeśli są podane. Otwórz także Prufrocka i Okulary.
 - [ ] Rozwiń kategorię w Edukacji i otwórz pozycję z nagraniem. Sprawdź czytelność pozycji bez powiązania oraz informację w Ulubionych.
-- [ ] Zapisz urządzenie, przeglądarkę oraz wynik. Przekaż potwierdzenie końcowego odbioru albo opisz zauważone problemy.
+- [ ] Odnotuj urządzenie, przeglądarkę, wynik odbioru i zauważone problemy.
 
 ## Wdrożenie i oznaczenie wydania
 
-Ten PR nie wymaga odtwarzania kontenerów na QNAP. Obejmuje dokumentację i reguły ignorowania. Zmiany `.dockerignore` uruchomią publikację obrazów po scaleniu zgodnie z filtrem ścieżek workflow. Do odbioru nadal wystarcza już wdrożona wersja 19.10. Zmiany nie wymagają migracji ani importów.
+PR #32 obejmował dokumentację i reguły ignorowania. Po scaleniu zmiany `.dockerignore` uruchomiły publikację obrazów w GHCR. Do odbioru wystarcza wdrożona wersja 19.10, bez odtwarzania kontenerów, migracji i ponownego importu. [Publikacja po scaleniu](https://github.com/Widlakolak/poetry-app/actions/runs/47962173095)
 
 W repozytorium nie ma wcześniejszych tagów ani GitHub Releases. Frontend ma wersję `0.1.0`, backend `0.1.0-SNAPSHOT`, a obrazy są oznaczane `latest` i `sha-<skrót commita>`. Proponowany tag pierwszego demonstracyjnego wydania to `v0.1.0-mvp`. Po odbiorze należy wskazać nim zatwierdzony commit na `main`. W tym etapie tag i GitHub Release jeszcze nie powstają.
 
-## Zmienione pliki
+## Zmienione pliki w PR #32
 
 - `README.md` - aktualny zakres MVP, architektura, instrukcja uruchomienia, testy i wdrożenie.
 - `ROADMAP.md`, `docs/PRODUCT_BACKLOG.md` - stan odbiorów i uwagi techniczne.
-- `docs/MVP_ACCEPTANCE.md` - raport, kroki weryfikacji i checklista właściciela.
+- `docs/MVP_ACCEPTANCE.md` - raport, kroki weryfikacji i checklista końcowego odbioru.
 - `docs/TRANSCRIPT_IMPORT_19_9.md` - potwierdzenie wykonanej publikacji.
 - `.gitignore`, `backend/.dockerignore`, `frontend/.dockerignore` - reguły dla danych lokalnych, artefaktów i kontekstów obrazów.

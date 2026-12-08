@@ -43,12 +43,12 @@ API i infrastruktury.
       Snapshoty potwierdziły zachowanie wcześniejszych rekordów, a API pomijało
       nowe szkice. [Wyniki i instrukcja](TRANSCRIPT_IMPORT_19_9.md)
 - [x] 19.10 - wdrożenie i odbiór synchronizacji orientacyjnej na QNAP.
-      Właściciel zaakceptował publikację 14 nowych ścieżek PL/EN.
-      Odbiór zakończył się wynikiem 14/14 testów ścieżek i 12/12 testów
-      funkcjonalnych (26/26 łącznie). Ścieżki pozostają `DRAFT`.
+      Opublikowano 14 nowych ścieżek PL/EN. Odbiór zakończył się wynikiem
+      14/14 testów ścieżek i 12/12 testów funkcjonalnych (26/26 łącznie).
+      Ścieżki pozostają `DRAFT`.
       [Procedura i checklista](TRANSCRIPT_IMPORT_19_9.md#checklista-odbioru-1910)
-- [ ] 19.11 - końcowy odbiór MVP na komputerze i telefonie oraz potwierdzenie
-      właściciela. [Raport i checklista](MVP_ACCEPTANCE.md)
+- [ ] 19.11 - końcowy odbiór MVP na komputerze i telefonie.
+      [Raport i checklista](MVP_ACCEPTANCE.md)
 
 ## Uwagi z przeglądu 19.11
 

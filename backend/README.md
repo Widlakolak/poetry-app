@@ -2,67 +2,55 @@
 
 ## Stack
 
-- Java 21
-- Spring Boot 4.0.2
-- Gradle Kotlin DSL (Gradle Wrapper 9.3.0)
-- Spring Data JPA
-- PostgreSQL + Flyway in production
-- H2 for local development and integration tests
+- Java 21 and Spring Boot 4.0.2
+- Gradle Kotlin DSL with Gradle Wrapper 9.3.0
+- Spring Data JPA and Hibernate
+- PostgreSQL 17 in production and H2 for local development and integration tests
+- Flyway for schema migrations
 
 ## Run locally
 
-From this directory:
+From `backend/`, start the application with the Gradle Wrapper.
 
-```bash
+```sh
 ./gradlew bootRun
 ```
 
-The default profile uses an in-memory H2 database. Flyway creates the schema on startup. No sample content is inserted.
+The default profile listens on port `8080`. Flyway creates the schema in an in-memory H2 database. The catalogue starts empty.
 
 ## Run tests
 
-```bash
+```sh
 ./gradlew test
 ```
 
 ## Production configuration
 
-Activate the `prod` profile and provide these environment variables:
+The `prod` profile requires `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` and `CORS_ALLOWED_ORIGINS`. Flyway uses `db/migration` and `db/production`, which includes the V5 demonstration data migration.
 
-- `DB_URL`
-- `DB_USERNAME`
-- `DB_PASSWORD`
-- `CORS_ALLOWED_ORIGINS`
+Docker Compose mounts `incoming/` at `/data/incoming` with read-only access and `media/` at `/data/media` for imported recordings and portraits. `MEDIA_MAX_FILE_SIZE_BYTES` sets the import size limit and defaults to `2147483648` bytes. [QNAP deployment](../README.md#wdrożenie)
 
-The production profile deliberately has no fallback database credentials.
+## Read-only catalogue API
 
-## Read-only API in this stage
+| GET endpoint | Response |
+| --- | --- |
+| `/api/v1/media?page=0&size=20` | Page of published recordings |
+| `/api/v1/media/{id}` | Published recording by UUID |
+| `/api/v1/media/by-slug/{slug}` | Published recording by slug |
+| `/api/v1/media/{id}/relations` | Related creators and published works |
+| `/api/v1/media/{id}/stream` | Published local MP3 or MP4 stream |
+| `/api/v1/media/{id}/transcripts` | Public tracks for a published recording |
+| `/api/v1/media/{id}/transcript` | Default public track, with PL preferred before EN |
+| `/api/v1/creators?role=POET&page=0&size=20` | Page of poets. Use `role=ARTIST` for performers or omit `role` for the general catalogue. |
+| `/api/v1/creators/{id}/portrait` | Available WebP portrait |
+| `/api/v1/creators/{id}/media?role=ARTIST` | Page of published recordings for this creator and role |
+| `/api/v1/works?page=0&size=20` | Page of published literary works |
+| `/api/v1/works/{slug}` | Published work with its author and recordings |
 
-- `GET /api/v1/media?page=0&size=20` - published media only
-- `GET /api/v1/media/{id}` - one published media item
-- `GET /api/v1/creators?role=POET&page=0&size=20` - creators credited as poets
-- `GET /api/v1/creators?role=ARTIST&page=0&size=20` - creators credited as artists
-- `GET /actuator/health` - health probe
+Actuator exposes `GET /actuator/health` and `GET /actuator/info` on the backend. On QNAP, check health from inside the backend container. [Health check and catalogue verification](../docs/MVP_ACCEPTANCE.md#sprawdzenie-backendu-i-katalogu)
 
-The API does not expose filesystem paths or implement media streaming. Write endpoints, importing, search and playback are outside this stage.
+## Local media import and streaming
 
-## Local media import (Stage 5)
+The single-file importer runs when `--app.import.filename` is supplied. Run it in a one-off backend container with `--spring.main.web-application-type=none` and pass the recording title as `--app.import.title`. It validates local MP3 and MP4 files, uses SHA-256 to detect duplicates, copies new files into durable storage and publishes the catalogue entry. [Single-file import procedure](https://github.com/Widlakolak/poetry-app/blob/85710b2449919f608dfdef740a593a31a941deb8/README.md#stage-5-import-one-local-mp4-from-qnap) | [Batch catalogue import](../docs/CATALOG_IMPORT_19_8.md)
 
-An opt-in, command-line-only importer copies a single MP4 from the configured
-incoming directory into durable storage, writes SHA-256 and file metadata,
-and publishes the catalog entry. It does not serve the media file yet.
-Run as a one-off container with `--spring.main.web-application-type=none` and
-`--app.import.filename=...` plus `--app.import.title=...`. The command is
-inactive during ordinary server startup. See the root README for the exact
-QNAP command and mount paths.
-
-## Published MP4 streaming (Stage 6)
-
-`GET /api/v1/media/{id}/stream` returns a `FileSystemResource` for a
-published local MP4. Spring MVC automatically supports `Range` (206 Partial
-Content) with this resource type. Only the stored file key, validated as a
-UUID-based MP4 basename, is resolved under the configured media directory;
-path traversal and symbolic links are rejected. Missing or unpublished media
-return 404. The endpoint uses the existing QNAP media mount with no public
-filesystem path, no Nginx media alias, no extra dependencies, and no new
-transcoding service.
+`GET /api/v1/media/{id}/stream` returns a `FileSystemResource` for a published local file. Spring MVC serves byte ranges with `206 Partial Content`. The endpoint resolves validated UUID-based `.mp3` and `.mp4` storage keys under the media directory. An unknown recording, an unpublished recording or an unavailable file returns `404`.

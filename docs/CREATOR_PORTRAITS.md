@@ -1,4 +1,4 @@
-# Etap 19.7 — portrety twórców
+# Etap 19.7 - portrety twórców
 
 Migracja Flyway V7 dodaje opcjonalne pole `creator.portrait_storage_key`.
 Poeci i wykonawcy korzystają z tych samych rekordów i katalogu
@@ -148,7 +148,7 @@ portretem pozostawia wcześniejsze przypisanie.
    mają zachować proporcje twarzy. Oceń kadrowanie właściwych zdjęć.
 3. Otwórz twórcę bez przypisania oraz zablokuj jeden adres portretu w
    narzędziach przeglądarki. Na kaflu i profilu ma się pojawić właściwa ikona.
-4. Na telefonie (320–390 px) przewiń obie listy palcem. Na komputerze
+4. Na telefonie (320-390 px) przewiń obie listy palcem. Na komputerze
    sprawdź strzałki, Tab, klawisze kierunkowe i Enter. Poziomo powinny
    przewijać się tylko listy. Sprawdź długie nazwiska i powiększenie 200%.
 5. Sprawdź odpowiedzi API. Przypisany UUID powinien zwrócić HTTP 200

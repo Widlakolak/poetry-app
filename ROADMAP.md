@@ -1,7 +1,7 @@
 # Roadmapa Poetry App
 
-Demonstracyjne MVP działa na QNAP. Etap 19.10 został odebrany, a etap 19.11
-czeka na końcowe potwierdzenie właściciela.
+Demonstracyjne MVP działa na QNAP. Publikację napisów odebrano w etapie 19.10.
+Końcowy odbiór etapu 19.11 pozostaje otwarty.
 
 ## Etap 19.6 - odtwarzacz i napisy
 
@@ -12,7 +12,7 @@ Etap wdrożony i odebrany na QNAP.
 - Zachowanie przełącznika napisów, wyboru PL/EN i synchronizacji.
 - Sprawdzenie działania MP3, MP4 i YouTube po zmianach.
 
-Szczegóły: [plan najbliższych prac](docs/PRODUCT_BACKLOG.md#etap-196---odebrany-na-qnap).
+[Zakres prac i odbioru](docs/PRODUCT_BACKLOG.md#etap-196---odebrany-na-qnap)
 
 ## Etap 19.7 - portrety poetów i wykonawców
 
@@ -53,9 +53,9 @@ rekordów, a publiczne API pomijało szkice.
 
 ## Etap 19.10 - orientacyjna synchronizacja i publikacja napisów PL/EN
 
-Wdrożono i odebrano na QNAP. Właściciel zaakceptował wszystkie 14 nowych
-ścieżek PL/EN. Wyniki odbioru to 14/14 testów ścieżek i 12/12 testów
-funkcjonalnych, łącznie 26/26.
+Na QNAP opublikowano i odebrano wszystkie 14 nowych ścieżek PL/EN.
+Wyniki odbioru to 14/14 testów ścieżek i 12/12 testów funkcjonalnych,
+łącznie 26/26.
 
 - Odsłuch kontrolny i porównanie przygotowanych tekstów oraz tłumaczeń z nagraniami.
 - Publikacja zaakceptowanych ścieżek PL/EN ze statusem `DRAFT`.
@@ -66,9 +66,9 @@ funkcjonalnych, łącznie 26/26.
 
 ## Etap 19.11 - końcowy odbiór MVP
 
-Przegląd techniczny i dokumentacja odbioru są gotowe do sprawdzenia. Końcowy
-odbiór katalogu, odtwarzania i napisów na komputerze i telefonie czeka na
-potwierdzenie właściciela. [Raport i checklista](docs/MVP_ACCEPTANCE.md)
+Przegląd techniczny jest zakończony. Do końcowego odbioru pozostało
+sprawdzenie katalogu, odtwarzania i napisów na komputerze i telefonie.
+[Raport i checklista](docs/MVP_ACCEPTANCE.md)
 
 ## Dalszy rozwój
 
