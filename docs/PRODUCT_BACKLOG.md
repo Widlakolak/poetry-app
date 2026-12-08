@@ -36,10 +36,17 @@ API i infrastruktury.
 
 ## Etapy 19.9-19.11 - teksty, synchronizacja i końcowy odbiór
 
-- [ ] 19.9 - wdrożyć importer na QNAP i odebrać import 14 prywatnych ścieżek PL/EN
-      dla siedmiu nagrań. [Instrukcja](TRANSCRIPT_IMPORT_19_9.md)
-- [ ] 19.10 - odsłuchać nagrania, sprawdzić teksty i tłumaczenia, w tym pominięte
-      fragmenty Prufrocka, zweryfikować czasy PL/EN i przeprowadzić kontrolowaną publikację.
+- [x] 19.9 i 19.9.1 - wdrożenie i odbiór na QNAP. Import w trybie zgodnego
+      odczytu dodał 14 prywatnych ścieżek `DRAFT` dla 7 nagrań, 241 segmentów
+      PL i 242 EN (483 łącznie). Każdy offset wynosi 0, segmenty są bez czasów.
+      Ponowny import zwrócił 14 `UNCHANGED`, bez konfliktów i błędów.
+      Snapshoty potwierdziły zachowanie wcześniejszych rekordów, a API pomijało
+      nowe szkice. [Wyniki i instrukcja](TRANSCRIPT_IMPORT_19_9.md)
+- [ ] 19.10 - Orientacyjna synchronizacja i publikacja napisów PL/EN.
+      Wykonać odsłuch kontrolny i udostępnić zaakceptowane teksty i tłumaczenia.
+      Sprawdzić oznaczenie synchronizacji orientacyjnej, podświetlanie
+      i automatyczne przewijanie na komputerze i telefonie.
+      [Procedura i checklista](TRANSCRIPT_IMPORT_19_9.md#checklista-odbioru-1910)
 - [ ] 19.11 - przeprowadzić końcowy odbiór MVP na QNAP.
 
 ## Odtwarzacz - etap 20
@@ -55,6 +62,14 @@ obecnego MVP.
 - [ ] Zachować pozycję odtwarzania przy przejściu do pełnego widoku.
 - [x] Przygotowano wersje audio sześciu filmów do wykorzystania w przyszłości.
 - [ ] Dodać wersję audio nagrania Anthony’ego Hopkinsa, gdy będzie dostępna.
+
+## Precyzyjna synchronizacja napisów PL/EN - etap 20.1
+
+Etap po MVP, do realizacji po uzyskaniu finansowania.
+
+- [ ] Dopasować teksty i tłumaczenia do faktycznej recytacji oraz wyznaczyć czasy segmentów.
+- [ ] Zweryfikować czasy ręcznie i opublikować sprawdzone ścieżki.
+- [ ] Zaplanować edycję znaczników czasu w panelu administratora. [Zakres etapu](../ROADMAP.md#etap-201---precyzyjna-synchronizacja-napisów-plen)
 
 ## Kolekcje - etap 21
 
