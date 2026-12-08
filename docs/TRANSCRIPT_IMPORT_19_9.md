@@ -1,8 +1,8 @@
 # Etap 19.9 - import tekstów i tłumaczeń PL/EN na QNAP
 
-Etap czeka na wdrożenie i odbiór. Właściciel uruchamia import po zatwierdzeniu
-zmian i publikacji obrazu backendu. Polecenie dodaje prywatne szkice do
-istniejących nagrań. Synchronizacja i publikacja należą do etapu 19.10.
+Backend etapu 19.9 wdrożono na QNAP. Dry-run zakończył się błędem odczytu
+manifestu. Import i odbiór czekają na ponowienie dry-run po aktualizacji
+backendu do etapu 19.9.1. Synchronizacja i publikacja należą do etapu 19.10.
 
 ## Manifest i materiały
 
@@ -107,19 +107,63 @@ LC_ALL=C sort -o "$baseline" "$baseline" || exit 1
 
 Po scaleniu PR i udanej publikacji w GHCR sprawdź `IMAGE_TAG` w istniejącym
 wdrożeniu. Jeśli używasz przypiętego tagu, wybierz tag odpowiadający
-opublikowanemu obrazowi etapu 19.9. Odtwórz kontener backendu z nowego obrazu.
+opublikowanemu obrazowi z poprawką 19.9.1. Odtwórz kontener backendu z nowego obrazu.
 
 ```sh
 compose pull poetryapp-backend || exit 1
 compose up -d --no-deps poetryapp-backend || exit 1
 compose ps
 compose logs --tail=80 poetryapp-backend
+compose exec -T poetryapp-backend \
+  wget -qO- http://127.0.0.1:8080/actuator/health
 ```
 
-Poczekaj na gotowość backendu. Import korzysta ze schematu wdrożonego
-w poprzednich etapach. Frontend i konfiguracja usług pozostają bez zmian.
+Poczekaj na status `UP` z Actuatora wewnątrz kontenera. Publiczny adres
+`/actuator/health` jest obsługiwany przez frontend. Import korzysta ze
+schematu wdrożonego w poprzednich etapach.
 
-## Sprawdzenie plików i dry-run
+## Diagnostyka odczytu na QNAP
+
+Pierwotny importer wymagał `SecureDirectoryStream` i przy błędzie
+odczytu zwracał ogólny komunikat. Na QNAP użytkownik `spring` mógł
+odczytać manifest i wszystkie 14 plików przez `sha256sum`. W lokalnym
+obrazie `eclipse-temurin:21-jre-alpine` z Java 21.0.13.1 odtworzono
+ten sam błąd importera. Java zgłosiła brak obsługi operacji `openat`
+w swoim providerze NIO i zwróciła zwykły `DirectoryStream`. Odczyt tego
+samego pliku przez ścieżkę działał. Wynik poprawki na QNAP potwierdzi
+ponowny dry-run u właściciela.
+
+Sprawdź odczyt manifestu w jednorazowym kontenerze z montowaniem `ro`
+i użytkownikiem z obrazu. Polecenie pokazuje tożsamość użytkownika,
+metadane katalogów i sumę kontrolną.
+
+```sh
+manifest='metadata/poetryapp-transcripts-19.9.json'
+compose run --rm --no-deps -T \
+  -v "$PWD/prepared:/data/prepared:ro" \
+  --entrypoint sh poetryapp-backend \
+  -c 'id; ls -ld /data/prepared /data/prepared/metadata /data/prepared/transcripts
+      sha256sum "/data/prepared/$1"' sh "$manifest"
+```
+
+W logach `NOT_FOUND` wskazuje brak pliku lub katalogu, `ACCESS_DENIED`
+brak uprawnień, a `SYMBOLIC_LINK` dowiązanie symboliczne. Pozostałe
+komunikaty rozróżniają `UNSUPPORTED_OPERATION`, `NOT_DIRECTORY`,
+`NOT_REGULAR_FILE` i `IO_ERROR`. Komunikat podaje etap i ścieżkę.
+
+Domyślny tryb `secure` otwiera pliki względem deskryptorów katalogów.
+Gdy środowisko zgłasza brak obsługi `SecureDirectoryStream`, jawnie podaj
+`--app.transcripts.file-access=compatible`. Tryb zgodny sprawdza każdy
+element ścieżki bez podążania za dowiązaniami i używa `NOFOLLOW_LINKS`
+przy otwieraniu pliku. Błędy uprawnień i dowiązania nadal kończą się błędem.
+
+Tryb zgodny opiera się na stabilności drzewa katalogów na hoście. Montowanie
+`ro` chroni przed zapisem z kontenera. Operator musi pozostawić `prepared`
+i jego zawartość bez zmian podczas dry-run i importu, ponieważ osobne
+sprawdzenie ścieżki i otwarcie pliku pozostawiają możliwość podmiany
+katalogu przez proces na hoście.
+
+## Sprawdzenie plików i ponowny dry-run
 
 ```sh
 manifest='metadata/poetryapp-transcripts-19.9.json'
@@ -133,7 +177,7 @@ transcripts_19_9() {
     --spring.flyway.enabled=false \
     "--app.transcripts.manifest=$manifest" "$@"
 }
-transcripts_19_9 --app.transcripts.mode=preview
+transcripts_19_9 --app.transcripts.mode=preview --app.transcripts.file-access=compatible
 ```
 
 Sprawdź, czy użytkownik kontenera backendu ma odczyt plików i dostęp
@@ -141,15 +185,16 @@ do katalogów. Polecenie korzysta z istniejącego kontenera PostgreSQL.
 Montuje `prepared` tylko do odczytu na czas jednorazowego uruchomienia.
 Tryb `preview` jest domyślny i sprawdza pliki, sumy SHA-256, kodowanie,
 powiązania i istniejące ścieżki bez zapisu. Porównaj UUID, tytuły, języki,
-źródła oraz liczbę znaków i segmentów w raporcie.
+źródła oraz liczbę znaków i segmentów w raporcie. Dla przygotowanego
+manifestu oczekiwano 241 nowych segmentów PL i 242 EN, razem 483.
 
 ## Właściwy import
 
-Po zaakceptowaniu dry-run uruchom polecenie z tym samym manifestem
-i zestawem plików.
+Po zaakceptowaniu dry-run uruchom polecenie z tym samym manifestem,
+trybem odczytu i zestawem plików.
 
 ```sh
-transcripts_19_9 --app.transcripts.mode=import
+transcripts_19_9 --app.transcripts.mode=import --app.transcripts.file-access=compatible
 ```
 
 | Wynik | Znaczenie |
@@ -238,6 +283,7 @@ czy zarchiwizowane interpretacje nadal są niedostępne publicznie.
 - [ ] Kopia PostgreSQL przechodzi sprawdzenie spisu archiwum. Zapisano stan przed importem.
 - [ ] Backend korzysta z zatwierdzonego obrazu, a dry-run pokazuje oczekiwane pary PL/EN.
 - [ ] Pierwszy pełny import dodał 14 prywatnych szkiców dla 7 nagrań. SQL potwierdza 7 PL, 7 EN, offset 0 i brak czasów.
+- [ ] Suma nowych segmentów zgadza się z materiałem na QNAP (241 PL, 242 EN, 483 łącznie).
 - [ ] Porównano tłumaczy, układ zwrotek i liczbę segmentów z materiałem źródłowym.
 - [ ] Powtórzenie importu daje 14 wyników `UNCHANGED` i 0 `APPLIED`.
 - [ ] Porównanie stanu bazy potwierdza zachowanie wcześniejszych nagrań, ścieżek i czasów.

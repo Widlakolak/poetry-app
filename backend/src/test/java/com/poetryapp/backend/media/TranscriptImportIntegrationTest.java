@@ -199,7 +199,7 @@ class TranscriptImportIntegrationTest {
             writeManifest(bad);
             assertThatThrownBy(() -> run("import")).isInstanceOf(IllegalStateException.class);
         }
-        assertThat(output).contains("Cannot read file", "Invalid UTF-8", "SHA-256 mismatch",
+        assertThat(output).contains("NOT_FOUND", "Invalid UTF-8", "SHA-256 mismatch",
                 "Expected a 64-digit SHA-256", "Text is empty");
         assertThat(tracks()).hasSize(1);
     }
@@ -291,7 +291,7 @@ class TranscriptImportIntegrationTest {
     }
 
     private void run(String mode) throws Exception {
-        new TranscriptImportCommand(importer, prepared, MANIFEST, mode).run(new DefaultApplicationArguments());
+        new TranscriptImportCommand(importer, prepared, MANIFEST, mode, "secure").run(new DefaultApplicationArguments());
     }
 
     private List<Map<String, Object>> tracks() {
