@@ -1,16 +1,18 @@
 # Roadmapa Poetry App
 
-Demonstracyjne MVP działa na QNAP. Końcowy odbiór przewidziano w etapie
-19.11 po publikacji napisów z synchronizacją orientacyjną.
+Demonstracyjne MVP działa na QNAP. Etap 19.10 został odebrany, a etap 19.11
+czeka na końcowe potwierdzenie właściciela.
 
 ## Etap 19.6 - odtwarzacz i napisy
+
+Etap wdrożony i odebrany na QNAP.
 
 - Przeniesienie przewijanego tekstu nad kontrolki odtwarzania audio.
 - Dostosowanie typografii i odstępów na telefonie.
 - Zachowanie przełącznika napisów, wyboru PL/EN i synchronizacji.
 - Sprawdzenie działania MP3, MP4 i YouTube po zmianach.
 
-Szczegóły: [plan najbliższych prac](docs/PRODUCT_BACKLOG.md#etap-196).
+Szczegóły: [plan najbliższych prac](docs/PRODUCT_BACKLOG.md#etap-196---odebrany-na-qnap).
 
 ## Etap 19.7 - portrety poetów i wykonawców
 
@@ -22,8 +24,9 @@ portret Mirona Białoszewskiego. [Instrukcja portretów](docs/CREATOR_PORTRAITS.
 ## Etap 19.8 - aktualizacja katalogu
 
 Wdrożono i odebrano na QNAP. Potwierdzono 12 z 12 testów importu i 9 z 9
-testów po archiwizacji, sześć filmów, dziesięć portretów oraz jedną
-publiczną wersję słuchowiska Broniewskiego. Wycofano interpretacje
+testów po archiwizacji, sześć filmów i dziesięć portretów. Po archiwizacji
+pozostało 12 publicznych nagrań i 5 zarchiwizowanych. Wśród publicznych jest
+jedna wersja słuchowiska Broniewskiego. Wycofano interpretacje
 Piotra Natera i Niny Brown.
 [Procedura aktualizacji katalogu](docs/CATALOG_IMPORT_19_8.md)
 
@@ -48,7 +51,11 @@ i błędów. Porównanie snapshotów potwierdziło zachowanie wcześniejszych
 rekordów, a publiczne API pomijało szkice.
 [Wyniki i instrukcja importu](docs/TRANSCRIPT_IMPORT_19_9.md)
 
-## Etap 19.10 - Orientacyjna synchronizacja i publikacja napisów PL/EN
+## Etap 19.10 - orientacyjna synchronizacja i publikacja napisów PL/EN
+
+Wdrożono i odebrano na QNAP. Właściciel zaakceptował wszystkie 14 nowych
+ścieżek PL/EN. Wyniki odbioru to 14/14 testów ścieżek i 12/12 testów
+funkcjonalnych, łącznie 26/26.
 
 - Odsłuch kontrolny i porównanie przygotowanych tekstów oraz tłumaczeń z nagraniami.
 - Publikacja zaakceptowanych ścieżek PL/EN ze statusem `DRAFT`.
@@ -59,7 +66,9 @@ rekordów, a publiczne API pomijało szkice.
 
 ## Etap 19.11 - końcowy odbiór MVP
 
-Odbiór katalogu, odtwarzania i napisów na komputerze i telefonie na QNAP.
+Przegląd techniczny i dokumentacja odbioru są gotowe do sprawdzenia. Końcowy
+odbiór katalogu, odtwarzania i napisów na komputerze i telefonie czeka na
+potwierdzenie właściciela. [Raport i checklista](docs/MVP_ACCEPTANCE.md)
 
 ## Dalszy rozwój
 
@@ -79,7 +88,7 @@ nie oznacza rozpoczęcia implementacji.
 
 ### Etap 20.1 - precyzyjna synchronizacja napisów PL/EN
 
-Etap po MVP, do realizacji po uzyskaniu finansowania.
+Etap poza obecnym MVP, do realizacji po uzyskaniu finansowania.
 
 - Rozpoznawanie mowy i wyznaczanie czasów wypowiadanych słów.
 - Porównanie dostarczonych tekstów z faktyczną recytacją.

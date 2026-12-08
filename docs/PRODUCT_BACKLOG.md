@@ -1,15 +1,15 @@
 # Uwagi do MVP i dalszy rozwój
 
-Aktualizacja: 08.12.2026.
+Aktualizacja 8 grudnia 2026 r.
 
-## Etap 19.6
+## Etap 19.6 - odebrany na QNAP
 
-- [ ] Przenieść przewijany tekst wiersza nad kontrolki audio.
-- [ ] Dopracować wygląd odtwarzacza na telefonie.
-- [ ] Zachować wybór napisów PL/EN i możliwość ich wyłączenia.
-- [ ] Sprawdzić pauzę, przewijanie, zmianę języka i widok bez tekstu.
-- [ ] Sprawdzić odtwarzanie MP3, MP4 i YouTube.
-- [ ] Wykonać build frontendu i sprawdzić widok po wdrożeniu.
+- [x] Przenieść przewijany tekst wiersza nad kontrolki audio.
+- [x] Dopracować wygląd odtwarzacza na telefonie.
+- [x] Zachować wybór napisów PL/EN i możliwość ich wyłączenia.
+- [x] Sprawdzić pauzę, przewijanie, zmianę języka i widok bez tekstu.
+- [x] Sprawdzić odtwarzanie MP3, MP4 i YouTube.
+- [x] Wykonać build frontendu i sprawdzić widok po wdrożeniu.
 
 Zakres: istniejący widok nagrania i CSS. Bez zmian bazy danych,
 API i infrastruktury.
@@ -24,7 +24,7 @@ API i infrastruktury.
 
 - [x] Wdrożenie i odbiór na QNAP. Import przeszedł 12 z 12 testów, a archiwizacja 9 z 9.
 - [x] Opublikowano sześć filmów i dziesięć portretów.
-- [x] Wycofano interpretacje Piotra Natera i Niny Brown. Publicznie dostępna jest jedna wersja słuchowiska Broniewskiego.
+- [x] Wycofano interpretacje Piotra Natera i Niny Brown. Pozostało 12 publicznych nagrań i 5 zarchiwizowanych. Publicznie dostępna jest jedna wersja słuchowiska Broniewskiego.
 - [x] Zachowano dotychczasowe nagrania, napisy i powiązania. [Procedura](CATALOG_IMPORT_19_8.md)
 
 ## Etap 19.8.1 - nawigacja i treści katalogowe
@@ -42,12 +42,19 @@ API i infrastruktury.
       Ponowny import zwrócił 14 `UNCHANGED`, bez konfliktów i błędów.
       Snapshoty potwierdziły zachowanie wcześniejszych rekordów, a API pomijało
       nowe szkice. [Wyniki i instrukcja](TRANSCRIPT_IMPORT_19_9.md)
-- [ ] 19.10 - Orientacyjna synchronizacja i publikacja napisów PL/EN.
-      Wykonać odsłuch kontrolny i udostępnić zaakceptowane teksty i tłumaczenia.
-      Sprawdzić oznaczenie synchronizacji orientacyjnej, podświetlanie
-      i automatyczne przewijanie na komputerze i telefonie.
+- [x] 19.10 - wdrożenie i odbiór synchronizacji orientacyjnej na QNAP.
+      Właściciel zaakceptował publikację 14 nowych ścieżek PL/EN.
+      Odbiór zakończył się wynikiem 14/14 testów ścieżek i 12/12 testów
+      funkcjonalnych (26/26 łącznie). Ścieżki pozostają `DRAFT`.
       [Procedura i checklista](TRANSCRIPT_IMPORT_19_9.md#checklista-odbioru-1910)
-- [ ] 19.11 - przeprowadzić końcowy odbiór MVP na QNAP.
+- [ ] 19.11 - końcowy odbiór MVP na komputerze i telefonie oraz potwierdzenie
+      właściciela. [Raport i checklista](MVP_ACCEPTANCE.md)
+
+## Uwagi z przeglądu 19.11
+
+- [ ] Dodać uruchamianie istniejącego Playwright w CI. Dziś CI buduje frontend, a testy przeglądarkowe uruchamia się osobno.
+- [ ] Zapisać i stosować lockfile npm podczas instalacji w CI i Dockerze, żeby utrwalić wersje zależności pośrednich.
+- [ ] Przed powiększeniem katalogu rozstrzygać kolizje adresów profili wyliczanych z nazwisk. Nagrania i utwory mają slugi zapisane w bazie.
 
 ## Odtwarzacz - etap 20
 
@@ -65,7 +72,7 @@ obecnego MVP.
 
 ## Precyzyjna synchronizacja napisów PL/EN - etap 20.1
 
-Etap po MVP, do realizacji po uzyskaniu finansowania.
+Etap poza obecnym MVP, do realizacji po uzyskaniu finansowania.
 
 - [ ] Dopasować teksty i tłumaczenia do faktycznej recytacji oraz wyznaczyć czasy segmentów.
 - [ ] Zweryfikować czasy ręcznie i opublikować sprawdzone ścieżki.

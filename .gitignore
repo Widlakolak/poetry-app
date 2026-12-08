@@ -2,6 +2,9 @@
 node_modules/
 frontend/dist/
 frontend/.vite/
+frontend/**/*.tsbuildinfo
+frontend/playwright-report/
+frontend/test-results/
 
 # Java / Gradle
 .gradle/
@@ -14,6 +17,16 @@ backend/.gradle/
 .env.*
 !.env.example
 **/application-local.yaml
+**/application-local.yml
+
+# Local Compose data, import files and backups
+/incoming/
+/prepared/
+/media/
+/postgres-data/
+/backups/
+*.dump
+*.[mM][pP][34]
 
 # IDE / OS
 .idea/
