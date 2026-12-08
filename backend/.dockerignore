@@ -1,0 +1,13 @@
+# Include only inputs used to build the backend JAR.
+**
+!Dockerfile
+!gradlew
+!settings.gradle.kts
+!build.gradle.kts
+!gradle/wrapper/gradle-wrapper.jar
+!gradle/wrapper/gradle-wrapper.properties
+!src/main/**
+**/.env
+**/.env.*
+**/application-local.yaml
+**/application-local.yml

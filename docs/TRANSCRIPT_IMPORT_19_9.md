@@ -8,8 +8,8 @@ offset 0 i segmenty bez znaczników czasu.
 
 Ponowny import zwrócił 14 `UNCHANGED`, bez konfliktów i błędów.
 Porównanie snapshotów potwierdziło zachowanie wszystkich wcześniejszych
-rekordów. Publiczne API pomijało nowe szkice. Do ich udostępnienia
-użyj procedury etapu 19.10 na końcu dokumentu.
+rekordów. Przed publikacją publiczne API pomijało nowe szkice. Wyniki
+publikacji i procedurę etapu 19.10 opisano na końcu dokumentu.
 
 ## Manifest i materiały
 
@@ -296,6 +296,11 @@ czy zarchiwizowane interpretacje nadal są niedostępne publicznie.
 
 ## Etap 19.10 - Orientacyjna synchronizacja i publikacja napisów PL/EN
 
+Etap wdrożono i odebrano na QNAP. Właściciel zaakceptował publikację
+wszystkich 14 ścieżek PL/EN. Odbiór objął 14/14 testów ścieżek i 12/12
+testów funkcjonalnych. Poniższe kroki opisują wykonaną publikację i służą
+jako instrukcja dla przyszłych zmian widoczności.
+
 Po odczytaniu długości nagrania odtwarzacz rozkłada wersy każdej wybranej
 ścieżki proporcjonalnie do tej długości. Podświetla bieżący wers i przewija
 listę. W interfejsie pojawia się komunikat „Synchronizacja orientacyjna”.
@@ -410,6 +415,8 @@ Sprawdź, że wycofane ścieżki zniknęły z API, a pozostałe nadal mają
 widoczność odnotowaną przed wycofaniem. Ponowienie zwraca `f → f`.
 
 ### Checklista odbioru 19.10
+
+Wyniki wykonanego odbioru zapisano w [raporcie MVP](MVP_ACCEPTANCE.md#wcześniejsze-odbiory-na-qnap). Poniższe kroki można powtórzyć przy kolejnej zmianie publikacji.
 
 - [ ] Właściciel porównał recytację z tekstami PL/EN. Ścieżki z istotną rozbieżnością są prywatne.
 - [ ] SQL i publiczne API potwierdzają widoczność wybranych ścieżek, `DRAFT`, offset 0, brak czasów i zachowanie danych tłumaczy.

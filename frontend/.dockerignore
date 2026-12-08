@@ -1,0 +1,11 @@
+# Include only sources and configuration needed to build the frontend.
+**
+!Dockerfile
+!index.html
+!nginx.conf
+!package*.json
+!tsconfig.json
+!vite.config.ts
+!src/**
+**/.env
+**/.env.*
