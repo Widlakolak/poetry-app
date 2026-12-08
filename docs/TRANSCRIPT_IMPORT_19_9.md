@@ -14,12 +14,13 @@ publikacji i procedurę etapu 19.10 opisano na końcu dokumentu.
 ## Manifest i materiały
 
 Katalog roboczy to `/share/CACHEDEV1_DATA/Container/poetryapp/prepared`.
-Manifest właściciela znajduje się w `prepared/metadata/poetryapp-transcripts-19.9.json`.
+Manifest importu znajduje się w `prepared/metadata/poetryapp-transcripts-19.9.json`.
 Pliki źródłowe to TXT w UTF-8 pod `prepared/transcripts`. Do uruchomienia
 wystarczą manifest i pliki TXT.
 
 Poniższy przykład używa syntetycznego nagrania i sumy dla pliku zawierającego
-`Testowy wers.` zakończonego LF. Użyj gotowego manifestu właściciela.
+`Testowy wers.` zakończonego LF. Do importu użyj manifestu dla przygotowanego
+zestawu plików.
 
 ```json
 {
@@ -219,7 +220,7 @@ transakcję, więc sprawdź wyniki `APPLIED` także przy niezerowym kodzie.
 
 Przy `ERROR` popraw wskazany plik lub wpis i ponów dry-run. Przy `CONFLICT`
 porównaj istniejący tekst i dane tłumacza na podstawie UUID i języka.
-Zachowaj istniejący wpis do czasu decyzji właściciela. Ewentualna korekta
+Zachowaj istniejący wpis do czasu wyjaśnienia konfliktu. Ewentualna korekta
 bazy lub zamiana istniejącej ścieżki wymaga osobnej, zatwierdzonej operacji.
 Po wyjaśnieniu problemów ponów import. Poprawnie zapisane ścieżki
 otrzymają `UNCHANGED`.
@@ -296,10 +297,9 @@ czy zarchiwizowane interpretacje nadal są niedostępne publicznie.
 
 ## Etap 19.10 - Orientacyjna synchronizacja i publikacja napisów PL/EN
 
-Etap wdrożono i odebrano na QNAP. Właściciel zaakceptował publikację
-wszystkich 14 ścieżek PL/EN. Odbiór objął 14/14 testów ścieżek i 12/12
-testów funkcjonalnych. Poniższe kroki opisują wykonaną publikację i służą
-jako instrukcja dla przyszłych zmian widoczności.
+Na QNAP opublikowano wszystkie 14 ścieżek PL/EN. Odbiór objął 14/14 testów
+ścieżek i 12/12 testów funkcjonalnych. Poniższe kroki służą do sprawdzenia
+ścieżek przed kolejną zmianą widoczności.
 
 Po odczytaniu długości nagrania odtwarzacz rozkłada wersy każdej wybranej
 ścieżki proporcjonalnie do tej długości. Podświetla bieżący wers i przewija
@@ -315,10 +315,9 @@ z offsetem 0 i bez znaczników czasu.
 
 ### Publikacja po odsłuchu
 
-1. Właściciel odsłuchuje wybrane nagranie i porównuje recytację z plikami PL
-   i EN wskazanymi w manifeście importu. W razie
-   istotnej rozbieżności, np. obecności dłuższego fragmentu pominiętego w
-   recytacji, pozostawia daną ścieżkę prywatną do czasu korekty.
+1. Odsłuchaj nagranie i porównaj recytację z plikami PL i EN wskazanymi
+   w manifeście importu. Przy istotnej rozbieżności, np. gdy w recytacji
+   pominięto dłuższy fragment, pozostaw ścieżkę prywatną do czasu korekty.
 2. Przed zapisem wykonaj [kopię PostgreSQL](#kopia-zapasowa-i-stan-przed-importem)
    i uruchom [zapytanie kontrolne](#weryfikacja-w-postgresql-i-publicznym-api).
    Sprawdź nagranie, powiązanie z utworem, język, tłumacza, `DRAFT`,
@@ -418,7 +417,7 @@ widoczność odnotowaną przed wycofaniem. Ponowienie zwraca `f → f`.
 
 Wyniki wykonanego odbioru zapisano w [raporcie MVP](MVP_ACCEPTANCE.md#wcześniejsze-odbiory-na-qnap). Poniższe kroki można powtórzyć przy kolejnej zmianie publikacji.
 
-- [ ] Właściciel porównał recytację z tekstami PL/EN. Ścieżki z istotną rozbieżnością są prywatne.
+- [ ] Porównano recytację z tekstami PL/EN. Ścieżki z istotną rozbieżnością są prywatne.
 - [ ] SQL i publiczne API potwierdzają widoczność wybranych ścieżek, `DRAFT`, offset 0, brak czasów i zachowanie danych tłumaczy.
 - [ ] Na komputerze i telefonie widać komunikat „Synchronizacja orientacyjna”, a kolejne wersy podświetlają się i przewijają automatycznie.
 - [ ] Podświetlenie zatrzymuje się podczas pauzy i aktualizuje po wznowieniu oraz po przewinięciu nagrania w obie strony.

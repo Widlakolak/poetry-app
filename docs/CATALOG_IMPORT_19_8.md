@@ -1,9 +1,8 @@
 # Etap 19.8 - aktualizacja katalogu na QNAP
 
-Etap został wdrożony i odebrany na QNAP. Właściciel potwierdził 12 z 12
-testów importu i 9 z 9 testów po archiwizacji. Poniżej znajduje się
-procedura wykonana w etapie 19.8. Przygotowane pliki są w `prepared/`,
-a magazyn publikowanych nagrań i portretów to `media/`.
+Etap wdrożono i odebrano na QNAP. Pozytywny wynik uzyskano w 12 z 12
+testów importu i 9 z 9 testów po archiwizacji. Przygotowane pliki są
+w `prepared/`, a magazyn publikowanych nagrań i portretów to `media/`.
 
 ## 1. Kopia, obrazy i migracja
 
@@ -124,19 +123,20 @@ nagrania powiązane z zatwierdzonymi UUID wykonawców.
 
 - **Sen** i **Autoportret radosny**. Porównaj wskazane rekordy, stare nazwy
   i nagrania po odsłuchu. W tym imporcie służą do inwentaryzacji.
-- **Odczepić się**. README dokumentuje dawny wpis `02 Track 02`. Porównaj
-  SHA-256 materiału z raportem i zachowaj dotychczasowy UUID, jeśli
-  zawartość jest identyczna. Wpis jest odłożony do potwierdzenia danych
-  tego pliku, w szczególności wykonawcy. Jeśli okaże się kopią istniejącego
-  nagrania, wystarczy pozostawić istniejący wpis do czasu uzupełnienia danych.
+- **Odczepić się**. Porównaj SHA-256 materiału z raportem dla dawnego wpisu
+  `02 Track 02` i zachowaj dotychczasowy UUID, jeśli zawartość jest identyczna.
+  Wpis jest odłożony do potwierdzenia danych tego pliku, w szczególności
+  wykonawcy. Jeśli plik okaże się kopią, pozostaw istniejący wpis do czasu
+  uzupełnienia danych.
+  [Identyfikacja dawnego wpisu](https://github.com/Widlakolak/poetry-app/blob/85710b2449919f608dfdef740a593a31a941deb8/README.md#stage-10-first-verified-poet-and-work-detail-pages-frontend-only)
 - **BRONIEWSKI CD.mp3**. Zbliżony czas do `Broniewski - słuchowisko.mp4`
   stanowi wskazówkę do odsłuchu i sprawdzenia obsady, początku, końca i cięć.
-  Rozważyć po odsłuchu zachowanie istniejącego MP3 z jego UUID, tekstami i
-  powiązaniami oraz wskazanie wideo jako wydania do prezentacji. Właściciel
-  decyduje, które wydania mają być widoczne. Jeśli wybierze publikację MP4
-  jako oddzielnego nagrania, ustaw dla tego wiersza `"allowNewVersion": true`
-  po ocenie wszystkich wskazanych kandydatów. Raportowane trafienie po czasie
-  bez zgodnego tytułu także wymaga ręcznego odsłuchu przed zatwierdzeniem.
+  Po odsłuchu ustal, które wydanie ma być publiczne. Można zachować istniejące
+  MP3 z jego UUID, tekstami i powiązaniami, a do prezentacji wybrać wideo.
+  Jeśli MP4 ma być opublikowane jako oddzielne nagranie, po ocenie wszystkich
+  wskazanych kandydatów ustaw dla tego wiersza `"allowNewVersion": true`.
+  Raportowane trafienie po czasie bez zgodnego tytułu także wymaga ręcznego
+  odsłuchu przed zatwierdzeniem.
 - **Portrety**. Manifest zawiera pięciu poetów i pięciu wykonawców.
   Istniejący portret Mirona Białoszewskiego pozostaje przy
   `6ba9ae2d-9105-44b0-8262-c9fd7a9711ba`. Portrety Marii i Jana Peszków
@@ -162,7 +162,7 @@ Suma SHA-256 pozwala ponownie wykorzystać rekord i plik. Jeśli proces
 przerwie się między zapisem kompletnego pliku a zatwierdzeniem transakcji,
 powtórka porówna bajty gotowego pliku i dokończy zapis. Brak lub błąd
 portretu nie wstrzymuje poprawnego nagrania. Pliki MP3 przygotowane dla
-filmów i 14 tekstów TXT na etapy 19.9–19.10 pozostają w `prepared/`.
+filmów i 14 tekstów TXT na etapy 19.9-19.10 pozostają w `prepared/`.
 
 Przed wycofaniem sprawdź odtwarzanie nowych nagrań według checklisty.
 Ustaw zmienną `recording` na UUID wybranego nowego nagrania z raportu.
