@@ -10,6 +10,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
+import com.poetryapp.backend.media.TranscriptImportFiles.AccessMode;
 import com.poetryapp.backend.media.TranscriptImportManifest.Entry;
 import com.poetryapp.backend.media.TranscriptImportManifest.Key;
 import com.poetryapp.backend.media.TranscriptImportManifest.Track;
@@ -42,9 +43,10 @@ public class TranscriptImportCommand implements ApplicationRunner {
     TranscriptImportCommand(TranscriptImportService importer,
             @Value("${app.transcripts.prepared-dir:/data/prepared}") Path prepared,
             @Value("${app.transcripts.manifest}") String manifestName,
-            @Value("${app.transcripts.mode:preview}") String mode) {
+            @Value("${app.transcripts.mode:preview}") String mode,
+            @Value("${app.transcripts.file-access:secure}") String fileAccess) {
         this.importer = importer;
-        this.files = new TranscriptImportFiles(prepared);
+        this.files = new TranscriptImportFiles(prepared, AccessMode.fromProperty(fileAccess));
         this.manifestName = manifestName;
         if (!MODES.contains(mode)) {
             throw new IllegalArgumentException("Transcript mode must be preview or import");
