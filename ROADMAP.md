@@ -124,6 +124,28 @@ osoby, zachwyt nad światem, lęk przed przemijaniem.
 - Zapisywanie i usuwanie ulubionych utworów.
 - Wyświetlanie zapisanych pozycji w zakładce Ulubione.
 
+### Etap 23.1 - automatyczne dodawanie i podmiana portretów
+
+Etap po MVP, do realizacji w uzgodnionym terminie, niezależnie od panelu
+administracyjnego. Można go wykonać wcześniej, jeśli pojawi się potrzeba.
+
+- Dodawanie i podmiana portretów przez skopiowanie pliku WebP do
+  `prepared/portraits/` lub `prepared/artist-portraits/` na QNAP.
+- Automatyczne wykrywanie nowych i zmienionych plików przez backend
+  (np. cykliczne sprawdzanie katalogów przez Spring `@Scheduled`).
+- Przypisanie pliku do twórcy na podstawie jednoznacznego mapowania na UUID.
+- Sprawdzanie kompletności pliku, formatu, rozmiaru i sumy SHA-256.
+  Niepoprawny plik lub niejednoznaczne przypisanie pozostawia dotychczasowy portret.
+- Zapis pliku przed aktualizacją przypisania w bazie, bez ponownego
+  importowania niezmienionych plików. Zachowanie poprzednich portretów
+  i możliwości powrotu do wcześniejszego zdjęcia.
+- Widoczność nowego portretu na stronie bez ręcznych poleceń SQL,
+  ponownego wdrożenia ani restartu aplikacji po każdej zmianie.
+- Wspólny mechanizm zapisu portretów do wykorzystania w panelu
+  administracyjnym w etapie 25.
+
+[Zakres i checklista](docs/PRODUCT_BACKLOG.md#portrety---etap-231)
+
 ### Etap 24 - interfejs PL/EN
 
 - Polski i angielski interfejs, w tym menu, przyciski i komunikaty.

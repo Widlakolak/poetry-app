@@ -105,6 +105,23 @@ W ramach obecnych poziomów edukacyjnych dodać podział na:
 - [ ] Biogramy poetów.
 - [ ] Podcasty.
 
+## Portrety - etap 23.1
+
+Automatyczna aktualizacja portretów na QNAP. Poza zakresem obecnego MVP;
+bez konieczności czekania na panel administracyjny.
+
+- [ ] Przygotować jednoznaczne mapowanie nazw plików na UUID twórców.
+- [ ] Udostępnić backendowi katalogi portretów w `prepared/` tylko do odczytu.
+- [ ] Wykrywać nowe i zmienione pliki cyklicznie bez dodatkowych usług.
+- [ ] Wykorzystać istniejący mechanizm walidacji i zapisu portretów oraz SHA-256.
+- [ ] Nie importować niekompletnych plików; ponawiać sprawdzenie po zakończeniu kopiowania.
+- [ ] Aktualizować przypisanie dopiero po zapisaniu poprawnego pliku; zachować wcześniejsze zdjęcie.
+- [ ] Pomijać niezmienione pliki; nie usuwać portretu po usunięciu pliku źródłowego.
+- [ ] Logować wynik importu, konflikty i błędy.
+- [ ] Sprawdzić dodanie i podmianę na QNAP, ponowną próbę, błędny plik,
+      nieznanego twórcę, restart backendu i widoczność portretu przez publiczne API.
+- [ ] Przygotować wspólną logikę do użycia w przyszłym panelu administracyjnym.
+
 ## Pozostałe etapy
 
 Ulubione (etap 23), pełny interfejs PL/EN (etap 24) i panel administracyjny (etap 25):
